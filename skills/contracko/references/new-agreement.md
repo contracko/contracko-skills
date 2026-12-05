@@ -49,4 +49,4 @@ Once the signed copy exists, follow [managed import](importing-contracts.md#mana
 
 Then follow [notifications](notifications.md): prefer the `notice` system event when the user wants to keep the option to exit, or `end` for a renewal alert. Confirm the recipient and timing there.
 
-**Done when:** the signed copy reads back in the intended workspace, discrepancies and review status are clear, and the requested notification reads back correctly.
+**Done when:** the signed copy is confirmed in the intended workspace, discrepancies and review status are clear, and the notification result confirms the requested recipient and timing. Use the import and notification reads above when their results leave those outcomes uncertain.

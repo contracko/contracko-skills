@@ -55,7 +55,7 @@ If the document is already associated with a contract the user can see, import a
 
 ### Add contract documents
 
-For an existing contract, read it with `clm_get_contract` and confirm the target before calling `clm_add_contract_documents`. Send its `id`, a new `idempotencyKey` and `documents` with `intent: "related"`, `"draft"` or `"replace"` (at most one replacement per request). Sources are inline bytes or a reachable signed download URL, not prepared upload references. If neither source works, report the transfer blocked rather than importing a new contract. Read the contract back to confirm the document change.
+For an existing contract, read it with `clm_get_contract` and confirm the target before calling `clm_add_contract_documents`. Send its `id`, a new `idempotencyKey` and `documents` with `intent: "related"`, `"draft"` or `"replace"` (at most one replacement per request). Sources are inline bytes or a reachable signed download URL, not prepared upload references. If neither source works, report the transfer blocked rather than importing a new contract. Use the returned document outcomes. If the result is unknown or cannot establish the effective primary version or another requested attachment change, use `clm_get_contract` to confirm that change.
 
 ## Confirm before writing
 
@@ -136,7 +136,7 @@ For a PDF, execute exactly one literal command:
 curl -T "<file>" -H "Content-Type: application/pdf" "<uploadUrl>"
 ```
 
-Replace `<file>` with the local path and `<uploadUrl>` with the real returned URL inline when executing. For another accepted file type, use the matching declared `Content-Type`; the server requires this header. Run the upload as one command, with no chaining, subshell, URL file, variable, extra destination, or added curl options. Do not follow redirects. This plain curl command does not display HTTP status; exit code zero alone does not prove the bytes arrived. If it completes with no transport error or upload-error response, continue to the intake call using the returned reference, but do not claim upload or filing success yet. Contracko validates stored bytes before creating a contract. Confirm filing only from a successful intake result and the contract read-back. If intake returns `UPLOAD_NOT_RECEIVED`, stop and tell the user or use an offered fallback. Do not retry intake as an upload-status polling loop.
+Replace `<file>` with the local path and `<uploadUrl>` with the real returned URL inline when executing. For another accepted file type, use the matching declared `Content-Type`; the server requires this header. Run the upload as one command, with no chaining, subshell, URL file, variable, extra destination, or added curl options. Do not follow redirects. This plain curl command does not display HTTP status; exit code zero alone does not prove the bytes arrived. If it completes with no transport error or upload-error response, continue to the intake call using the returned reference, but do not claim upload or filing success yet. Contracko validates stored bytes before creating a contract. Confirm the intake outcome from the result. If it does not establish the requested filing, use `clm_get_contract` with the returned contract ID to verify the destination. If intake returns `UPLOAD_NOT_RECEIVED`, stop and tell the user or use an offered fallback. Do not retry intake as an upload-status polling loop.
 
 If upload fails or policy blocks it, stop and tell the user. Follow [transfer order](#getting-the-bytes-there); keep policy intact.
 
@@ -154,4 +154,4 @@ In Cursor CLI, Codex CLI and Claude Code, restrict upload egress to the prepared
 | 400 `code: "custom"` on `endDate` | the open-ended rule above |
 | the tools are missing entirely | follow [readiness and recovery](../SKILL.md#errors) |
 
-**Done when:** the requested files read back as contracts in the intended workspace, with per-item failures reported and extraction-review status explained.
+**Done when:** successful intake outcomes establish the requested contracts, and you report per-item failures and extraction-review status. Use `clm_get_import_status` when the managed import has no terminal outcome yet, and `clm_get_contract` when the result cannot confirm the requested filing.

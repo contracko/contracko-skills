@@ -4,7 +4,7 @@
 
 Start with [import before modelling](onboarding.md#what-extraction-gives-you-for-free), then inspect `clm_list_contract_types` and `clm_list_parties`. Propose the field list and wait for confirmation before creating or changing it. A field earns its place only when it answers a real question. Use native dates, parties, and values rather than duplicate custom fields. Use `select` or `multi_select` with `config.options` for known answer sets.
 
-`fieldKey` uses lowercase letters, digits, and underscores. `clm_update_contract_type` replaces the whole field set when `fields` is present, so send every field to retain. List before creating a type or party because duplicate names conflict. If a type write has `OUTCOME_UNKNOWN`, re-read its fields before retrying.
+`fieldKey` uses lowercase letters, digits, and underscores. `clm_update_contract_type` replaces the whole field set when `fields` is present, so send every field to retain. List before creating a type or party because duplicate names conflict. If a type write has `OUTCOME_UNKNOWN`, use `clm_get_contract_type` for the known ID or `clm_list_contract_types` to locate a type whose creation is uncertain.
 
 `isOwned` marks the user's own legal entity. `name` is the display name and `legalName` is the registered name. Resolve existing parties before creating another record.
 
@@ -22,7 +22,7 @@ For a requested filing change:
 2. State the visible destination path and the contracts or folders that will change. Explain that moves can remove inherited access and reassign scheduled email notifications to the contract owner. A folder moved to root loses limited access; moving it back needs current permissions and does not restore that setting. Confirm the destination and every bulk change before writing.
 3. Create a root or child folder with `clm_create_folder`, rename it with `clm_rename_folder`, or move it with `clm_move_folder` when the user asks.
 4. File a contract with `clm_move_contract`. Send its visible destination UUID as `folderId`. Send `folderId: null` only when the user asks to unfile it.
-5. Read back the changed folder or contract before claiming completion.
+5. Confirm the saved name and placement from the write result. Folder moves also return the saved limited access setting. If the write outcome is unknown or its result cannot establish an effect the user asked about, use `clm_get_folder` for the folder or `clm_get_contract` for contract filing. Use `clm_get_contract_access` only when effective contract access is part of the question.
 
 A contract's filing state is `filing.kind`: `unfiled`, `folder`, or `unavailable`. Every contract result has `folderId`: it is a visible UUID only when `filing.kind` is `folder`, otherwise `null`. `filing.folder.id` and `filing.folder.path` are available only when `filing.kind` is `folder`. `unavailable` is not `unfiled`; do not invent a hidden folder identifier. To audit unfiled contracts, page the relevant contract result and evaluate `filing.kind`; `folderId: null` is not a valid contract-list filter.
 
@@ -38,4 +38,4 @@ SaaS subscriptions, leases, permits, certificates, insurance policies, warrantie
 
 After a type change, `clm_reprocess_contract_document` with `readMode` `custom_fields_only` and the changed `customFieldKeys` re-reads only those fields from stored text instead of the whole document; it still counts as one extraction. For type generation or re-reads, inspect [tool effects](tool-index.md#type-generation-and-type-re-reads) first; review generated definitions in the normal editor.
 
-**Done when:** requested configuration and filing changes read back correctly.
+**Done when:** saved results or the applicable resource read confirm the requested configuration and filing changes.
