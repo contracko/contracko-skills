@@ -1,6 +1,6 @@
 # Reviewing AI analysis
 
-Find the contract, then use `clm_get_contract` for facts and `clm_get_contract_analysis` for judgement. These need `contract:read`; follow [core readiness and approval rules](../SKILL.md#connect-and-discover).
+Use the contract ID you already have. For risks, obligations or extracted insights, call `clm_get_contract_analysis`. For metadata missing from the list row or attached files, call `clm_get_contract`. These need `contract:read`; follow [core readiness and approval rules](../SKILL.md#connect-and-discover).
 
 ## Pending-review and reconciliations
 

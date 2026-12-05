@@ -4,6 +4,10 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+- Write guidance now treats the saved values in a successful result as confirmation. Read again only after an unknown outcome or when the result cannot show what was saved.
+- Added the `contract.notice_deadline.approaching` event to the [Events reference](skills/contracko/references/events.md), with its `daysAhead` and `folderId` options.
+- Noted that contract type generation, contract type re-reads and other long-running jobs can return a Task when the client supports Tasks.
+- Corrected the fields listed for contract list rows in [portfolio review](skills/contracko/references/portfolio-review.md).
 - Added a Feedback section to the [tool index](skills/contracko/references/tool-index.md): when to call `submit_feedback`, what to send, and what never to include.
 - Pinned the [stdio launcher examples](README.md#install) to the published `@contracko/mcp@1.2.7` package.
 

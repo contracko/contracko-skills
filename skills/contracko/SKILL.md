@@ -67,7 +67,7 @@ Missing or malformed required `outputSchema` fields mean a response mismatch, no
 
 ## Write safely
 
-Confirm every bulk change and its allowance cost. For intake confirmation, follow [imports](references/importing-contracts.md#confirm-before-writing); for field sets and destination confirmation before moves, follow [workspace organisation](references/organising-the-workspace.md). Explain email effects before notification changes. Read returned per-item outcomes and read back changed state before claiming completion.
+Confirm every bulk change and its allowance cost. For intake confirmation, follow [imports](references/importing-contracts.md#confirm-before-writing); for field sets and destination confirmation before moves, follow [workspace organisation](references/organising-the-workspace.md). Explain email effects before notification changes. Check each returned outcome; saved values are authoritative. Re-read only after an unknown outcome.
 
 ## Route the work
 

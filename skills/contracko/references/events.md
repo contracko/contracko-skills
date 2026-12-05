@@ -20,8 +20,17 @@ A client that supports MCP Events can subscribe to Contracko events and be notif
 | `contract.extraction.failed` | AI extraction on a contract fails |
 | `contract.event.upcoming` | a contract date is coming up |
 | `contract.notification.sent` | a reminder notification was sent |
+| `contract.notice_deadline.approaching` | a contract's notice deadline is a chosen number of days away |
 
 More long-running tasks will gain events. Do not promise which or when.
+
+## Notice deadlines
+
+Use `contract.notice_deadline.approaching` to start work before a notice deadline, for example to prepare a renewal review. Set `daysAhead` to a whole number from 0 to 365; 0 fires on the deadline date. Add `folderId` to watch one folder, or leave it out to watch every contract the connection can read. The event fires once per contract and deadline and does not depend on the workspace's email reminders. After it arrives, read the contract with `clm_get_contract` before acting.
+
+## Tasks
+
+When the client supports Tasks, imports, document re-extraction, contract type generation, contract type re-reads and other long-running jobs can return a Task. Let the client deliver the Task result. Do not also check the status tool for the same work.
 
 ## Subscriptions
 
