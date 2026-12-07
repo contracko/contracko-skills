@@ -8,7 +8,7 @@ Follow the [README connection and consent steps](https://github.com/contracko/co
 
 Ask the user to attach their own file or give its path, explain that Contracko will extract dates and terms, and ask permission before reading or uploading. Use [managed import and the client transfer path](importing-contracts.md). For an empty workspace, use the [core tool search](../SKILL.md#find-the-right-tool), not guessed calls.
 
-**Done when:** the contract reads back in the intended workspace and the user knows the extraction is [pending review](reviewing-ai-analysis.md#pending-review-and-reconciliations).
+**Done when:** the intake outcome confirms the contract in the intended workspace and the user knows the extraction is [pending review](reviewing-ai-analysis.md#pending-review-and-reconciliations).
 
 ## What extraction gives you for free
 

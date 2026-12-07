@@ -18,7 +18,7 @@ Mutations need `idempotencyKey` (8–128 characters). Update and delete need `ex
 
 For missing tools, follow [recovery](../SKILL.md#errors).
 
-Follow [core bulk confirmation](../SKILL.md#write-safely). Read back requested notifications before claiming they were created.
+Follow [core bulk confirmation](../SKILL.md#write-safely). Use each successful event or notification result to confirm what was created or changed. If the result is unknown or does not show the requested outcome, use `clm_list_contract_events` and check the event and its notifications.
 
 
 For the dates to target, follow [notice and end-date calendar review](portfolio-review.md#calendar-notice-end-annual-review).
