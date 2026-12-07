@@ -84,7 +84,7 @@ The `idempotencyKey` is bound to the payload. Replaying it with the same files r
 
 ### After intake is accepted
 
-If the intake call returned a Task, send the message in step 1, let the client deliver the Task result, and skip steps 2 to 5. Follow steps 2 to 5 only when no Task was returned.
+If the intake call returned a Task, tell the user their request was received and is being processed, without stating how many contracts were accepted. Let the client deliver the Task result and skip steps 1 to 4. When the result arrives, report how many contracts were accepted and any refused files, then finish as in step 5: confirm success only for documents that are filed and summarize the extracted fields in the same conversation. Follow steps 1 to 4 only when no Task was returned.
 
 1. **Say it first.** Before any status check or wait, tell the user Contracko received their contract and is reading it now. For several files, say how many contracts were received. Longer contracts can take a little while; do not promise a duration. Send this message even when the files arrived through an upload link.
 2. **Subscribe if the client can.** A client that supports [Events](events.md) subscribes to the import events instead of checking, and reads the result with `clm_get_import_status` once `contract.import.completed` or `contract.import.failed` arrives. Do not also poll.
