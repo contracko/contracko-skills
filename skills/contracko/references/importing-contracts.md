@@ -84,6 +84,8 @@ The `idempotencyKey` is bound to the payload. Replaying it with the same files r
 
 ### After intake is accepted
 
+If the intake call returned a Task, send the message in step 1, let the client deliver the Task result, and skip steps 2 to 5. Follow steps 2 to 5 only when no Task was returned.
+
 1. **Say it first.** Before any status check or wait, tell the user Contracko received their contract and is reading it now. For several files, say how many contracts were received. Longer contracts can take a little while; do not promise a duration. Send this message even when the files arrived through an upload link.
 2. **Subscribe if the client can.** A client that supports [Events](events.md) subscribes to the import events instead of checking, and reads the result with `clm_get_import_status` once `contract.import.completed` or `contract.import.failed` arrives. Do not also poll.
 3. **Check with the job id.** Pass `processing.jobId` from the import or ingest result to `clm_get_import_status`. A legacy `importId` or an upload link's `uploadSessionId` also works; supply exactly one handle.
@@ -111,7 +113,7 @@ For `clm_ingest_contract` ("Sync contract from another system"), first apply [Ch
 
 Prepare and upload the documents through [Working the upload path](#working-the-upload-path), or reuse their existing references. Submit `externalSystem`, `externalId`, the source's `contract` details, and `files` containing each unchanged `uploadReference`, `fileName`, `mimeType` and `fileSize`; mark the main document `isPrimary`. Discovery requires `uploadReference`; legacy `r2Key` is accepted only for compatibility and is hidden from discovery. Never derive either reference from a storage key.
 
-Reusing the same source id with identical details and document references returns the same contract; keep those inputs unchanged on retry. Follow [accepted intake](#after-intake-is-accepted) and read the resulting contract back.
+Reusing the same source id with identical details and document references returns the same contract; keep those inputs unchanged on retry. Follow [accepted intake](#after-intake-is-accepted). Read the contract with `clm_get_contract` only when the result does not confirm the filing or another value you need.
 
 Send `contract.endDate`, or `contract.isOpenEnded: true`. Set source values explicitly: otherwise `status` defaults to `active`, `autoRenewing` to true, the renewal period to 1 year and the notice period to 1 month.
 
@@ -142,7 +144,7 @@ If upload fails or policy blocks it, stop and tell the user. Follow [transfer or
 
 In Cursor CLI, Codex CLI and Claude Code, restrict upload egress to the prepared upload host. Without enforceable restrictions, keep uploads approval-gated or use a fallback. For Cursor, restrict the shell rule to the exact HTTPS origin from the configured MCP connection and the `/mcp/files/v1.` path prefix. Also deny a second `://` and standalone flags `-x`, `--proxy`, `--resolve`, `--connect-to`, `-k`, `--insecure`, `-K`, and `--config`. Match arguments, not substrings in base64url tokens. The glob alone is not a security boundary.
 
-**3. Submit through the chosen intake path.** For a known external record, return to [sync submission](#sync-a-record-from-another-system); otherwise follow [managed import](#managed-import). Then follow [accepted intake](#after-intake-is-accepted) and read the resulting contracts back. Acceptance is not completed extraction. Related classification neither attaches to another contract nor searches for a parent.
+**3. Submit through the chosen intake path.** For a known external record, return to [sync submission](#sync-a-record-from-another-system); otherwise follow [managed import](#managed-import). Then follow [accepted intake](#after-intake-is-accepted). Read a resulting contract with `clm_get_contract` only when the result does not confirm its filing or another value you need. Acceptance is not completed extraction. Related classification neither attaches to another contract nor searches for a parent.
 
 ## When something goes wrong
 
@@ -154,4 +156,4 @@ In Cursor CLI, Codex CLI and Claude Code, restrict upload egress to the prepared
 | 400 `code: "custom"` on `endDate` | the open-ended rule above |
 | the tools are missing entirely | follow [readiness and recovery](../SKILL.md#errors) |
 
-**Done when:** successful intake outcomes establish the requested contracts, and you report per-item failures and extraction-review status. Use `clm_get_import_status` when the managed import has no terminal outcome yet, and `clm_get_contract` when the result cannot confirm the requested filing.
+**Done when:** successful intake outcomes establish the requested contracts, and you report per-item failures and extraction-review status. Use `clm_get_import_status` when the managed import returned no Task and has no terminal outcome yet, and `clm_get_contract` when the result cannot confirm the requested filing.
