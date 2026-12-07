@@ -10,7 +10,7 @@ For an unsupported value, currency, null-presence, or custom-field filter, first
 
 `updatedSince` can combine with business filters. An `updatedSince`-only legacy sync remains unbound, and it is not an end-date filter or renewal window.
 
-Each list row carries `title`, `status`, `categoryId`, `startDate`, `endDate`, `autoRenewing`, `noticeDate`, `isInNoticePeriod`, `isOpenEnded`, `financialAnnualValue`, `financialValueCurrency`, `liabilitySummary`, `governingLaw`, `jurisdiction`, `partiesSummary`, `customFieldValues`, and `entityStatus`. Use the row’s `updatedAt` as `expectedUpdatedAt`. Use `clm_get_contract` when you need description, notes, notice period, notice deadline or renewal period fields, or attached files.
+Each list row carries `title`, `status`, `categoryId`, `startDate`, `endDate`, `autoRenewing`, `noticeDate`, `isInNoticePeriod`, `isOpenEnded`, `financialAnnualValue`, `financialValueCurrency`, `liabilitySummary`, `governingLaw`, `jurisdiction`, `partiesSummary`, `customFieldValues`, and `entityStatus`. Use the row’s `updatedAt` as `expectedUpdatedAt`. For portfolio deadline reviews, use `noticeDate` from each list row. Use `clm_get_contract` only when you need details such as the underlying notice period, renewal period, description, notes, or attached files.
 
 Where the filtered set is still too large to page, say so before answering and offer a narrower supported question.
 
