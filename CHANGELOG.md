@@ -4,6 +4,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+- The [import guide](skills/contracko/references/importing-contracts.md) now keeps the accepted count and the extracted-field summary for the delivered result when an import returns a Task.
 - The [import guide](skills/contracko/references/importing-contracts.md) now lets the client deliver the result when an import returns a Task, and reads a contract after intake only when the result does not confirm what was needed.
 - Write guidance now treats the saved values in a successful result as confirmation. Read again only after an unknown outcome or when the result cannot show what was saved.
 - Added the `contract.notice_deadline.approaching` event to the [Events reference](skills/contracko/references/events.md), with its `daysAhead` and `folderId` options.
