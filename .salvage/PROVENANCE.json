@@ -1,0 +1,239 @@
+{
+  "schema": "salvage-provenance/v1",
+  "host": "m1",
+  "repository": "contracko/contracko-skills",
+  "worktree": "/Users/openclaw/dev/contracko-skills-worktrees/mcp-saved-values-tasks-events",
+  "branch": "docs/mcp-saved-values-tasks-events",
+  "baseSha": "f03ea821405788cff806a08fb3aad908c7a8a67b",
+  "headSha": "9fa22afcaee7994873144e73876cb655700fc9cc",
+  "lastActivityAt": "2026-12-05T21:10:06.000Z",
+  "sessions": [],
+  "linearTickets": [],
+  "pullRequests": [
+    {
+      "number": 74,
+      "url": "https://github.com/contracko/contracko-skills/pull/74",
+      "state": "OPEN"
+    }
+  ],
+  "reason": "no-live-turn-24h",
+  "evidence": [],
+  "droppedEvidence": [
+    {
+      "path": ".cache/pr-7607-units.log",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "regenerable-ignored-output"
+    },
+    {
+      "worktree": "/Users/openclaw/dev/contracko-app/worktrees/ctd-4839-contract-first-test-assurance",
+      "path": ".codex/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "worktree": "/Users/openclaw/dev/contracko-app/worktrees/ctd-4839-contract-first-test-assurance",
+      "path": "playwright-report/",
+      "reason": "regenerable-ignored-output",
+      "count": 5
+    },
+    {
+      "worktree": "/Users/openclaw/dev/contracko-app/worktrees/ctd-4839-contract-first-test-assurance",
+      "path": "test-results/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "path": ".cache/eslint",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/linear/pr-body-ctd-8579.md",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/prepush/hook-outcomes.jsonl",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.pid",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/ready.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/runtime.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "worktree": "/Users/openclaw/.paseo/worktrees/0njgqtsf/ctd-8579-remove-the-mcp_feedback-flag-and-invite-agent",
+      "path": "node_modules/",
+      "reason": "superseded-ignored-output",
+      "count": 116959
+    },
+    {
+      "path": ".cache/eslint",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/CTD-8621-contracko-skill.patch",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/blocked-typecheck.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/discovery.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/discovery.json.payload.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/discovery.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/exception-commit.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/typecheck-brief.md",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/worker-registration.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/prepush/hook-outcomes.jsonl",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.pid",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/ready.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/runtime.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "worktree": "/Users/openclaw/.paseo/worktrees/0njgqtsf/ctd-8621-mcp-calls-slice-1-write-results-confirm-what-was",
+      "path": "docs/",
+      "reason": "superseded-ignored-output",
+      "count": 2
+    },
+    {
+      "worktree": "/Users/openclaw/.paseo/worktrees/0njgqtsf/ctd-8621-mcp-calls-slice-1-write-results-confirm-what-was",
+      "path": "node_modules/",
+      "reason": "superseded-ignored-output",
+      "count": 117289
+    },
+    {
+      "path": ".cache/eslint",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/slice3-registration.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/mcp-proposal/slice3-result.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.pid",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/ready.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/runtime.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "worktree": "/Users/openclaw/.paseo/worktrees/0njgqtsf/ctd-8623-mcp-calls-slice-3-events-that-start-work",
+      "path": "node_modules/",
+      "reason": "superseded-ignored-output",
+      "count": 116959
+    },
+    {
+      "path": ".cache/eslint",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.log",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/dev.pid",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/ready.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/worktree-bootstrap/runtime.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "worktree": "/Users/openclaw/.paseo/worktrees/0njgqtsf/ctd-8628-mcp-document-search-intermittent-http-500-with-no",
+      "path": "node_modules/",
+      "reason": "superseded-ignored-output",
+      "count": 117289
+    },
+    {
+      "worktree": "/Users/openclaw/dev/contracko-skills-worktrees/mcp-saved-values-tasks-events",
+      "path": "scripts/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "worktree": "/Users/openclaw/dev/contracko-skills-worktrees/mcp-saved-values-tasks-events",
+      "path": "tests/",
+      "reason": "regenerable-ignored-output",
+      "count": 6
+    }
+  ]
+}
