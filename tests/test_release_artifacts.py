@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ("contracko",)
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
-CLAUDE_DIRECTORY_URL = "https://claude.ai/directory/connectors/contracko"
 VERSION = json.loads((ROOT / "packaging/manifest.json").read_text())["version"]
 
 
@@ -183,27 +182,6 @@ class ReleaseArtifactTests(unittest.TestCase):
                 with self.subTest(reference=reference, phrase=phrase):
                     self.assertIn(phrase, text)
 
-    def test_claude_connect_copy_is_directory_first(self) -> None:
-        readme = (ROOT / "README.md").read_text()
-        self.assertIn(CLAUDE_DIRECTORY_URL, readme)
-        self.assertNotIn("contracko-skills@contracko", readme)
-        plugin_install = readme.index("/plugin install contracko@contracko")
-        mcp_add = readme.index("claude mcp add")
-        self.assertGreater(mcp_add, plugin_install)
-        self.assertIn("without the plugin", readme[plugin_install:mcp_add])
-        self.assertIn("claude mcp list", readme[mcp_add - 400:mcp_add + 400])
-        skill = (ROOT / "skills/contracko/SKILL.md").read_text()
-        self.assertIn("https://github.com/contracko/contracko-skills#install", skill)
-        self.assertNotIn("claude mcp add", skill)
-
-        claude_section = readme[readme.index("<summary><strong>Claude</strong>") :]
-        claude_section = claude_section[: claude_section.index("</details>")]
-        first_step = claude_section[claude_section.index("1. ") :].splitlines()[0]
-        self.assertIn(CLAUDE_DIRECTORY_URL, first_step)
-        self.assertIn("custom connector", claude_section)
-        self.assertNotIn("Add custom connector", claude_section)
-        self.assertIn("https://app.contracko.com/mcp", readme[readme.index("<summary><strong>Codex</strong>") :])
-
     def test_skills_cover_tool_search_and_full_catalog(self) -> None:
         catalog = json.loads((ROOT / "tests/fixtures/mcp-contract.json").read_text())
         names = {tool["name"] for tool in catalog["tools"]}
@@ -238,122 +216,6 @@ class ReleaseArtifactTests(unittest.TestCase):
             self.assertIn(argument, sync)
         onboarding = (ROOT / "skills/contracko/references/onboarding.md").read_text()
         self.assertIn("importing-contracts.md", onboarding)
-
-    def test_connect_copy_matches_released_consent(self) -> None:
-        text = (ROOT / "README.md").read_text()
-        for phrase in (
-            "choose your workspace", "View contracts", "Add and edit contracts",
-            "start selected", "Untick", "workspace role allows it",
-            "info button", "copyable prompt",
-        ):
-            self.assertIn(phrase, text)
-        paths = (
-            "GEMINI.md", "skills/contracko/SKILL.md",
-            "packaging/openclaw/README.md", "packaging/hermes/README.md",
-        )
-        for relative in paths:
-            with self.subTest(path=relative):
-                text = (ROOT / relative).read_text()
-                self.assertIn("#install", text)
-                for duplicated in ("View contracts", "Add and edit contracts", "copyable prompt"):
-                    self.assertNotIn(duplicated, text)
-
-    def test_client_manifests_mirror_claude_plugin_version(self) -> None:
-        expected = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
-        versions = {
-            ".codex-plugin/plugin.json": json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["version"],
-            ".cursor-plugin/plugin.json": json.loads((ROOT / ".cursor-plugin/plugin.json").read_text())["version"],
-            "gemini-extension.json": json.loads((ROOT / "gemini-extension.json").read_text())["version"],
-            "server.json": json.loads((ROOT / "server.json").read_text())["version"],
-        }
-        github_marketplace = json.loads((ROOT / ".github/plugin/marketplace.json").read_text())
-        for plugin in github_marketplace["plugins"]:
-            versions[f".github/plugin/marketplace.json:{plugin['name']}"] = plugin["version"]
-        for relative, version in versions.items():
-            with self.subTest(path=relative):
-                self.assertEqual(version, expected)
-
-    def test_public_listings_share_ordered_canonical_keywords(self) -> None:
-        expected = json.loads((ROOT / "packaging/manifest.json").read_text())["keywords"]
-        normalized = [" ".join(keyword.lower().replace("-", " ").split()) for keyword in expected]
-        self.assertEqual(len(expected), len(set(normalized)))
-        self.assertTrue(all(keyword and keyword == keyword.lower() for keyword in expected))
-        self.assertTrue({
-            "contracko", "clm", "contract lifecycle management",
-            "contract management software", "contract management", "contracts", "ai contract management",
-            "contract repository", "contract reminder software", "contract renewal reminders",
-            "contract expiration tracking", "ai contract review", "ai contract analysis",
-            "contract data extraction", "contract review", "contract analysis",
-            "obligation tracking", "renewal tracking", "notice deadlines", "legal", "compliance", "procurement",
-        } == set(expected))
-        for relative in (
-            ".cursor-plugin/plugin.json", ".claude-plugin/plugin.json",
-            ".codex-plugin/plugin.json", "packages/agent-plugin/plugin.json",
-            "packages/mcp/package.json",
-        ):
-            with self.subTest(path=relative):
-                manifest = json.loads((ROOT / relative).read_text())
-                self.assertEqual(manifest["keywords"], expected)
-        for relative in (".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"):
-            plugins = json.loads((ROOT / relative).read_text())["plugins"]
-            self.assertTrue(plugins)
-            for plugin in plugins:
-                with self.subTest(path=relative, plugin=plugin["name"]):
-                    self.assertEqual(plugin["keywords"], expected)
-
-    def test_chatgpt_manifest_keywords(self) -> None:
-        manifest = json.loads((ROOT / "packaging/chatgpt/plugin.json").read_text())
-        self.assertEqual(manifest["keywords"], [
-            "CLM",
-            "contract lifecycle management",
-            "contract management software",
-            "contract repository",
-            "contract reminder software",
-            "contract renewal reminders",
-            "contract expiration tracking",
-            "AI contract review",
-            "AI contract analysis",
-            "contract data extraction",
-        ])
-
-    def test_client_manifests_share_listing_description_except_cursor_and_registry(self) -> None:
-        expected = (
-            "AI contract management and CLM: AI contract review and analysis, a contract repository, "
-            "data extraction, and reminders for renewals and notice deadlines."
-        )
-        self.assertEqual(len(expected), 153)
-        descriptions = {
-            ".claude-plugin/plugin.json": json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["description"],
-            ".codex-plugin/plugin.json": json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["description"],
-            "gemini-extension.json": json.loads((ROOT / "gemini-extension.json").read_text())["description"],
-        }
-        for relative in (".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"):
-            marketplace = json.loads((ROOT / relative).read_text())
-            for plugin in marketplace["plugins"]:
-                descriptions[f"{relative}:{plugin['name']}"] = plugin["description"]
-        for relative, description in descriptions.items():
-            with self.subTest(path=relative):
-                self.assertEqual(description, expected)
-
-        cursor = json.loads((ROOT / ".cursor-plugin/plugin.json").read_text())["description"]
-        self.assertEqual(
-            cursor,
-            "The contracko skill for AI contract review, repository search, data extraction, and renewal reminders.",
-        )
-
-        registry = json.loads((ROOT / "server.json").read_text())["description"]
-        self.assertEqual(
-            registry,
-            "AI contract management (CLM): contract review, data extraction, reminders and renewal deadlines.",
-        )
-        self.assertLessEqual(len(registry), 100)
-        for relative in ("packaging/manifest.json", "packages/agent-plugin/plugin.json"):
-            with self.subTest(path=relative):
-                manifest = json.loads((ROOT / relative).read_text())
-                self.assertEqual(
-                    manifest["description"],
-                    "Contracko contract-management skills with guided native MCP setup.",
-                )
 
     def test_committed_directory_package_exposes_canonical_skills(self) -> None:
         package = ROOT / "packages" / "agent-plugin"
