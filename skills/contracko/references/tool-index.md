@@ -1,6 +1,6 @@
 # Contracko MCP tool index
 
-81 definitions: 79 normal tools plus two Claude-chat upload-panel tools. Availability depends on scopes, capability policy and client. [Readiness and tool choice](../SKILL.md#connect-and-discover), [billing behaviour](../SKILL.md#billing-and-allowances), [imports](importing-contracts.md), [AI review](reviewing-ai-analysis.md), and [portfolio review](portfolio-review.md) own the instructions.
+80 definitions: 78 normal tools plus two Claude-chat upload-panel tools. Availability depends on scopes, capability policy and client. [Readiness and tool choice](../SKILL.md#connect-and-discover), [billing behaviour](../SKILL.md#billing-and-allowances), [imports](importing-contracts.md), [AI review](reviewing-ai-analysis.md), and [portfolio review](portfolio-review.md) own the instructions.
 
 ## Connection
 
@@ -14,7 +14,7 @@
 | Tool | Scope | Facts |
 |---|---|---|
 | `clm_list_contracts` | `contract:read` | Paginated records with business filters and filing state. |
-| `clm_get_contract` | `contract:read` | One contract, including filing state. |
+| `clm_get_contract` | `contract:read` | Details and files for 1 to 20 contracts from `ids`, in request order. A contract that cannot be read comes back as an `items` entry with `error.code` `NOT_FOUND` or `READ_FAILED`; the others are still returned. |
 | `clm_list_folders` | `contract:read` | Visible folders; `continuation` pagination, separate from contract cursors. |
 | `clm_get_folder` | `contract:read` | Visible path, visibility, permission and bounded members. |
 | `clm_create_folder` | `contract:write` | Creates a root folder or child of a visible parent. |
@@ -59,8 +59,7 @@
 | `clm_create_upload_url` | `contract:write` | Short-lived upload destination; `ifUploadUrlUnreachable` supplies a fallback. |
 | `clm_ingest_contract` | `contract:write` | Existing external-record sync; see [import or sync rule](importing-contracts.md#choose-import-or-sync). |
 | `clm_add_contract_documents` | `contract:write` | Existing-contract documents; see [attachments](importing-contracts.md#add-contract-documents). |
-| `clm_update_contract` | `contract:write` | Partial update with latest `updatedAt`. |
-| `clm_bulk_update_contracts` | `contract:write` | Up to 100 independent updates. |
+| `clm_update_contract` | `contract:write` | Partial updates for 1 to 100 contracts from `updates`, each with its own latest `expectedUpdatedAt`. Updates are independent: each `results` entry has `updated`, the saved values and new `updatedAt`, or an `errorCode` (`conflict`, `denied`, `invalid`, `not_found`, `busy` or `failed`). On `conflict`, re-read that contract; retry only failed entries. |
 | `clm_add_contract_comment` | `contract:write` | Adds a comment and emails followers. |
 | `clm_create_contract_type` | `contract:write` | Creates definitions, not AI fields or re-extractions; existing-contract notifications/calendar feeds stay unchanged. |
 | `clm_update_contract_type` | `contract:write` | Supplied `fields` replace the whole field set. |

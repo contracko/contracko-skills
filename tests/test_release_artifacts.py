@@ -185,11 +185,11 @@ class ReleaseArtifactTests(unittest.TestCase):
     def test_skills_cover_tool_search_and_full_catalog(self) -> None:
         catalog = json.loads((ROOT / "tests/fixtures/mcp-contract.json").read_text())
         names = {tool["name"] for tool in catalog["tools"]}
-        self.assertEqual(len(names), 81)
+        self.assertEqual(len(names), 80)
         panel_tools = {"clm_show_upload_widget", "clm_prepare_widget_upload"}
-        self.assertEqual(len(names - panel_tools), 79)
+        self.assertEqual(len(names - panel_tools), 78)
         index = (ROOT / "skills/contracko/references/tool-index.md").read_text()
-        self.assertIn("81 definitions: 79 normal tools plus two Claude-chat upload-panel tools", index)
+        self.assertIn("80 definitions: 78 normal tools plus two Claude-chat upload-panel tools", index)
         self.assertEqual({name for name in names if f"`{name}`" not in index}, set())
 
         skill = (ROOT / "skills/contracko/SKILL.md").read_text()

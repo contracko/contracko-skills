@@ -1,6 +1,6 @@
 {
   "source": "Contracko released MCP catalog",
-  "revision": "50263e5bc4aae799b903b10777e52335ce0b63e1",
+  "revision": "b301f5d33c31ac76fb2876bbdcb936eded945c54",
   "tools": [
     {
       "name": "auth_validate",
@@ -65,22 +65,6 @@
         "boundary": "workspace",
         "kind": "update",
         "retry": "key"
-      }
-    },
-    {
-      "name": "clm_bulk_update_contracts",
-      "introducedInCapabilityPolicyVersion": 4,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Update contracts in bulk"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "update",
-        "retry": "version"
       }
     },
     {
@@ -404,7 +388,7 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
-        "title": "Get contract"
+        "title": "Get contracts"
       },
       "effect": {
         "boundary": "workspace",
@@ -1270,7 +1254,7 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
-        "title": "Update contract"
+        "title": "Update contracts"
       },
       "effect": {
         "boundary": "workspace",
