@@ -4,6 +4,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+- The Contracko skill now invites feedback on unclear instructions, confusing results and friction while using the tools.
 - Updated the [tool index](skills/contracko/references/tool-index.md) to the current tool list. `clm_bulk_update_contracts` is no longer listed. `clm_update_contract` now takes 1 to 100 updates in one call and `clm_get_contract` takes 1 to 20 IDs, each with per-item errors.
 - The [import guide](skills/contracko/references/importing-contracts.md) now keeps the accepted count and the extracted-field summary for the delivered result when an import returns a Task.
 - The [import guide](skills/contracko/references/importing-contracts.md) now lets the client deliver the result when an import returns a Task, and reads a contract after intake only when the result does not confirm what was needed.
