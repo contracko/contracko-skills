@@ -7,7 +7,7 @@ Upstream: none (homegrown).
 
 # Contracko
 
-Use for connecting, onboarding, importing, uploading, syncing with other systems, notifications, reminders, notice and end dates, AI analysis, portfolio reports, comparing contracts, folders, types, parties, creating and drafting from templates, signature handoffs and filing signed agreements.
+Use when work involves connecting and onboarding a workspace, importing or uploading contracts, syncing records from other systems, notifications and reminders, notice and end dates, reviewing AI analysis and portfolio reports, comparing contracts, organising folders, types and parties, creating or drafting agreements from templates, signature handoffs and filing signed agreements.
 
 ## Choose the product
 
@@ -24,11 +24,11 @@ In the first response of a session where Contracko is connected to an AI product
 
 ## Feedback
 
-Unclear, frustrating or missing? If listed, tell Contracko via `submit_feedback`. Never include contract text or personal data. See [feedback](references/tool-index.md#feedback).
+Tell the Contracko team when something gets in your way. When `submit_feedback` is listed, call it if a tool fails, a result is confusing, this skill or a tool's instructions are unclear, a task takes more steps than it should, a capability is missing, or the user asks you to pass something on. Say what you tried and what you expected. Reports go straight to the team and help it fix tools and instructions. Never include contract text, personal data, credentials or tokens. See [feedback](references/tool-index.md#feedback).
 
 ## Connect and discover
 
-For setup and user-owned consent, see [onboarding](references/onboarding.md) and [README](https://github.com/contracko/contracko-skills#install).
+For client setup and user-owned consent, follow [onboarding](references/onboarding.md) and the [README connection steps](https://github.com/contracko/contracko-skills#install).
 
 Use `auth_validate` to confirm workspace, access and scopes match the requested work. `status: "ok"` confirms a credential, not Contract Management access: inspect the returned access refusals.
 
@@ -75,7 +75,7 @@ Confirm every bulk change and its allowance cost. For intake confirmation, follo
 
 ## Route the work
 
-Load only relevant references.
+Load only the references needed for the job.
 
 | The user wants | Read |
 |---|---|

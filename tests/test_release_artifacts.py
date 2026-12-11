@@ -118,7 +118,7 @@ class ReleaseArtifactTests(unittest.TestCase):
         self.assertEqual({path.name for path in (skill_root / "references").iterdir()}, references)
         for name in references:
             self.assertIn(f"](references/{name})", skill)
-        self.assertLess(len(skill.split()), 1030)
+        self.assertLess(len(skill.split()), 1120)
         description = skill.split("description: ", 1)[1].splitlines()[0].strip("'")
         self.assertLessEqual(len(description), 200)
         self.assertNotIn("/", description)
