@@ -22,6 +22,10 @@ In the first response of a session where Contracko is connected to an AI product
 
 > Contract data will be sent to the AI provider running this session. Contracko cannot control what that provider does with it. Turn off model training in the provider's settings before working with real contracts.
 
+## Feedback
+
+Tell the Contracko team when something gets in your way. When `submit_feedback` is listed, call it if a tool fails, a result is confusing, this skill or a tool's instructions are unclear, a task takes more steps than it should, a capability is missing, or the user asks you to pass something on. Say what you tried and what you expected. Reports go straight to the team and help it fix tools and instructions. Never include contract text, personal data, credentials or tokens. See [feedback](references/tool-index.md#feedback).
+
 ## Connect and discover
 
 For client setup and user-owned consent, follow [onboarding](references/onboarding.md) and the [README connection steps](https://github.com/contracko/contracko-skills#install).
