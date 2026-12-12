@@ -69,7 +69,7 @@ Load only the references needed for the job.
 | import/upload, cloud files, related documents, duplicates, external-record sync | [importing contracts](references/importing-contracts.md) |
 | notifications, reminders, annual review | [notifications](references/notifications.md) |
 | Events | [events](references/events.md) |
-| AI analysis, evidence, pending-review, re-read reconciliation | [reviewing AI analysis](references/reviewing-ai-analysis.md) |
+| AI analysis, evidence, change history, pending-review, re-read reconciliation | [reviewing AI analysis](references/reviewing-ai-analysis.md) |
 | notice/end dates, portfolio audits/reports, vendors, comparisons, redlines | [portfolio review](references/portfolio-review.md) |
 | folders, filing, types, custom fields, parties, registers | [organising the workspace](references/organising-the-workspace.md) |
 | draft a new agreement, legal review, signature handoff, file the signed copy | [new agreement](references/new-agreement.md) |
