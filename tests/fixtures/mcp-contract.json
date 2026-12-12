@@ -1,6 +1,6 @@
 {
   "source": "Contracko released MCP catalog",
-  "revision": "b301f5d33c31ac76fb2876bbdcb936eded945c54",
+  "revision": "9411f17183282f4bbd8c1cab6e732243edee1ea4",
   "tools": [
     {
       "name": "auth_validate",
@@ -665,6 +665,22 @@
       }
     },
     {
+      "name": "clm_list_activity",
+      "introducedInCapabilityPolicyVersion": 5,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List contract or party activity"
+      },
+      "effect": {
+        "boundary": "workspace",
+        "kind": "read",
+        "retry": "read"
+      }
+    },
+    {
       "name": "clm_list_contract_comments",
       "introducedInCapabilityPolicyVersion": 3,
       "annotations": {
@@ -915,7 +931,7 @@
             "type": "string"
           },
           "type": {
-            "description": "Type filter",
+            "description": "Legal form: individual, company, non-profit or government. Does not filter by relationship.",
             "enum": [
               "individual",
               "company",

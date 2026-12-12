@@ -1,6 +1,6 @@
 # Contracko MCP tool index
 
-80 definitions: 78 normal tools plus two Claude-chat upload-panel tools. Availability depends on scopes, capability policy and client. [Readiness and tool choice](../SKILL.md#connect-and-discover), [billing behaviour](../SKILL.md#billing-and-allowances), [imports](importing-contracts.md), [AI review](reviewing-ai-analysis.md), and [portfolio review](portfolio-review.md) own the instructions.
+81 definitions: 79 normal tools plus two Claude-chat upload-panel tools. Availability depends on scopes, capability policy and client. [Readiness and tool choice](../SKILL.md#connect-and-discover), [billing behaviour](../SKILL.md#billing-and-allowances), [imports](importing-contracts.md), [AI review](reviewing-ai-analysis.md), and [portfolio review](portfolio-review.md) own the instructions.
 
 ## Connection
 
@@ -35,6 +35,7 @@
 | `clm_read_contract_document` | `contract:read` | Bounded cited sections. |
 | `clm_get_contract_document_download_url` | `contract:read` | Original or preview URL, expiring in 15 minutes. |
 | `clm_list_contract_comments` | `contract:read` | Comments on one contract. |
+| `clm_list_activity` | `contract:read` | Audit history of one contract or one party, newest first: who did what and when, with field changes and each entry's origin (person, AI or integration). Filters by person, origin, event type and time. Text values are redacted. |
 
 ## Document re-reads
 

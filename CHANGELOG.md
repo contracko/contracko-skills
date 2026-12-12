@@ -4,6 +4,8 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+- Added `clm_list_activity` to the [tool index](skills/contracko/references/tool-index.md) and a [change history section](skills/contracko/references/reviewing-ai-analysis.md#who-changed-what): read who changed a contract or party and when, and whether a person or AI entered a value.
+- Re-pinned the contract fixture to the current tool catalog.
 - The Contracko skill now invites feedback on unclear instructions, confusing results and friction while using the tools.
 - Updated the [tool index](skills/contracko/references/tool-index.md) to the current tool list. `clm_bulk_update_contracts` is no longer listed. `clm_update_contract` now takes 1 to 100 updates in one call and `clm_get_contract` takes 1 to 20 IDs, each with per-item errors.
 - The [import guide](skills/contracko/references/importing-contracts.md) now keeps the accepted count and the extracted-field summary for the delivered result when an import returns a Task.

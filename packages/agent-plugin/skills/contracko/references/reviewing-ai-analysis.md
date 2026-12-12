@@ -47,4 +47,22 @@ Quote the `evidenceQuote` (or the cited section) when the user is deciding somet
 Never paste a download URL into the chat if you can avoid it. Fetch, then summarise. The URL expires in 15 minutes.
 
 
+## Who changed what
+
+`clm_list_activity` returns the audit history of one contract (`contractId`) or one party (`partyId`), newest first: who did what and when, with the fields that changed. Give exactly one of the two IDs. It reads one record per call and does not search the whole workspace. It needs `contract:read`.
+
+Narrow with filters instead of paging through everything:
+
+| The user asks | Pass |
+|---|---|
+| what a specific person changed | `actor`: `me`, a user ID or an email address |
+| what AI entered | `origins`, for example `["ai_extraction"]` |
+| what happened in a period | `since` and `before`, as UTC times |
+| one kind of entry | `eventTypes`, for example `["contract.updated"]` |
+| only who and when | `includeChanges: false` |
+
+`origin` says how an entry was made: `ai_extraction` (read from the document by AI), `ai_chat` (Contracko's assistant), `ai_suggestion` (an accepted AI suggestion), `mcp`, `integration_api`, or `app`. An `app` entry with an `actor` is a person working in Contracko; without one it is an automatic system event. Name the origin when the user asks whether a person or AI set a value.
+
+Text values in changes are redacted, so report that the field changed, not text you cannot see. For older entries, follow `nextCursor` with the same filters, and say so when you stopped before the start of the history.
+
 **Done when:** findings have evidence, severity and extraction-review status, and any unavailable evidence is named.
