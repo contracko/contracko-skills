@@ -130,15 +130,17 @@ file --mime-type -b contract.pdf
 
 Reading a PDF to size it defeats the entire point of this path.
 
+For `stat`, `file` and `curl`, use the absolute local path as one literal argument. In a POSIX-compatible shell, enclose the path in single quotes and replace each embedded apostrophe with `'\''`. If the client accepts an argument array, pass the path directly as one element.
+
 **2. PUT the bytes only to the returned `uploadUrl`.** `clm_create_upload_url` returns a destination valid for one hour and a reference. Compare the parsed destination with the configured Contracko MCP server URL from the connection settings. Require HTTPS and the exact same origin (hostname and port). Require the pathname to start with `/mcp/files/v1.` and reject URLs containing a username or password. If you cannot verify the configured origin or the destination fails a check, offer the signed-in browser upload flow. Otherwise, keep the returned URL unchanged. Never upload contract bytes to third-party hosts or file-sharing services, including as a workaround for a blocked upload.
 
 For a PDF, execute exactly one literal command:
 
 ```bash
-curl -T "<file>" -H "Content-Type: application/pdf" "<uploadUrl>"
+curl -T '/absolute/path/contract.pdf' -H 'Content-Type: application/pdf' '<uploadUrl>'
 ```
 
-Replace `<file>` with the local path and `<uploadUrl>` with the real returned URL inline when executing. For another accepted file type, use the matching declared `Content-Type`; the server requires this header. Run the upload as one command, with no chaining, subshell, URL file, variable, extra destination, or added curl options. Do not follow redirects. This plain curl command does not display HTTP status; exit code zero alone does not prove the bytes arrived. If it completes with no transport error or upload-error response, continue to the intake call using the returned reference, but do not claim upload or filing success yet. Contracko validates stored bytes before creating a contract. Confirm the intake outcome from the result. If it does not establish the requested filing, use `clm_get_contract` with the returned contract ID to verify the destination. If intake returns `UPLOAD_NOT_RECEIVED`, stop and tell the user or use an offered fallback. Do not retry intake as an upload-status polling loop.
+Pass the actual path and unchanged returned URL inline as separate literal arguments. Apply the same shell quoting to the URL. If the client cannot preserve each value as one unchanged argument, or either value contains curl glob characters (`[`, `]`, `{`, `}`), use the signed-in browser upload flow. For another accepted file type, use the matching declared `Content-Type`; the server requires this header. Run the upload as one command, with no chaining, subshell, URL file, variable, extra destination, or added curl options. Do not follow redirects. This plain curl command does not display HTTP status; exit code zero alone does not prove the bytes arrived. If it completes with no transport error or upload-error response, continue to the intake call using the returned reference, but do not claim upload or filing success yet. Contracko validates stored bytes before creating a contract. Confirm the intake outcome from the result. If it does not establish the requested filing, use `clm_get_contract` with the returned contract ID to verify the destination. If intake returns `UPLOAD_NOT_RECEIVED`, stop and tell the user or use an offered fallback. Do not retry intake as an upload-status polling loop.
 
 If upload fails or policy blocks it, stop and tell the user. Follow [transfer order](#getting-the-bytes-there); keep policy intact.
 
