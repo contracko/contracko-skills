@@ -1,6 +1,6 @@
 {
   "source": "Contracko released MCP catalog",
-  "revision": "9411f17183282f4bbd8c1cab6e732243edee1ea4",
+  "revision": "fc39026bdc04a766c4b1ea503e963d0ca58223cb",
   "tools": [
     {
       "name": "auth_validate",
@@ -672,7 +672,7 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
-        "title": "List contract or party activity"
+        "title": "List activity history"
       },
       "effect": {
         "boundary": "workspace",
@@ -836,6 +836,18 @@
           "noticeDateTo": {
             "description": "Computed non-null notice date <= YYYY-MM-DD (inclusive).",
             "format": "date",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Only contracts owned by this member: \"me\", \"none\" for no owner, or a member email, user ID or exact name.",
+            "maxLength": 320,
+            "minLength": 1,
+            "type": "string"
+          },
+          "ownerNot": {
+            "description": "Leave out contracts owned by this member: \"me\" or a member email, user ID or exact name. Contracts with no owner stay in.",
+            "maxLength": 320,
+            "minLength": 1,
             "type": "string"
           },
           "query": {

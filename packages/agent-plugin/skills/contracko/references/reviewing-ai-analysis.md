@@ -49,13 +49,33 @@ Never paste a download URL into the chat if you can avoid it. Fetch, then summar
 
 ## Who changed what
 
-`clm_list_activity` returns the audit history of one contract (`contractId`) or one party (`partyId`), newest first: who did what and when, with the fields that changed. Give exactly one of the two IDs. It reads one record per call and does not search the whole workspace. It needs `contract:read`.
+`clm_list_activity` returns audit history, newest first: who did what and when, with the fields that changed. It needs `contract:read` and returns only what the connected member can view. Give one scope per call; scopes do not combine.
+
+| Scope | Pass |
+|---|---|
+| one contract | `contractId` |
+| up to 10 contracts in one call | `contractIds`; the whole call is refused if any one is not viewable |
+| a party, contract type, folder or location | `partyId`, `contractTypeId`, `folderId` or `locationId` |
+| one person across the workspace | only `actor`, with no scope ID |
+
+With only `actor`, the result is that person's activity on contracts, at most 10 entries per page; folder, party and settings events are left out. Contract type history follows the app's audit access, so a member without that access sees none.
+
+Pick the view that answers the question:
+
+| The user asks | Pass |
+|---|---|
+| who or what set the current value of a field | `view: "provenance"`, with `fields` for specific ones; contracts only |
+| who was most active, or how much came from AI | `view: "summary"`; needs a scope ID |
+| what happened, entry by entry | no `view` |
+
+Provenance returns the latest change per field. A field with no entry has no recorded origin, so say that and do not guess. If the result says `complete: false`, older changes were not scanned; say so.
 
 Narrow with filters instead of paging through everything:
 
 | The user asks | Pass |
 |---|---|
-| what a specific person changed | `actor`: `me`, a user ID or an email address |
+| what a specific person changed | `actor`: `me`, an email address, a user ID or an exact member name |
+| changes to specific fields | `fields`, for example `["endDate", "owner"]` |
 | what AI entered | `origins`, for example `["ai_extraction"]` |
 | what happened in a period | `since` and `before`, as UTC times |
 | one kind of entry | `eventTypes`, for example `["contract.updated"]` |
