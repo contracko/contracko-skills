@@ -2,7 +2,7 @@
 
 ## Filter first, then page
 
-`clm_list_contracts` supports `status`, `categoryId`, `counterpartyId`, `query`, `endDateFrom`, `endDateTo`, `noticeDateFrom`, `noticeDateTo`, `updatedSince`, and a valid visible `folderId`. These filters combine with AND. `query` is a literal, trimmed, case-insensitive substring of the title and assigned Party B display or legal name, including historical names. It is not semantic search. `clm_search_contract_documents` searches document text, not these fields.
+`clm_list_contracts` supports `status`, `categoryId`, `counterpartyId`, `query`, `endDateFrom`, `endDateTo`, `noticeDateFrom`, `noticeDateTo`, `updatedSince`, `owner`, `ownerNot`, and a valid visible `folderId`. These filters combine with AND. `owner` takes `me`, `none` for contracts without an owner, or a member's email address, user ID or exact name. `ownerNot` takes the same values except `none`, and keeps contracts with no owner in the result. `query` is a literal, trimmed, case-insensitive substring of the title and assigned Party B display or legal name, including historical names. It is not semantic search. `clm_search_contract_documents` searches document text, not these fields.
 
 Use the narrowest supported server criteria first. Then follow `nextCursor` until it is `null`, repeating the same normalized filters and `updatedSince` if used. `limit` may change between calls. Cursors are opaque: never edit one. If any filter changes, restart without a cursor.
 

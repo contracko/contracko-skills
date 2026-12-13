@@ -13,7 +13,7 @@
 
 | Tool | Scope | Facts |
 |---|---|---|
-| `clm_list_contracts` | `contract:read` | Paginated records with business filters and filing state. |
+| `clm_list_contracts` | `contract:read` | Paginated records with business filters, including `owner` and `ownerNot`, and filing state. |
 | `clm_get_contract` | `contract:read` | Details and files for 1 to 20 contracts from `ids`, in request order. A contract that cannot be read comes back as an `items` entry with `error.code` `NOT_FOUND` or `READ_FAILED`; the others are still returned. |
 | `clm_list_folders` | `contract:read` | Visible folders; `continuation` pagination, separate from contract cursors. |
 | `clm_get_folder` | `contract:read` | Visible path, visibility, permission and bounded members. |
@@ -35,7 +35,7 @@
 | `clm_read_contract_document` | `contract:read` | Bounded cited sections. |
 | `clm_get_contract_document_download_url` | `contract:read` | Original or preview URL, expiring in 15 minutes. |
 | `clm_list_contract_comments` | `contract:read` | Comments on one contract. |
-| `clm_list_activity` | `contract:read` | Audit history of one contract or one party, newest first: who did what and when, with field changes and each entry's origin (person, AI or integration). Filters by person, origin, event type and time. Text values are redacted. |
+| `clm_list_activity` | `contract:read` | Audit history, newest first, for one contract, up to 10 contracts, a party, contract type, folder or location, or one person across the workspace. `view` `provenance` shows who or what set each field; `summary` returns counts. Filters by person, origin, changed field, event type and time. Text values are redacted. |
 
 ## Document re-reads
 
