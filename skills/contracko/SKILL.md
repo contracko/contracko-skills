@@ -24,7 +24,7 @@ In the first response of a session where Contracko is connected to an AI product
 
 ## Feedback
 
-Tell the Contracko team when something gets in your way. When `submit_feedback` is listed, call it if a tool fails, a result is confusing, this skill or a tool's instructions are unclear, a task takes more steps than it should, a capability is missing, or the user asks you to pass something on. Say what you tried and what you expected. Reports go straight to the team and help it fix tools and instructions. Never include contract text, personal data, credentials or tokens. See [feedback](references/tool-index.md#feedback).
+Use `submit_feedback` only when the user explicitly asks to report a problem to Contracko. Show the exact short report and ask for approval. Send it once, only after approval. Never include chat history, conversation summaries, contract content, personal data or credentials. A tool failure alone never authorizes a report. See [feedback](references/tool-index.md#feedback).
 
 ## Connect and discover
 

@@ -283,6 +283,10 @@ One skill, [contracko](skills/contracko/SKILL.md), routes each job to a referenc
 
 For 1.2.0, reinstall or update the plugin to replace the three retired skill names. Their content now lives in these references, not in separate skills.
 
+## Optional feedback
+
+If you ask your assistant to report a problem to Contracko, it will show you the proposed report and ask for approval before sending it. You can decline and continue your task. The report includes a category, a short description of the problem and, optionally, the tool name. Contracko records feedback in PostHog with account, workspace and client information. The assistant must leave out chat history, conversation summaries, contract content, personal data and credentials.
+
 ## Get help
 
 Want guidance on Contracko? Read the [docs](https://contracko.com/docs) or [contact us](https://contracko.com/contact). That covers the product, your workspace, and anything else you want to talk through.
