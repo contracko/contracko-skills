@@ -182,6 +182,18 @@ class ReleaseArtifactTests(unittest.TestCase):
                 with self.subTest(reference=reference, phrase=phrase):
                     self.assertIn(phrase, text)
 
+    def test_feedback_requires_user_request_and_approval_in_each_skill_variant(self) -> None:
+        for variant in (ROOT, ROOT / "packaging/chatgpt", ROOT / "packages/agent-plugin"):
+            for name in ("SKILL.md", "references/tool-index.md"):
+                with self.subTest(variant=variant, name=name):
+                    text = (variant / "skills/contracko" / name).read_text()
+                    feedback = text.partition("## Feedback\n")[2].partition("\n## ")[0]
+                    self.assertIn("`submit_feedback`", feedback)
+                    self.assertIn("user explicitly asks", feedback)
+                    self.assertIn("ask for approval", feedback)
+                    self.assertIn("only after approval", feedback)
+                    self.assertIn("conversation summaries", feedback)
+
     def test_skills_cover_tool_search_and_full_catalog(self) -> None:
         catalog = json.loads((ROOT / "tests/fixtures/mcp-contract.json").read_text())
         names = {tool["name"] for tool in catalog["tools"]}
