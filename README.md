@@ -52,6 +52,10 @@ Added Contracko as a custom connector before? Remove that one, or you will see e
 
 Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#getting-the-bytes-there).
 
+## Optional feedback
+
+If you ask your assistant to report a problem to Contracko, it will show you the proposed report and ask for approval before sending it. You can decline and continue your task. The report includes a category, a short description of the problem and, optionally, the tool name. Contracko records feedback in PostHog with account, workspace and client information. The assistant must leave out chat history, conversation summaries, contract content, personal data and credentials.
+
 ## Get help
 
 See the [MCP setup guide](https://contracko.com/docs/mcp-server) for Claude connection and contract upload instructions.
