@@ -1,0 +1,16 @@
+{
+  "schema": "salvage-provenance/v1",
+  "host": "m1",
+  "repository": "contracko/contracko-skills",
+  "worktree": "/Users/openclaw/dev/contracko-skills-worktrees/claude-directory-release",
+  "branch": "claude-directory-release",
+  "baseSha": "04cd690aab3a6d7c6b40538c5482cec872127ec8",
+  "headSha": "9180c5f59f6e2e1670e204ceea4f95e7497f7dae",
+  "lastActivityAt": "2026-12-14T12:51:20.000Z",
+  "sessions": [],
+  "linearTickets": [],
+  "pullRequests": [],
+  "reason": "no-live-turn-24h",
+  "evidence": [],
+  "droppedEvidence": []
+}
