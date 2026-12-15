@@ -131,8 +131,7 @@ def load_chatgpt_listing(root: Path) -> dict[str, str]:
     if not isinstance(listing, dict):
         raise ValueError(f"{relative}: missing or malformed ChatGPT mapping")
     listing_id = listing.get("listingId")
-    prefix = "plugin_asdk_app_"
-    if not isinstance(listing_id, str) or not re.fullmatch(prefix + r"[a-f0-9]{32}", listing_id):
+    if not isinstance(listing_id, str) or not re.fullmatch(r"plugin_asdk_app_[a-f0-9]{32}", listing_id):
         raise ValueError(f"{relative}: malformed ChatGPT listingId")
     if listing.get("pluginName") != "contracko":
         raise ValueError(f"{relative}: ChatGPT pluginName must remain contracko")
@@ -294,22 +293,23 @@ def default_source_commit() -> str:
 
 
 def build_agent_plugin_archive(output: Path, version: str, source_commit: str) -> None:
-    chatgpt_manifest = load_chatgpt_manifest(ROOT, version)
     with tempfile.TemporaryDirectory() as temporary:
         package = Path(temporary) / "agent-plugin"
         copy_tree(DIRECTORY_PACKAGE, package)
         write_release_metadata(package, "agent-plugin", version, source_commit)
         zip_tree(package, output / "contracko-agent-plugin.zip")
+    build_chatgpt_archive(output, version)
+
+
+def build_chatgpt_archive(output: Path, version: str) -> None:
+    manifest = load_chatgpt_manifest(ROOT, version)
+    with tempfile.TemporaryDirectory() as temporary:
         chatgpt_package = Path(temporary) / "chatgpt-plugin"
-        write_bytes(
-            chatgpt_package / ".codex-plugin" / "plugin.json",
-            (json.dumps(chatgpt_manifest, indent=2) + "\n").encode(),
-        )
+        write_bytes(chatgpt_package / ".codex-plugin/plugin.json", (json.dumps(manifest, indent=2) + "\n").encode())
         write_bytes(chatgpt_package / ".mcp.json", (ROOT / "packaging/chatgpt/.mcp.json").read_bytes())
         copy_tree(ROOT / "packaging/chatgpt/assets", chatgpt_package / "assets")
         copy_tree(DIRECTORY_PACKAGE / "skills", chatgpt_package / "skills")
-        variants = ROOT / "packaging" / "chatgpt" / "skills"
-        reject_symlink_entries(variants, label="ChatGPT skill variants")
+        variants = ROOT / "packaging/chatgpt/skills"
         for relative in directory_files(variants):
             destination = chatgpt_package / "skills" / relative
             if not destination.is_file():

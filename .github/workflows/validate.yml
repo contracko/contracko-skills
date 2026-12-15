@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
@@ -36,18 +38,32 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Build deterministic release archives
-        run: bash build-zips.sh
-      - name: Record ChatGPT archive digest
-        run: sha256sum dist/contracko-agent-plugin-chatgpt.zip >> "$GITHUB_STEP_SUMMARY"
+      - name: Build and verify deterministic directory candidates
+        run: |
+          python3 scripts/build_directory_candidates.py --output dist
+          python3 scripts/build_directory_candidates.py --output "$RUNNER_TEMP/directory-repeat"
+          for platform in chatgpt claude; do
+            archive="contracko-agent-plugin-$platform.zip"
+            cmp "dist/$archive" "$RUNNER_TEMP/directory-repeat/$archive"
+            sha256sum "dist/$archive" >> "$GITHUB_STEP_SUMMARY"
+          done
+          git diff --exit-code HEAD
       - name: Upload ChatGPT candidate
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: contracko-chatgpt-plugin-${{ github.event.pull_request.head.sha || github.sha }}
           path: dist/contracko-agent-plugin-chatgpt.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Claude candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: contracko-claude-plugin-${{ github.event.pull_request.head.sha || github.sha }}
+          path: dist/contracko-agent-plugin-claude.zip
           if-no-files-found: error
           retention-days: 14

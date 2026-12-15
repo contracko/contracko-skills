@@ -1,0 +1,50 @@
+{
+  "name": "contracko",
+  "displayName": "Contracko",
+  "description": "AI contract management and CLM: AI contract review and analysis, a contract repository, data extraction, and reminders for renewals and notice deadlines.",
+  "icon": "./.claude-plugin/icon.png",
+  "author": {
+    "name": "Contracko",
+    "email": "support@contracko.com",
+    "url": "https://contracko.com"
+  },
+  "homepage": "https://contracko.com/mcp/contract-management",
+  "repository": "https://github.com/contracko/contracko-skills",
+  "license": "MIT",
+  "documentationUrl": "https://contracko.com/docs/mcp-server",
+  "supportUrl": "https://contracko.com/contact",
+  "privacyPolicyUrl": "https://contracko.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://contracko.com/legal/terms-of-service",
+  "keywords": [
+    "contracko",
+    "clm",
+    "contract lifecycle management",
+    "contract management software",
+    "contract management",
+    "contracts",
+    "ai contract management",
+    "contract repository",
+    "contract reminder software",
+    "contract renewal reminders",
+    "contract expiration tracking",
+    "ai contract review",
+    "ai contract analysis",
+    "contract data extraction",
+    "contract review",
+    "contract analysis",
+    "obligation tracking",
+    "renewal tracking",
+    "notice deadlines",
+    "contract comparison",
+    "clause extraction",
+    "vendor contracts",
+    "auto-renewal alerts",
+    "notice periods",
+    "legal",
+    "compliance",
+    "procurement"
+  ],
+  "skills": [
+    "./skills/contracko"
+  ]
+}

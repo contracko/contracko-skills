@@ -18,6 +18,20 @@ Dependency and protocol versions are separate. Add user-visible changes to [CHAN
 
 Build release archives with `bash build-zips.sh`. Archive paths and timestamps are fixed. The generic Agent Plugins archive records the source commit; the ChatGPT archive does not. Identical source files and configuration produce identical archives.
 
+## Directory candidates
+
+The validation workflow builds Claude and ChatGPT candidates twice and compares the ZIPs before uploading them. Download the artifacts named for the reviewed source commit and check their SHA-256 digests against the workflow summary. To build the same ZIPs locally, run `python3 scripts/build_directory_candidates.py`. Each listing uses its own version in `packaging/directory-listings.json`; the unified release still uses `packaging/manifest.json`.
+
+The Claude ZIP is the complete tree for `claude-directory-release`. For promotion, start from the current remote branch tip in a clean worktree, replace the tracked tree with the extracted candidate, and commit. Include deletions of any files missing from the candidate. Verify that the committed tree matches the extracted ZIP and have that exact commit reviewed. Set `reviewed_commit` to its full SHA. From the repository with `origin` pointing to Contracko's GitHub repository, run:
+
+```sh
+git fetch origin refs/heads/claude-directory-release &&
+  test "$(git rev-parse "${reviewed_commit:?Set the reviewed commit SHA}^")" = "$(git rev-parse FETCH_HEAD)" &&
+  git push --no-follow-tags origin "$reviewed_commit:refs/heads/claude-directory-release"
+```
+
+If the parent check fails or the remote rejects the push, prepare and review a new commit from the current branch tip. ChatGPT accepts its ZIP directly; the workflow only builds and uploads candidates as CI artifacts.
+
 [Release CI](.github/workflows/release.yml) checks the version against the `vX.Y.Z` tag, builds from the tagged commit and attaches `dist/*.zip` to the GitHub release. It stages `@contracko/mcp` on npm using trusted publishing; a maintainer completes publication with `npm stage approve` and two-factor authentication.
 
 ## Public installation links
