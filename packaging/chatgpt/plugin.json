@@ -46,7 +46,7 @@
     "com.openai": {
       "publication": {
         "countries": [],
-        "release_notes": "Updated contract review, repository search and deadline reminder descriptions."
+        "release_notes": "Updated contract imports, dashboard reports, activity history and multi-contract edits. Contracko now asks for approval before sending a requested feedback report."
       }
     }
   }

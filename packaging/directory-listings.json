@@ -1,6 +1,11 @@
 {
   "chatgpt": {
     "listingId": "plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab",
-    "pluginName": "contracko"
+    "pluginName": "contracko",
+    "version": "1.2.10"
+  },
+  "claude": {
+    "pluginName": "contracko",
+    "version": "1.2.10"
   }
 }

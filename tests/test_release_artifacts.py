@@ -23,6 +23,67 @@ VERSION = json.loads((ROOT / "packaging/manifest.json").read_text())["version"]
 
 
 class ReleaseArtifactTests(unittest.TestCase):
+    def test_directory_candidates_use_listing_versions_and_client_layouts(self) -> None:
+        listings = json.loads((ROOT / "packaging/directory-listings.json").read_text())
+        skills = {
+            path.relative_to(ROOT).as_posix()
+            for path in (ROOT / "skills").rglob("*")
+            if path.is_file()
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            subprocess.run(
+                ["python3", "scripts/build_directory_candidates.py", "--output", temporary],
+                check=True,
+                cwd=ROOT,
+            )
+            for platform, manifest_path, other_paths in (
+                ("claude", ".claude-plugin/plugin.json", {"README.md", "LICENSE", ".claude-plugin/icon.png"}),
+                ("chatgpt", ".codex-plugin/plugin.json", {"assets/icon.png"}),
+            ):
+                with self.subTest(platform=platform), zipfile.ZipFile(
+                    Path(temporary) / f"contracko-agent-plugin-{platform}.zip"
+                ) as archive:
+                    self.assertEqual(set(archive.namelist()), skills | other_paths | {manifest_path, ".mcp.json"})
+                    manifest = json.loads(archive.read(manifest_path))
+                    self.assertEqual(manifest["version"], listings[platform]["version"])
+                    self.assertEqual(manifest["name"], "contracko")
+                    for name in skills:
+                        canonical = ROOT / name
+                        variant = ROOT / "packaging/chatgpt" / name
+                        expected = variant if platform == "chatgpt" and variant.is_file() else canonical
+                        self.assertEqual(archive.read(name), expected.read_bytes(), name)
+                    feedback = archive.read("skills/contracko/SKILL.md").decode().split("## Feedback\n", 1)[1]
+                    self.assertIn("only after approval", feedback.split("\n## ", 1)[0])
+                    self.assert_candidate_metadata(platform, archive, manifest)
+
+    def assert_candidate_metadata(self, platform, archive, manifest) -> None:
+        if platform == "claude":
+            self.assertEqual(manifest["skills"], ["./skills/contracko"])
+            self.assertEqual(manifest["icon"], "./.claude-plugin/icon.png")
+            self.assertEqual(archive.read(".claude-plugin/icon.png"), (ROOT / "assets/icon.png").read_bytes())
+            self.assertEqual(json.loads(archive.read(".mcp.json")), {
+                "mcpServers": {"contracko": {"type": "http", "url": "https://app.contracko.com/mcp"}}
+            })
+            self.assertEqual(manifest["privacyPolicyUrl"], "https://contracko.com/legal/privacy-policy")
+            self.assertEqual(manifest["termsOfServiceUrl"], "https://contracko.com/legal/terms-of-service")
+            upload = archive.read("skills/contracko/references/importing-contracts.md").decode()
+            self.assertNotIn("curl -T", upload)
+            for phrase in ("exact same origin", "Do not send MCP credentials", "follow redirects",
+                           "signed-in browser upload flow", "/mcp/files/v1."):
+                self.assertIn(phrase, upload)
+            return
+
+        self.assertEqual(manifest["skills"], "./skills")
+        self.assertEqual(manifest["mcpServers"], "./.mcp.json")
+        path = "skills/contracko/references/tool-index.md"
+        index = archive.read(path).decode()
+        canonical = (ROOT / path).read_text()
+        rows = [line for line in index.splitlines() if line.startswith("| `")]
+        self.assertIn(f"{len(rows)} definitions: {len(rows) - 2} normal tools", index)
+        self.assertNotIn("`clm_bulk_update_contracts`", index)
+        for name in ("clm_get_contract", "clm_update_contract"):
+            self.assertIn(next(line for line in canonical.splitlines() if line.startswith(f"| `{name}`")), rows)
+
     def build(
         self, output: Path, version: str = VERSION,
         source_commit: str = "0123456789abcdef0123456789abcdef01234567",
