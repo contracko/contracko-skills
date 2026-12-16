@@ -8,7 +8,7 @@ Pick exactly one path for a job; never combine two:
 
 - **Task:** When the client supports Tasks and an import, re-read, type generation, or type re-read returns a Task, let the client deliver the Task result. Do not also poll.
 - **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.
-- **Poll:** Only when neither Tasks nor Events is available, call `clm_get_import_status` (snapshot by default; `wait: true` blocks at most 25 seconds, only after confirming receipt). While still reading, report elapsed time (and `N of M` for batches) and honour `pollAfterMs` before checking again.
+- **Poll:** Only when neither Tasks nor Events is available, poll the matching status tool: `clm_get_import_status` for imports and upload sessions (snapshot by default; `wait: true` blocks at most 25 seconds, only after confirming receipt), `clm_get_type_generation` for type generation, or `clm_get_contract_reprocess_run` / `clm_get_contract_type_reread` for re-reads (noting their write annotations and approval rules). While still reading, report elapsed time (and `N of M` for batches) and honour `pollAfterMs` before checking again.
 
 ## Notice-deadline triggers
 

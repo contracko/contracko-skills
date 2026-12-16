@@ -58,4 +58,4 @@ Acceptance is not completed extraction. Related classification does not attach a
 |---|---|
 | `UPLOAD_NOT_RECEIVED` | File never reached upload storage; stop and use an offered fallback. Do not poll intake. |
 | `UPLOAD_EXPIRED` | Prepare a new upload URL, PUT again, and submit the new reference. |
-| `INVALID_FILE_CONTENT` or `retryable: false` | Document problem; ask the user for a valid file rather than resending. Retry `retryable: true` items under a new `idempotencyKey`. |
+| `INVALID_FILE_CONTENT` or `retryable: false` | Document problem; ask the user for a valid file rather than resending. Retry `retryable: true` items under a new `idempotencyKey` with `clm_import_contracts` (or re-submit failed attachments with `clm_import_files`). |

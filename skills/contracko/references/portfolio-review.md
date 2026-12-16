@@ -44,5 +44,5 @@ There is no playbook or redline-diff tool; assemble a table (`term | A | B | bet
 
 - **Two filed contracts:** read both with `clm_get_contract` (`include: ["analysis"]`) and search contested clauses (price, term, notice, liability, termination, data, IP).
 - **Two unfiled proposals:** import them as two contracts via [importing contracts](importing-contracts.md), then compare.
-- **Redline vs prior draft:** attach versions to one contract with `clm_add_contract_documents` and read both texts; analysis is per document, not a diff.
+- **Redline vs prior draft:** if not already attached, attach missing versions to one contract with `clm_add_contract_documents`; then read both texts. Analysis is per document, not a diff.
 - Playbook scoring stays in the Contracko app; say so and still deliver the A/B table.
