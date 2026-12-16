@@ -1,39 +1,19 @@
 # Events
 
-A client that supports MCP Events can subscribe to Contracko events and be notified when something happens, instead of checking again and again. ChatGPT supports Events and delivers them by webhook, for example into Work chats. A client without Events support keeps using the normal status tools, and nothing changes for it.
+A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.
 
-## Subscribe or poll
+## One waiting mechanism per job
 
-- **Subscribe** for work that takes a while or lands later: an import or AI extraction finishing, an upcoming contract date, a reminder being sent.
-- **Poll** only when the client cannot subscribe: check once with the status tools, following [after intake is accepted](importing-contracts.md#after-intake-is-accepted).
-- **Never do both** for the same work.
-- An event carries identifiers and status only. After one arrives, read the details with the normal tools, such as `clm_get_contract` or `clm_get_import_status`.
+Pick exactly one path for a job; never combine two:
 
-## Current events
+- **Task:** When the client supports Tasks and an import, re-read, type generation, or type re-read returns a Task, let the client deliver the Task result. Do not also poll.
+- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.
+- **Poll:** Only when neither Tasks nor Events is available, call `clm_get_import_status` (snapshot by default; `wait: true` blocks at most 25 seconds, only after confirming receipt). While still reading, report elapsed time (and `N of M` for batches) and honour `pollAfterMs` before checking again.
 
-| Event | Fires when |
-|---|---|
-| `contract.import.progress` | an import moves forward |
-| `contract.import.completed` | an import finishes |
-| `contract.import.failed` | an import fails |
-| `contract.extraction.completed` | AI extraction on a contract finishes |
-| `contract.extraction.failed` | AI extraction on a contract fails |
-| `contract.event.upcoming` | a contract date is coming up |
-| `contract.notification.sent` | a reminder notification was sent |
-| `contract.notice_deadline.approaching` | a contract's notice deadline is a chosen number of days away |
+## Notice-deadline triggers
 
-More long-running tasks will gain events. Do not promise which or when.
-
-## Notice deadlines
-
-Use `contract.notice_deadline.approaching` to start work before a notice deadline, for example to prepare a renewal review. Set `daysAhead` to a whole number from 0 to 365; 0 fires on the deadline date. Add `folderId` to watch one folder, or leave it out to watch every contract the connection can read. The event fires once per contract and deadline and does not depend on the workspace's email reminders. After it arrives, read the contract with `clm_get_contract` before acting.
-
-## Tasks
-
-When the client supports Tasks, imports, document re-extraction, contract type generation, contract type re-reads and other long-running jobs can return a Task. Let the client deliver the Task result. Do not also check the status tool for the same work.
+Use `contract.notice_deadline.approaching` to start work ahead of a notice deadline (`daysAhead` 0 to 365; optional `folderId` to scope to one folder). It fires once per contract and deadline independently of workspace email notifications. Read the contract with `clm_get_contract` before acting.
 
 ## Subscriptions
 
-A subscription lasts up to seven days. Refresh it before it lapses if the work needs to run longer. Delivery only includes what the connection can read: events for contracts outside its access are not sent.
-
-For the first message to the user after intake, and for reminders, follow [importing contracts](importing-contracts.md#after-intake-is-accepted) and [notifications](notifications.md). Events change how you wait, not what you tell the user.
+A subscription lasts up to seven days; refresh it before it lapses for longer-running work. Delivery includes only contracts the connection can read.

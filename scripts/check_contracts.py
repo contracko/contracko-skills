@@ -15,10 +15,10 @@ CATALOG = ROOT / "tests/fixtures/mcp-contract.json"
 def refresh(source, revision):
     catalog = json.loads(Path(source).read_text())
     selected = {
-        "clm_list_contracts", "clm_list_parties", "clm_list_folders", "clm_get_folder",
-        "clm_create_folder", "clm_rename_folder", "clm_move_folder", "clm_move_contract",
-        "clm_get_contract_access", "clm_search_tools", "clm_create_upload_url",
-        "clm_list_contract_shares", "clm_create_contract_share", "clm_revoke_contract_share",
+        "clm_list_contracts", "clm_get_contract", "clm_list_parties", "clm_list_folders",
+        "clm_get_folder", "clm_create_folder", "clm_update_folder", "clm_move_contract",
+        "clm_search_tools", "clm_create_upload_url",
+        "clm_list_contract_shares", "clm_revoke_contract_share",
     }
     selected |= {tool["name"] for tool in catalog["tools"] if tool["name"].startswith("report_")}
     snapshot = {
@@ -53,6 +53,16 @@ def validate_value(key, value, rule):
     if kind == "null":
         if value is not None:
             raise ValueError(f"{key} must be null")
+        return
+    if kind == "array":
+        if not isinstance(value, list):
+            raise ValueError(f"{key} must be an array")
+        if len(value) < rule.get("minItems", 0) or len(value) > rule.get("maxItems", float("inf")):
+            raise ValueError(f"Invalid item count for {key}")
+        item_rule = rule.get("items")
+        if isinstance(item_rule, dict):
+            for index, item in enumerate(value):
+                validate_value(f"{key}[{index}]", item, item_rule)
         return
     if kind not in ("string", "integer", "number"):
         raise ValueError(f"Unsupported example schema for {key}: {kind}")

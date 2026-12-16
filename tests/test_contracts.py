@@ -34,11 +34,11 @@ class ContractDocumentationTests(unittest.TestCase):
         examples = self.call({"folderId": contract, "query": "Acme"})
         examples += self.call({"parentFolderId": None, "limit": 50}, "clm_list_folders")
         examples += self.call({"name": "Suppliers", "parentFolderId": None}, "clm_create_folder")
-        examples += self.call({"id": contract, "folderId": None}, "clm_move_contract")
-        examples += self.call({"id": contract}, "clm_get_contract_access")
+        examples += self.call({"contractIds": [contract], "folderId": None}, "clm_move_contract")
+        examples += self.call({"ids": [contract], "include": ["access"]}, "clm_get_contract")
         examples += self.call({"id": contract}, "clm_get_folder")
-        examples += self.call({"id": contract, "name": "Vendors"}, "clm_rename_folder")
-        examples += self.call({"id": contract, "parentFolderId": None}, "clm_move_folder")
+        examples += self.call({"id": contract, "name": "Vendors"}, "clm_update_folder")
+        examples += self.call({"id": contract, "parentFolderId": None}, "clm_update_folder")
         result = self.check(examples)
         self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -46,10 +46,10 @@ class ContractDocumentationTests(unittest.TestCase):
         contract = "b563cddb-121f-4f7b-9c43-687a524ccbe2"
         for tool, args in (
             ("clm_list_contracts", {"folderId": None}),
-            ("clm_list_folders", {"cursor": "invented"}),
+            ("clm_list_folders", {"continuation": "invented"}),
             ("clm_list_folders", {"parentFolderId": "hidden-folder"}),
-            ("clm_move_contract", {"id": contract}),
-            ("clm_move_contract", {"id": contract, "folderId": 123}),
+            ("clm_move_contract", {"contractIds": [contract]}),
+            ("clm_move_contract", {"contractIds": [contract], "folderId": 123}),
             ("clm_get_folder", {"id": contract, "permission": "admin"}),
             ("clm_get_folder_access", {"id": contract}),
         ):
