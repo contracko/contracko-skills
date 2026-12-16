@@ -1,6 +1,6 @@
 {
   "source": "Contracko released MCP catalog",
-  "revision": "fc39026bdc04a766c4b1ea503e963d0ca58223cb",
+  "revision": "fe4f9efa3fcb4ee792dc8ea29afbf587bb9b7d7c",
   "tools": [
     {
       "name": "auth_validate",
@@ -13,9 +13,14 @@
         "title": "Confirm connection"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -29,10 +34,31 @@
         "title": "Add contract comment"
       },
       "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
         "kind": "create",
-        "retry": "none"
+        "boundary": "workspace",
+        "retry": "none",
+        "irreversible": true
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "description": "Comment"
+          }
+        },
+        "required": [
+          "id",
+          "content"
+        ]
       }
     },
     {
@@ -46,9 +72,135 @@
         "title": "Add contract documents"
       },
       "effect": {
-        "boundary": "public-url",
         "kind": "update",
+        "boundary": "public-url",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Retry key for this exact request"
+          },
+          "documents": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "intent": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "related",
+                        "replace"
+                      ]
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "inline"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "dataBase64": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 52953088
+                    }
+                  },
+                  "required": [
+                    "intent",
+                    "kind",
+                    "fileName",
+                    "mimeType",
+                    "dataBase64"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "intent": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "related",
+                        "replace"
+                      ]
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "remote"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "fileSize": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "downloadUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "intent",
+                    "kind",
+                    "fileName",
+                    "mimeType",
+                    "fileSize",
+                    "downloadUrl"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Intent-only sources; at most one replace per request."
+          },
+          "allowDuplicate": {
+            "description": "True only after telling the user which contract holds the document and they insist on a copy",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "idempotencyKey",
+          "documents"
+        ]
       }
     },
     {
@@ -62,9 +214,47 @@
         "title": "Apply contract reconciliation"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Re-read run ID"
+          },
+          "selectedProposalIds": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Reviewed, user-approved proposal IDs"
+          },
+          "expectedContractFingerprint": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Fingerprint from clm_get_contract_reprocess_run"
+          }
+        },
+        "required": [
+          "id",
+          "runId",
+          "selectedProposalIds",
+          "expectedContractFingerprint"
+        ],
+        "additionalProperties": false
       }
     },
     {
@@ -78,82 +268,165 @@
         "title": "Create contract events"
       },
       "effect": {
+        "kind": "create",
         "boundary": "workspace",
-        "irreversible": true,
-        "kind": "create",
-        "retry": "key"
-      }
-    },
-    {
-      "name": "clm_create_contract_share",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": true,
-        "readOnlyHint": false,
-        "title": "Create external contract link"
-      },
-      "effect": {
-        "boundary": "public-url",
-        "irreversible": true,
-        "kind": "create",
-        "retry": "none"
+        "retry": "key",
+        "irreversible": true
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "allowAttachmentDownload": {
-            "default": false,
-            "description": "Allow downloading attachments",
-            "type": "boolean"
+          "events": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contractId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "recurrenceInterval": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "recurrenceUnit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months",
+                        "quarters",
+                        "years"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reminders": {
+                  "maxItems": 25,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "offsetValue": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      },
+                      "offsetUnit": {
+                        "type": "string",
+                        "enum": [
+                          "days",
+                          "weeks",
+                          "months",
+                          "quarters",
+                          "years"
+                        ]
+                      },
+                      "offsetDirection": {
+                        "type": "string",
+                        "enum": [
+                          "before",
+                          "on",
+                          "after"
+                        ]
+                      },
+                      "recipient": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "contract_owner"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "user"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "userId"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "message": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 5000
+                      }
+                    },
+                    "required": [
+                      "offsetValue",
+                      "offsetUnit",
+                      "offsetDirection",
+                      "recipient"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "contractId",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Contract event changes"
           },
-          "allowComments": {
-            "default": false,
-            "description": "Allow recipient comments",
-            "type": "boolean"
-          },
-          "allowMainDownload": {
-            "default": false,
-            "description": "Allow downloading the main document",
-            "type": "boolean"
-          },
-          "allowPageView": {
-            "default": true,
-            "description": "Allow viewing the shared contract page",
-            "type": "boolean"
-          },
-          "approved": {
-            "const": true,
-            "description": "User explicitly approved this action",
-            "type": "boolean"
-          },
-          "expiryPreset": {
-            "description": "Expires in 1, 7 or 28 days",
-            "enum": [
-              "1_day",
-              "7_days",
-              "28_days"
-            ],
-            "type": "string"
-          },
-          "id": {
-            "description": "Contract ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "isOneTimeUse": {
-            "default": false,
-            "description": "Consume the link after one use",
-            "type": "boolean"
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
           }
         },
         "required": [
-          "id",
-          "approved",
-          "expiryPreset"
+          "events",
+          "idempotencyKey"
         ],
-        "type": "object"
+        "additionalProperties": false
       }
     },
     {
@@ -167,26 +440,123 @@
         "title": "Create contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
-      }
-    },
-    {
-      "name": "clm_create_event_reminders",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Create event notifications"
       },
-      "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
-        "kind": "create",
-        "retry": "key"
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "fields": {
+            "description": "Complete custom-field set; omitted fields are removed on update",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "fieldKey": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "placeholder": {
+                  "type": "string"
+                },
+                "fieldType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "date",
+                    "boolean",
+                    "currency",
+                    "percentage",
+                    "select",
+                    "multi_select"
+                  ]
+                },
+                "required": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "config": {
+                  "default": {},
+                  "description": "select/multi_select require options: string[]; number allows min, max, decimalPlaces.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "defaultValue": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              "required": [
+                "name",
+                "fieldKey",
+                "fieldType"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "$defs": {
+          "__schema0": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -200,32 +570,264 @@
         "title": "Create folder"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "name": {
-            "description": "Name",
-            "maxLength": 255,
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "maxLength": 255,
+            "description": "Name"
           },
           "parentFolderId": {
-            "description": "Parent ID; null: root",
-            "format": "uuid",
+            "description": "Parent folder ID, or null for root",
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uuid"
           }
         },
         "required": [
           "name"
+        ]
+      }
+    },
+    {
+      "name": "clm_create_notifications",
+      "introducedInCapabilityPolicyVersion": 5,
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create notifications"
+      },
+      "effect": {
+        "kind": "create",
+        "boundary": "workspace",
+        "retry": "key",
+        "irreversible": true
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "reminders": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "anchorType": {
+                      "type": "string",
+                      "const": "custom"
+                    },
+                    "eventId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "offsetValue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "offsetUnit": {
+                      "type": "string",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months",
+                        "quarters",
+                        "years"
+                      ]
+                    },
+                    "offsetDirection": {
+                      "type": "string",
+                      "enum": [
+                        "before",
+                        "on",
+                        "after"
+                      ]
+                    },
+                    "recipient": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "contract_owner"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "user"
+                            },
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "userId"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 5000
+                    },
+                    "contractId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "anchorType",
+                    "eventId",
+                    "offsetValue",
+                    "offsetUnit",
+                    "offsetDirection",
+                    "recipient",
+                    "contractId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "anchorType": {
+                      "type": "string",
+                      "const": "system"
+                    },
+                    "systemType": {
+                      "type": "string",
+                      "enum": [
+                        "notice",
+                        "end",
+                        "open_ended_review"
+                      ]
+                    },
+                    "offsetValue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "offsetUnit": {
+                      "type": "string",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months",
+                        "quarters",
+                        "years"
+                      ]
+                    },
+                    "offsetDirection": {
+                      "type": "string",
+                      "enum": [
+                        "before",
+                        "on",
+                        "after"
+                      ]
+                    },
+                    "recipient": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "contract_owner"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "user"
+                            },
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "userId"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "message": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 5000
+                    },
+                    "contractId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "anchorType",
+                    "systemType",
+                    "offsetValue",
+                    "offsetUnit",
+                    "offsetDirection",
+                    "recipient",
+                    "contractId"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Event notification changes"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          }
+        },
+        "required": [
+          "reminders",
+          "idempotencyKey"
         ],
-        "type": "object"
+        "additionalProperties": false
       }
     },
     {
@@ -239,25 +841,209 @@
         "title": "Create party"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
-      }
-    },
-    {
-      "name": "clm_create_type_generation_upload_url",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Prepare type generation document"
       },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "create",
-        "retry": "none"
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "company",
+              "non-profit",
+              "government"
+            ],
+            "description": "Party type"
+          },
+          "isOwned": {
+            "description": "Workspace-owned",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name",
+            "type": "string"
+          },
+          "legalName": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ],
+            "description": "Legal name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ],
+            "description": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[+\\d][\\d\\s\\-().]+$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Phone"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Website URL"
+          },
+          "contactName": {
+            "description": "Contact name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactDisplayName": {
+            "description": "Contact display name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactRole": {
+            "description": "Contact role",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactEmail": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ],
+            "description": "Contact email"
+          },
+          "contactPhone": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[+\\d][\\d\\s\\-().]+$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Contact phone"
+          },
+          "address": {
+            "description": "Postal address",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "line1": {
+                "type": "string"
+              },
+              "line2": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "stateProvince": {
+                "type": "string"
+              },
+              "postalCode": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              }
+            }
+          },
+          "taxId": {
+            "description": "Org-only VAT/tax number; never a personal ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registrationNumber": {
+            "description": "Org-only register number; never a personal ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tags": {
+            "default": [],
+            "description": "Tags",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "description": "Notes",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ]
       }
     },
     {
@@ -271,9 +1057,20 @@
         "title": "Create upload link"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "description": "Visible folder; omit for unfiled org root. Hidden/invalid IDs reject all.",
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       }
     },
     {
@@ -287,26 +1084,21 @@
         "title": "Prepare contract document"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "fileName": {
-            "description": "Name + extension",
+            "type": "string",
             "minLength": 1,
-            "type": "string"
-          },
-          "fileSize": {
-            "description": "Bytes",
-            "exclusiveMinimum": 0,
-            "maximum": 52428800,
-            "type": "integer"
+            "description": "Name + extension"
           },
           "mimeType": {
-            "description": "Upload file type; imports accept PDF, DOCX, TXT, JPEG, PNG or RTF",
+            "type": "string",
             "enum": [
               "application/pdf",
               "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -316,20 +1108,33 @@
               "text/rtf",
               "application/rtf"
             ],
-            "type": "string"
+            "description": "PDF, DOCX, TXT, JPEG, PNG, or RTF"
+          },
+          "fileSize": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 52428800,
+            "description": "Bytes"
+          },
+          "purpose": {
+            "description": "\"contract\" (default) or \"type_generation\"",
+            "type": "string",
+            "enum": [
+              "contract",
+              "type_generation"
+            ]
           },
           "sha256": {
-            "description": "Lowercase hex SHA-256; import rejects differing bytes",
-            "pattern": "^[a-f0-9]{64}$",
-            "type": "string"
+            "description": "Lowercase hex SHA-256; import rejects different bytes",
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
           }
         },
         "required": [
           "fileName",
           "mimeType",
           "fileSize"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -343,25 +1148,130 @@
         "title": "Delete contract events"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "delete",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "events": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contractId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expectedUpdatedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "Z$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "contractId",
+                "eventId",
+                "expectedUpdatedAt"
+              ]
+            },
+            "description": "Contract event changes"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          }
+        },
+        "required": [
+          "events",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
       }
     },
     {
-      "name": "clm_delete_event_reminders",
+      "name": "clm_delete_notifications",
       "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
-        "title": "Delete event notifications"
+        "title": "Delete notifications"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "delete",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "reminders": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contractId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reminderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expectedUpdatedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "Z$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "contractId",
+                "reminderId",
+                "expectedUpdatedAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Event notification changes"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          }
+        },
+        "required": [
+          "reminders",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
       }
     },
     {
@@ -375,9 +1285,35 @@
         "title": "Expand an existing contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Completed generation run ID"
+          },
+          "fieldKeys": {
+            "minItems": 1,
+            "maxItems": 18,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "description": "Selected missing field keys"
+          }
+        },
+        "required": [
+          "runId",
+          "fieldKeys"
+        ]
       }
     },
     {
@@ -391,55 +1327,41 @@
         "title": "Get contracts"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
-        "retry": "read"
-      }
-    },
-    {
-      "name": "clm_get_contract_access",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get contract access"
-      },
-      "effect": {
         "boundary": "workspace",
-        "kind": "read",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "id": {
-            "description": "Contract ID from the contract list",
-            "format": "uuid",
-            "type": "string"
+          "ids": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Contract IDs in the order to read them"
+          },
+          "include": {
+            "description": "analysis, access, events",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "analysis",
+                "access",
+                "events"
+              ]
+            }
           }
         },
         "required": [
-          "id"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "clm_get_contract_analysis",
-      "introducedInCapabilityPolicyVersion": 1,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get contract analysis"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
+          "ids"
+        ]
       }
     },
     {
@@ -453,25 +1375,37 @@
         "title": "Get document download URL"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
-        "retry": "read"
-      }
-    },
-    {
-      "name": "clm_get_contract_reconciliation",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Get contract reconciliation"
-      },
-      "effect": {
         "boundary": "workspace",
-        "kind": "update",
-        "retry": "none"
+        "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "fileId": {
+            "description": "File version ID; omit for current primary",
+            "type": "string",
+            "format": "uuid"
+          },
+          "variant": {
+            "default": "original",
+            "description": "Retained original or available preview PDF",
+            "type": "string",
+            "enum": [
+              "original",
+              "preview"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -485,9 +1419,29 @@
         "title": "Get contract reprocess run"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "settled"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Reprocess job identifier"
+          }
+        },
+        "required": [
+          "id",
+          "runId"
+        ]
       }
     },
     {
@@ -501,9 +1455,23 @@
         "title": "Get contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -517,9 +1485,29 @@
         "title": "Get re-read batch"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "settled"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "batchId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Batch ID"
+          }
+        },
+        "required": [
+          "id",
+          "batchId"
+        ]
       }
     },
     {
@@ -533,23 +1521,23 @@
         "title": "Get folder"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "id": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
           }
         },
         "required": [
           "id"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -563,9 +1551,34 @@
         "title": "Get import status"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "description": "processing.jobId from the import",
+            "type": "string",
+            "format": "uuid"
+          },
+          "wait": {
+            "description": "False by default; true waits <=25s",
+            "type": "boolean"
+          },
+          "importId": {
+            "description": "Legacy alias of jobId",
+            "type": "string",
+            "format": "uuid"
+          },
+          "uploadSessionId": {
+            "description": "From clm_create_upload_session; instead of jobId",
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       }
     },
     {
@@ -579,9 +1592,23 @@
         "title": "Get party"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -595,25 +1622,23 @@
         "title": "Get type generation status"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
-      }
-    },
-    {
-      "name": "clm_get_type_generation_draft",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get generated type result"
       },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Run ID returned on start"
+          }
+        },
+        "required": [
+          "runId"
+        ]
       }
     },
     {
@@ -627,9 +1652,157 @@
         "title": "Import contracts"
       },
       "effect": {
-        "boundary": "public-url",
         "kind": "create",
+        "boundary": "public-url",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Retry key for this exact request"
+          },
+          "files": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "upload"
+                    },
+                    "uploadReference": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Opaque prepared-upload reference"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "Name + extension"
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "^[\\w.+-]+\\/[\\w.+-]+$",
+                      "description": "MIME type from upload preparation"
+                    },
+                    "fileSize": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 52428800,
+                      "description": "Bytes from upload preparation"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "uploadReference",
+                    "fileName",
+                    "mimeType",
+                    "fileSize"
+                  ],
+                  "description": "Document PUT to prepared destination"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "inline"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "dataBase64": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 50221273
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fileName",
+                    "mimeType",
+                    "dataBase64"
+                  ],
+                  "description": "Base64; <=35 MiB decoded/file"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "remote"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "mimeType": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "fileSize": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "downloadUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fileName",
+                    "mimeType",
+                    "fileSize",
+                    "downloadUrl"
+                  ],
+                  "description": "HTTPS download, <=50 MiB/file"
+                }
+              ]
+            },
+            "description": "Original primary files; one contract each"
+          },
+          "folderId": {
+            "description": "Visible folder; omit for unfiled org root. Hidden/invalid IDs reject all.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "allowDuplicate": {
+            "description": "True only after telling the user which contract holds the document and they insist on a copy",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "files"
+        ]
       }
     },
     {
@@ -643,25 +1816,65 @@
         "title": "Import attached files"
       },
       "effect": {
+        "kind": "create",
         "boundary": "public-url",
-        "kind": "create",
         "retry": "key"
-      }
-    },
-    {
-      "name": "clm_ingest_contract",
-      "introducedInCapabilityPolicyVersion": 1,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Sync contract from another system"
       },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "create",
-        "retry": "key"
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "files": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string",
+                  "maxLength": 8192,
+                  "format": "uri",
+                  "description": "Short-lived chat-host download URL"
+                },
+                "file_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "description": "Chat-host file ID"
+                },
+                "mime_type": {
+                  "description": "Chat-host MIME type",
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "file_name": {
+                  "description": "Original name",
+                  "type": "string",
+                  "maxLength": 255
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Chat attachments"
+          },
+          "folderId": {
+            "description": "Visible folder; omit for unfiled org root. Hidden/invalid IDs reject all.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "allowDuplicate": {
+            "description": "True only after telling the user which contract holds the document and they insist on a copy",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "files"
+        ]
       }
     },
     {
@@ -675,9 +1888,130 @@
         "title": "List activity history"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "description": "Contract ID (scope)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractIds": {
+            "description": "Up to 10 contract IDs (scope)",
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "partyId": {
+            "description": "Party ID (scope)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractTypeId": {
+            "description": "Contract type ID (scope)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "folderId": {
+            "description": "Folder ID (scope)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "locationId": {
+            "description": "Location ID (scope)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor": {
+            "description": "\"me\", email, user ID, or exact member name. Alone: workspace-wide contract activity (10/page).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "origins": {
+            "description": "Origin filter",
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ai_extraction",
+                "ai_chat",
+                "ai_suggestion",
+                "mcp",
+                "integration_api",
+                "app"
+              ]
+            }
+          },
+          "eventTypes": {
+            "description": "Event type filter, e.g. [\"contract.updated\",\"comment.created\"]",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "since": {
+            "description": "Entries at or after UTC time",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "before": {
+            "description": "Entries before UTC time",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "fields": {
+            "description": "Filter changes to these fields, e.g. [\"endDate\",\"owner\"]",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "view": {
+            "description": "entries (default), provenance (contracts only), or summary (needs scope ID)",
+            "type": "string",
+            "enum": [
+              "entries",
+              "provenance",
+              "summary"
+            ]
+          },
+          "includeChanges": {
+            "description": "Include field diffs (default true)",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Page size (default 20)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "description": "nextCursor from previous page",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
       }
     },
     {
@@ -691,25 +2025,23 @@
         "title": "List contract comments"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
-      }
-    },
-    {
-      "name": "clm_list_contract_events",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "List contract events"
       },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -723,9 +2055,23 @@
         "title": "List contract reconciliations"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -739,23 +2085,23 @@
         "title": "List external contract links"
       },
       "effect": {
-        "boundary": "public-url",
         "kind": "read",
+        "boundary": "public-url",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "id": {
-            "description": "Contract ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "Contract ID"
           }
         },
         "required": [
           "id"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -769,9 +2115,14 @@
         "title": "List contract types"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -785,95 +2136,95 @@
         "title": "List contracts"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "categoryId": {
-            "description": "Type ID filter",
-            "format": "uuid",
-            "type": "string"
-          },
-          "counterpartyId": {
-            "description": "Assigned party_b ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "cursor": {
-            "description": "Prior page cursor; reuse with identical filters",
-            "type": "string"
-          },
-          "endDateFrom": {
-            "description": "Non-null endDate >= YYYY-MM-DD (inclusive).",
-            "format": "date",
-            "type": "string"
-          },
-          "endDateTo": {
-            "description": "Non-null endDate <= YYYY-MM-DD (inclusive).",
-            "format": "date",
-            "type": "string"
-          },
-          "folderId": {
-            "description": "Filed in this visible folder",
-            "format": "uuid",
-            "type": "string"
-          },
           "limit": {
             "default": 50,
             "description": "Page size",
-            "maximum": 100,
+            "type": "integer",
             "minimum": 1,
-            "type": "integer"
+            "maximum": 100
           },
-          "noticeDateFrom": {
-            "description": "Computed non-null notice date >= YYYY-MM-DD (inclusive).",
-            "format": "date",
-            "type": "string"
+          "updatedSince": {
+            "description": "Contracts updated at or after this ISO-8601 timestamp",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
           },
-          "noticeDateTo": {
-            "description": "Computed non-null notice date <= YYYY-MM-DD (inclusive).",
-            "format": "date",
-            "type": "string"
-          },
-          "owner": {
-            "description": "Only contracts owned by this member: \"me\", \"none\" for no owner, or a member email, user ID or exact name.",
-            "maxLength": 320,
-            "minLength": 1,
-            "type": "string"
-          },
-          "ownerNot": {
-            "description": "Leave out contracts owned by this member: \"me\" or a member email, user ID or exact name. Contracts with no owner stay in.",
-            "maxLength": 320,
-            "minLength": 1,
-            "type": "string"
-          },
-          "query": {
-            "description": "Literal case-insensitive substring in title or assigned party_b display/legal name.",
-            "maxLength": 200,
-            "minLength": 1,
+          "cursor": {
+            "description": "Cursor from previous page; reuse with the same filters",
             "type": "string"
           },
           "status": {
-            "description": "Status filter",
+            "description": "Contract status",
+            "type": "string",
             "enum": [
               "active",
               "notice-given",
               "terminated",
               "expired"
-            ],
-            "type": "string"
+            ]
           },
-          "updatedSince": {
-            "description": "Updated >= ISO-8601 timestamp",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
-            "type": "string"
+          "categoryId": {
+            "description": "ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "counterpartyId": {
+            "description": "Counterparty ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "query": {
+            "description": "Case-insensitive substring of title or counterparty name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "endDateFrom": {
+            "description": "Inclusive end date start (YYYY-MM-DD)",
+            "type": "string",
+            "format": "date"
+          },
+          "endDateTo": {
+            "description": "Inclusive end date end (YYYY-MM-DD)",
+            "type": "string",
+            "format": "date"
+          },
+          "noticeDateFrom": {
+            "description": "Inclusive notice date start (YYYY-MM-DD)",
+            "type": "string",
+            "format": "date"
+          },
+          "noticeDateTo": {
+            "description": "Inclusive notice date end (YYYY-MM-DD)",
+            "type": "string",
+            "format": "date"
+          },
+          "folderId": {
+            "description": "Visible folder ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "description": "\"me\", \"none\" (unowned), or member email, user ID, or exact name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "ownerNot": {
+            "description": "Exclude this owner: \"me\", email, user ID, or exact name. Unowned contracts stay in.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
           }
-        },
-        "type": "object"
+        }
       }
     },
     {
@@ -887,35 +2238,35 @@
         "title": "List folders"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "continuation": {
-            "description": "Prior page cursor",
-            "maxLength": 512,
-            "minLength": 1,
-            "type": "string"
-          },
-          "limit": {
-            "description": "Integer 1..100; omit for default",
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
-          },
           "parentFolderId": {
             "description": "Children of parent; omit for visible root",
-            "format": "uuid",
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uuid"
+          },
+          "limit": {
+            "description": "Integer 1..100; omit for default",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "description": "Pagination cursor from the previous page",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
           }
-        },
-        "type": "object"
+        }
       }
     },
     {
@@ -929,31 +2280,31 @@
         "title": "List parties"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "query": {
             "description": "Literal case-insensitive substring in display/legal name",
-            "maxLength": 200,
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "maxLength": 200
           },
           "type": {
             "description": "Legal form: individual, company, non-profit or government. Does not filter by relationship.",
+            "type": "string",
             "enum": [
               "individual",
               "company",
               "non-profit",
               "government"
-            ],
-            "type": "string"
+            ]
           }
-        },
-        "type": "object"
+        }
       }
     },
     {
@@ -964,74 +2315,40 @@
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
-        "title": "Move contract"
+        "title": "Move contracts"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
+          "contractIds": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "One to 100 contract IDs to move"
+          },
           "folderId": {
-            "description": "Folder ID; null: root",
-            "format": "uuid",
+            "description": "Destination folder ID, or null to unfile",
             "type": [
               "string",
               "null"
-            ]
-          },
-          "id": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
+            ],
+            "format": "uuid"
           }
         },
         "required": [
-          "id",
+          "contractIds",
           "folderId"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "clm_move_folder",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Move folder"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "update",
-        "retry": "none"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "id": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "parentFolderId": {
-            "description": "Parent ID; null: root",
-            "format": "uuid",
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "parentFolderId"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1045,9 +2362,39 @@
         "title": "Prepare panel upload"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Name + extension"
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[\\w.+-]+\\/[\\w.+-]+$",
+            "description": "MIME type"
+          },
+          "fileSize": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 52428800,
+            "description": "Bytes"
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "fileSize"
+        ]
       }
     },
     {
@@ -1061,46 +2408,40 @@
         "title": "Read contract document"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
-        "retry": "read"
-      }
-    },
-    {
-      "name": "clm_rename_folder",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Rename folder"
-      },
-      "effect": {
         "boundary": "workspace",
-        "kind": "update",
-        "retry": "none"
+        "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "id": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "Contract ID"
           },
-          "name": {
-            "description": "Name",
-            "maxLength": 255,
-            "minLength": 1,
-            "type": "string"
+          "documentId": {
+            "description": "Primary or related document ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "limit": {
+            "default": 10000,
+            "description": "Max characters (1-20,000)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "cursor": {
+            "description": "Cursor from prior read",
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
-          "id",
-          "name"
-        ],
-        "type": "object"
+          "id"
+        ]
       }
     },
     {
@@ -1114,9 +2455,94 @@
         "title": "Reprocess contract document"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID"
+              },
+              "fileVersionId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Stored version to re-read"
+              },
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "description": "Same-input retry key"
+              },
+              "readMode": {
+                "description": "Document re-read (default)",
+                "type": "string",
+                "const": "full"
+              },
+              "customFieldKeys": {
+                "not": {}
+              }
+            },
+            "required": [
+              "id",
+              "fileVersionId",
+              "idempotencyKey"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID"
+              },
+              "fileVersionId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Stored version to re-read"
+              },
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255,
+                "description": "Same-input retry key"
+              },
+              "readMode": {
+                "type": "string",
+                "const": "custom_fields_only",
+                "description": "Custom fields from stored text"
+              },
+              "customFieldKeys": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "description": "custom_fields_only keys; omit for all"
+              }
+            },
+            "required": [
+              "id",
+              "fileVersionId",
+              "idempotencyKey",
+              "readMode"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "type": "object"
       }
     },
     {
@@ -1130,9 +2556,42 @@
         "title": "Re-read contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          },
+          "customFieldKeys": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "description": "custom_fields_only keys; omit for all"
+          }
+        },
+        "required": [
+          "id",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
       }
     },
     {
@@ -1146,35 +2605,35 @@
         "title": "Revoke external contract link"
       },
       "effect": {
-        "boundary": "public-url",
         "kind": "update",
+        "boundary": "public-url",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "approved": {
-            "const": true,
-            "description": "User explicitly approved this action",
-            "type": "boolean"
-          },
           "id": {
-            "description": "Contract ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "Contract ID"
           },
           "shareId": {
-            "description": "Share link ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "Share link ID"
+          },
+          "approved": {
+            "type": "boolean",
+            "const": true,
+            "description": "User explicitly approved this action"
           }
         },
         "required": [
           "id",
           "shareId",
           "approved"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1188,13 +2647,65 @@
         "title": "Search contract documents"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
+        "retry": "read",
         "readRequest": {
           "method": "post",
           "path": "/contracts/documents/search"
+        }
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Clause text or question"
+          },
+          "mode": {
+            "default": "hybrid",
+            "description": "exact (stably paginated), semantic, or hybrid",
+            "type": "string",
+            "enum": [
+              "exact",
+              "semantic",
+              "hybrid"
+            ]
+          },
+          "contractId": {
+            "description": "Contract ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentId": {
+            "description": "Document ID (requires contractId)",
+            "type": "string",
+            "format": "uuid"
+          },
+          "includeRelated": {
+            "default": false,
+            "description": "Include related documents",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Max passages",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "description": "Cursor from prior exact search",
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "retry": "read"
+        "required": [
+          "query"
+        ]
       }
     },
     {
@@ -1208,22 +2719,23 @@
         "title": "Find tools for a task"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "query": {
-            "description": "Task or keywords",
-            "maxLength": 300,
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "maxLength": 300,
+            "description": "Task or keywords"
           },
           "toolset": {
             "description": "Tool group",
+            "type": "string",
             "enum": [
               "contracts",
               "parties",
@@ -1232,14 +2744,13 @@
               "imports",
               "parser",
               "connection"
-            ],
-            "type": "string"
+            ]
           }
         },
         "required": [
           "query"
         ],
-        "type": "object"
+        "additionalProperties": false
       }
     },
     {
@@ -1253,9 +2764,14 @@
         "title": "Show upload panel"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -1269,9 +2785,89 @@
         "title": "Generate a contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "source": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "fileName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "mimeType": {
+                    "type": "string",
+                    "enum": [
+                      "application/pdf",
+                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "text/plain",
+                      "application/rtf",
+                      "text/rtf",
+                      "image/jpeg",
+                      "image/png"
+                    ]
+                  },
+                  "fileSize": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 52428800
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "upload"
+                  },
+                  "uploadReference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384,
+                    "description": "Prepared-upload reference"
+                  }
+                },
+                "required": [
+                  "fileName",
+                  "mimeType",
+                  "fileSize",
+                  "kind",
+                  "uploadReference"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "document_version"
+                  },
+                  "contractId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "fileVersionId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "contractId",
+                  "fileVersionId"
+                ]
+              }
+            ],
+            "description": "Saved version or prepared upload with file details"
+          }
+        },
+        "required": [
+          "source"
+        ]
       }
     },
     {
@@ -1285,9 +2881,317 @@
         "title": "Update contracts"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "version"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "updates": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "expired",
+                    "terminated",
+                    "notice-given"
+                  ]
+                },
+                "reviewStatus": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "pending-review",
+                    "archived"
+                  ]
+                },
+                "startDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "endDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "annualValue": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999999999999.99,
+                  "multipleOf": 0.01
+                },
+                "financialTotalValue": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999999999999.99,
+                  "multipleOf": 0.01
+                },
+                "financialValueCurrency": {
+                  "description": "ISO currency code (USD, EUR).",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3,
+                  "pattern": "^[A-Za-z]{3}$"
+                },
+                "financialSummary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "categoryId": {
+                  "description": "Type ID; null clears",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid"
+                },
+                "parties": {
+                  "description": "List-parties IDs, not guessed; A/B primary, third_party not; supplied roles replace, others stay",
+                  "minItems": 1,
+                  "maxItems": 25,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "counterpartyId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "party_a",
+                          "party_b",
+                          "third_party"
+                        ]
+                      },
+                      "isPrimary": {
+                        "type": "boolean"
+                      },
+                      "roleNote": {
+                        "description": "Per-contract role or context note for this party on this contract",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "counterpartyId"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "isOpenEnded": {
+                  "description": "True requires omitting endDate, autoRenewing and renewal settings.",
+                  "type": "boolean"
+                },
+                "autoRenewing": {
+                  "description": "Fixed-term auto-renewal",
+                  "type": "boolean"
+                },
+                "renewalPeriodValue": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "renewalPeriodUnit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months",
+                        "quarters",
+                        "years"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "noticePeriodValue": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "noticePeriodUnit": {
+                  "type": "string",
+                  "enum": [
+                    "days",
+                    "weeks",
+                    "months",
+                    "quarters",
+                    "years"
+                  ]
+                },
+                "noticeDeadlineDate": {
+                  "description": "Fixed deadline; overrides notice period.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "noticeInstructions": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "isExclusive": {
+                  "type": "boolean"
+                },
+                "liabilitySummary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "liabilityCapAmount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999999999999.99,
+                  "multipleOf": 0.01
+                },
+                "liabilityCapCurrency": {
+                  "description": "Cap ISO currency code (USD, EUR).",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3,
+                  "pattern": "^[A-Za-z]{3}$"
+                },
+                "governingLaw": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "jurisdiction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "customFieldValues": {
+                  "description": "Read Get contract & Get contract type. Use fieldKey (not id/label) per fieldType/config: text/select string, date ISO, number/percentage number, boolean, currency {amount>=0,currency}, multi-select array of distinct option strings; obey limits, decimalPlaces, options. Omit to keep saved.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "minProperties": 1
+                },
+                "ownerUserId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reminderTransfer": {
+                  "description": "With ownerUserId: prior owner reminders (default keep)",
+                  "type": "string",
+                  "enum": [
+                    "move",
+                    "add",
+                    "keep"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expectedUpdatedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "Z$"
+                    }
+                  ],
+                  "description": "Current saved updatedAt"
+                }
+              },
+              "required": [
+                "id",
+                "expectedUpdatedAt"
+              ],
+              "additionalProperties": false,
+              "minProperties": 3
+            },
+            "description": "1 to 100 version-fenced contract updates"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "__schema0": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -1301,9 +3205,180 @@
         "title": "Update contract events"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "events": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contractId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expectedUpdatedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "Z$"
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "recurrenceInterval": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 2147483647
+                },
+                "recurrenceUnit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "days",
+                        "weeks",
+                        "months",
+                        "quarters",
+                        "years"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reminders": {
+                  "maxItems": 25,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "offsetValue": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      },
+                      "offsetUnit": {
+                        "type": "string",
+                        "enum": [
+                          "days",
+                          "weeks",
+                          "months",
+                          "quarters",
+                          "years"
+                        ]
+                      },
+                      "offsetDirection": {
+                        "type": "string",
+                        "enum": [
+                          "before",
+                          "on",
+                          "after"
+                        ]
+                      },
+                      "recipient": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "contract_owner"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "user"
+                              },
+                              "userId": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "userId"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "message": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 5000
+                      }
+                    },
+                    "required": [
+                      "offsetValue",
+                      "offsetUnit",
+                      "offsetDirection",
+                      "recipient"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "contractId",
+                "eventId",
+                "expectedUpdatedAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Contract event changes"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          }
+        },
+        "required": [
+          "events",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
       }
     },
     {
@@ -1317,25 +3392,314 @@
         "title": "Update contract type"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "description": {
+            "description": "Description",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "fields": {
+            "description": "Complete custom-field set; omitted fields are removed on update",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "fieldKey": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "placeholder": {
+                  "type": "string"
+                },
+                "fieldType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "date",
+                    "boolean",
+                    "currency",
+                    "percentage",
+                    "select",
+                    "multi_select"
+                  ]
+                },
+                "required": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "config": {
+                  "default": {},
+                  "description": "select/multi_select require options: string[]; number allows min, max, decimalPlaces.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "defaultValue": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "fieldKey",
+                "fieldType"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ],
+        "$defs": {
+          "__schema0": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     {
-      "name": "clm_update_event_reminders",
+      "name": "clm_update_folder",
+      "introducedInCapabilityPolicyVersion": 5,
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update folder"
+      },
+      "effect": {
+        "kind": "update",
+        "boundary": "workspace",
+        "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "name": {
+            "description": "Name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "parentFolderId": {
+            "description": "Parent folder ID, or null for root",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "clm_update_notifications",
       "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
-        "title": "Update event notifications"
+        "title": "Update notifications"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "key"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "reminders": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contractId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "reminderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expectedUpdatedAt": {
+                  "type": "string",
+                  "allOf": [
+                    {
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    },
+                    {
+                      "pattern": "Z$"
+                    }
+                  ]
+                },
+                "offsetValue": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "offsetUnit": {
+                  "type": "string",
+                  "enum": [
+                    "days",
+                    "weeks",
+                    "months",
+                    "quarters",
+                    "years"
+                  ]
+                },
+                "offsetDirection": {
+                  "type": "string",
+                  "enum": [
+                    "before",
+                    "on",
+                    "after"
+                  ]
+                },
+                "recipient": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "contract_owner"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "user"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "userId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "message": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 5000
+                }
+              },
+              "required": [
+                "contractId",
+                "reminderId",
+                "expectedUpdatedAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Event notification changes"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Reuse only for an identical replay; new key to resend failed items"
+          }
+        },
+        "required": [
+          "reminders",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
       }
     },
     {
@@ -1349,9 +3713,215 @@
         "title": "Update party"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "type": {
+            "description": "Party type",
+            "type": "string",
+            "enum": [
+              "individual",
+              "company",
+              "non-profit",
+              "government"
+            ]
+          },
+          "isOwned": {
+            "description": "Workspace-owned",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "legalName": {
+            "description": "Legal name",
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ],
+            "description": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[+\\d][\\d\\s\\-().]+$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Phone"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Website URL"
+          },
+          "contactName": {
+            "description": "Contact name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactDisplayName": {
+            "description": "Contact display name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactRole": {
+            "description": "Contact role",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contactEmail": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ],
+            "description": "Contact email"
+          },
+          "contactPhone": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[+\\d][\\d\\s\\-().]+$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "description": "Contact phone"
+          },
+          "address": {
+            "description": "Postal address",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "line1": {
+                "type": "string"
+              },
+              "line2": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "stateProvince": {
+                "type": "string"
+              },
+              "postalCode": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              }
+            }
+          },
+          "taxId": {
+            "description": "Org-only VAT/tax number; never a personal ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registrationNumber": {
+            "description": "Org-only register number; never a personal ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tags": {
+            "description": "Tags",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "description": "Notes",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -1365,10 +3935,250 @@
         "title": "Start Parser processing"
       },
       "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
         "kind": "create",
-        "retry": "none"
+        "boundary": "workspace",
+        "retry": "none",
+        "irreversible": true
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "description": "Authoritative quoteId from parser_preflight",
+            "type": "string",
+            "format": "uuid"
+          },
+          "outputFormat": {
+            "default": "json",
+            "description": "Export format",
+            "type": "string",
+            "enum": [
+              "json",
+              "csv",
+              "xlsx"
+            ]
+          },
+          "aiInferenceMode": {
+            "description": "AI inference mode. Defaults to fast; choose standard for background work.",
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ]
+          },
+          "runKind": {
+            "description": "extraction (structured fields) or review (includes AI analysis)",
+            "type": "string",
+            "enum": [
+              "extraction",
+              "review"
+            ]
+          },
+          "outputLanguage": {
+            "description": "AI output language; omit for workspace default or use \"source\"",
+            "type": "string",
+            "enum": [
+              "source",
+              "en",
+              "nl",
+              "de",
+              "fr",
+              "es",
+              "it",
+              "pt",
+              "zh-Hans",
+              "zh-Hant",
+              "ja",
+              "ko",
+              "ar",
+              "hi",
+              "bn",
+              "ta",
+              "te",
+              "mr",
+              "ur",
+              "id",
+              "vi",
+              "th",
+              "pl",
+              "sv",
+              "da",
+              "no",
+              "fi",
+              "tr",
+              "ru",
+              "uk",
+              "ro",
+              "cs",
+              "hu",
+              "el"
+            ]
+          },
+          "outputTemplateId": {
+            "description": "Result layout (default \"standard\")",
+            "type": "string",
+            "enum": [
+              "standard"
+            ]
+          },
+          "categoryId": {
+            "description": "Extraction type ID",
+            "type": "string",
+            "format": "uuid"
+          },
+          "deidentification": {
+            "description": "Sensitive-data redaction policy",
+            "type": "object",
+            "properties": {
+              "policyVersionId": {
+                "type": "string",
+                "const": "contract-safe-v1"
+              },
+              "consistencyScope": {
+                "default": "document",
+                "type": "string",
+                "const": "document"
+              },
+              "overrides": {
+                "default": [],
+                "maxItems": 24,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "match": {
+                      "type": "object",
+                      "properties": {
+                        "entityType": {
+                          "type": "string",
+                          "enum": [
+                            "person",
+                            "organisation",
+                            "email",
+                            "phone",
+                            "address",
+                            "identifier",
+                            "secret"
+                          ]
+                        },
+                        "fieldPath": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "action": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "keep"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "replace"
+                            },
+                            "strategy": {
+                              "default": "linked",
+                              "type": "string",
+                              "const": "linked"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "generalize"
+                            },
+                            "precision": {
+                              "type": "string",
+                              "const": "city-country"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "precision"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "remove"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "match",
+                    "action"
+                  ]
+                }
+              }
+            }
+          },
+          "files": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mimeType": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fileSize": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "pageCountEstimate": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "fileKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "fileName",
+                "mimeType",
+                "fileKey"
+              ]
+            },
+            "description": "Uploaded documents to process"
+          }
+        },
+        "required": [
+          "files"
+        ]
       }
     },
     {
@@ -1382,9 +4192,43 @@
         "title": "Prepare Parser document"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name + extension"
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[\\w.+-]+\\/[\\w.+-]+$",
+            "description": "Source document MIME type"
+          },
+          "fileSize": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 52428800,
+            "description": "Bytes"
+          },
+          "pageCountEstimate": {
+            "description": "Page estimate for credits",
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "fileSize"
+        ]
       }
     },
     {
@@ -1398,9 +4242,14 @@
         "title": "Check Parser credits"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -1414,9 +4263,23 @@
         "title": "Get Parser job"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Parser job ID"
+          }
+        },
+        "required": [
+          "batchId"
+        ]
       }
     },
     {
@@ -1430,9 +4293,28 @@
         "title": "List Parser jobs"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Page size",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset",
+            "type": "integer",
+            "minimum": 0
+          }
+        }
       }
     },
     {
@@ -1446,9 +4328,247 @@
         "title": "Estimate Parser credits"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "outputFormat": {
+            "default": "json",
+            "description": "Export format; must match the job",
+            "type": "string",
+            "enum": [
+              "json",
+              "csv",
+              "xlsx"
+            ]
+          },
+          "aiInferenceMode": {
+            "description": "AI inference mode. Defaults to fast; choose standard for background work.",
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ]
+          },
+          "categoryId": {
+            "description": "Extraction type ID; must match the job",
+            "type": "string",
+            "format": "uuid"
+          },
+          "runKind": {
+            "description": "extraction (structured fields) or review (includes AI analysis)",
+            "type": "string",
+            "enum": [
+              "extraction",
+              "review"
+            ]
+          },
+          "outputLanguage": {
+            "description": "AI output language; omit for workspace default or use \"source\"",
+            "type": "string",
+            "enum": [
+              "source",
+              "en",
+              "nl",
+              "de",
+              "fr",
+              "es",
+              "it",
+              "pt",
+              "zh-Hans",
+              "zh-Hant",
+              "ja",
+              "ko",
+              "ar",
+              "hi",
+              "bn",
+              "ta",
+              "te",
+              "mr",
+              "ur",
+              "id",
+              "vi",
+              "th",
+              "pl",
+              "sv",
+              "da",
+              "no",
+              "fi",
+              "tr",
+              "ru",
+              "uk",
+              "ro",
+              "cs",
+              "hu",
+              "el"
+            ]
+          },
+          "outputTemplateId": {
+            "description": "Result layout (default \"standard\")",
+            "type": "string",
+            "enum": [
+              "standard"
+            ]
+          },
+          "deidentification": {
+            "description": "Sensitive-data redaction policy",
+            "type": "object",
+            "properties": {
+              "policyVersionId": {
+                "type": "string",
+                "const": "contract-safe-v1"
+              },
+              "consistencyScope": {
+                "default": "document",
+                "type": "string",
+                "const": "document"
+              },
+              "overrides": {
+                "default": [],
+                "maxItems": 24,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "match": {
+                      "type": "object",
+                      "properties": {
+                        "entityType": {
+                          "type": "string",
+                          "enum": [
+                            "person",
+                            "organisation",
+                            "email",
+                            "phone",
+                            "address",
+                            "identifier",
+                            "secret"
+                          ]
+                        },
+                        "fieldPath": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "action": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "keep"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "replace"
+                            },
+                            "strategy": {
+                              "default": "linked",
+                              "type": "string",
+                              "const": "linked"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "generalize"
+                            },
+                            "precision": {
+                              "type": "string",
+                              "const": "city-country"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "precision"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "remove"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "match",
+                    "action"
+                  ]
+                }
+              }
+            }
+          },
+          "files": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Name + extension"
+                },
+                "mimeType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Source MIME type"
+                },
+                "fileSize": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "description": "Bytes"
+                },
+                "pageCountEstimate": {
+                  "description": "Page estimate for credits",
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "fileKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "fileName",
+                "mimeType",
+                "fileSize"
+              ]
+            },
+            "description": "fileKeys of uploaded documents; metadata-only estimates cannot authorize a job"
+          }
+        },
+        "required": [
+          "files"
+        ]
       }
     },
     {
@@ -1462,27 +4582,27 @@
         "title": "Add block"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
+          "dashboardId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
           "config": {
             "description": "Template config using listed fields"
-          },
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
           }
         },
         "required": [
           "dashboardId",
           "config"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1496,16 +4616,26 @@
         "title": "Create dashboard"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Dashboard title"
+          },
           "blocks": {
-            "description": "Blocks in order",
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
             "items": {
+              "type": "object",
               "properties": {
                 "config": {
                   "description": "Template config using listed fields"
@@ -1513,25 +4643,15 @@
               },
               "required": [
                 "config"
-              ],
-              "type": "object"
+              ]
             },
-            "maxItems": 50,
-            "minItems": 1,
-            "type": "array"
-          },
-          "title": {
-            "description": "Dashboard title",
-            "maxLength": 120,
-            "minLength": 1,
-            "type": "string"
+            "description": "Blocks in order"
           }
         },
         "required": [
           "title",
           "blocks"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1545,57 +4665,36 @@
         "title": "Delete dashboard"
       },
       "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
         "kind": "delete",
-        "retry": "none"
+        "boundary": "workspace",
+        "retry": "none",
+        "irreversible": true
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "approved": {
-            "const": true,
-            "description": "Explicit approval",
-            "type": "boolean"
-          },
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
           },
           "expectedRevision": {
-            "description": "Approved revision",
+            "type": "string",
             "pattern": "^[a-f0-9]{64}$",
-            "type": "string"
+            "description": "Approved revision"
+          },
+          "approved": {
+            "type": "boolean",
+            "const": true,
+            "description": "Explicit approval"
           }
         },
         "required": [
           "dashboardId",
           "expectedRevision",
           "approved"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "report_describe_fields",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Describe report fields"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {},
-        "type": "object"
+        ]
       }
     },
     {
@@ -1609,17 +4708,18 @@
         "title": "Duplicate dashboard"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "create",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
           },
           "title": {
             "description": "New title",
@@ -1629,8 +4729,7 @@
         "required": [
           "dashboardId",
           "title"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1644,94 +4743,68 @@
         "title": "Get dashboard"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dashboardId"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "report_get_dashboard_data",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get dashboard data"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "blockIds": {
-            "description": "Optional block IDs to include",
-            "items": {
-              "description": "ID",
-              "format": "uuid",
-              "type": "string"
-            },
-            "maxItems": 50,
-            "minItems": 1,
-            "type": "array"
+            "description": "ID"
           },
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
+          "include": {
+            "description": "data, sharing, principals",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "data",
+                "sharing",
+                "principals"
+              ]
+            }
+          },
+          "blockIds": {
+            "description": "Block IDs to evaluate when include contains data",
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID"
+            }
           }
         },
         "required": [
           "dashboardId"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
-      "name": "report_get_sharing",
+      "name": "report_get_schema",
       "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
-        "title": "Read dashboard sharing"
+        "title": "Get report templates and fields"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dashboardId"
-        ],
-        "type": "object"
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -1745,71 +4818,20 @@
         "title": "List dashboards"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "search": {
-            "description": "Title search",
-            "maxLength": 100,
-            "type": "string"
+          "query": {
+            "description": "Title filter",
+            "type": "string",
+            "maxLength": 100
           }
-        },
-        "type": "object"
-      }
-    },
-    {
-      "name": "report_list_sharing_principals",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "List sharing principals"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dashboardId"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "report_list_templates",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "List block templates"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {},
-        "type": "object"
+        }
       }
     },
     {
@@ -1823,16 +4845,17 @@
         "title": "Preview block"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
+        "retry": "read",
         "readRequest": {
           "method": "post",
           "path": "/reports/preview"
-        },
-        "retry": "read"
+        }
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "config": {
             "description": "Template config using listed fields"
@@ -1840,8 +4863,7 @@
         },
         "required": [
           "config"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1855,23 +4877,23 @@
         "title": "Propose dashboard deletion"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "read",
+        "boundary": "workspace",
         "retry": "read"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
           }
         },
         "required": [
           "dashboardId"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1885,65 +4907,30 @@
         "title": "Remove block"
       },
       "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
         "kind": "delete",
-        "retry": "none"
+        "boundary": "workspace",
+        "retry": "none",
+        "irreversible": true
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "blockId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          },
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
+          },
+          "blockId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
           }
         },
         "required": [
           "dashboardId",
           "blockId"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "report_rename_dashboard",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Rename dashboard"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "update",
-        "retry": "none"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "title": {
-            "description": "New dashboard title",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dashboardId",
-          "title"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -1957,69 +4944,69 @@
         "title": "Set dashboard sharing"
       },
       "effect": {
-        "boundary": "workspace",
-        "irreversible": true,
         "kind": "update",
-        "retry": "none"
+        "boundary": "workspace",
+        "retry": "none",
+        "irreversible": true
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
           "dashboardId": {
-            "description": "ID",
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "restricted",
+              "org"
+            ],
+            "description": "private: owner; org: workspace; restricted: grants"
           },
           "grants": {
-            "description": "Full grant set",
+            "maxItems": 100,
+            "type": "array",
             "items": {
+              "type": "object",
               "properties": {
-                "permission": {
-                  "enum": [
-                    "view",
-                    "edit"
-                  ],
-                  "type": "string"
-                },
-                "principalId": {
-                  "maxLength": 200,
-                  "minLength": 1,
-                  "type": "string"
-                },
                 "principalType": {
+                  "type": "string",
                   "enum": [
                     "user",
                     "group"
-                  ],
-                  "type": "string"
+                  ]
+                },
+                "principalId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "permission": {
+                  "type": "string",
+                  "enum": [
+                    "view",
+                    "edit"
+                  ]
                 }
               },
               "required": [
                 "principalType",
                 "principalId",
                 "permission"
-              ],
-              "type": "object"
+              ]
             },
-            "maxItems": 100,
-            "type": "array"
-          },
-          "visibility": {
-            "description": "private: owner; org: workspace; restricted: grants",
-            "enum": [
-              "private",
-              "restricted",
-              "org"
-            ],
-            "type": "string"
+            "description": "Full grant set"
           }
         },
         "required": [
           "dashboardId",
           "visibility",
           "grants"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
@@ -2033,33 +5020,117 @@
         "title": "Update block"
       },
       "effect": {
-        "boundary": "workspace",
         "kind": "update",
+        "boundary": "workspace",
         "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
         "properties": {
-          "blockId": {
-            "description": "ID",
+          "dashboardId": {
+            "type": "string",
             "format": "uuid",
-            "type": "string"
+            "description": "ID"
+          },
+          "blockId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
           },
           "config": {
             "description": "Template config using listed fields"
-          },
-          "dashboardId": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
           }
         },
         "required": [
           "dashboardId",
           "blockId",
           "config"
+        ]
+      }
+    },
+    {
+      "name": "report_update_dashboard",
+      "introducedInCapabilityPolicyVersion": 5,
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update dashboard"
+      },
+      "effect": {
+        "kind": "update",
+        "boundary": "workspace",
+        "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "dashboardId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID"
+          },
+          "title": {
+            "description": "New dashboard title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dashboardId",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "submit_feedback",
+      "introducedInCapabilityPolicyVersion": 1,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Send feedback"
+      },
+      "effect": {
+        "kind": "create",
+        "boundary": "workspace",
+        "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "missing_capability",
+              "confusing_result",
+              "other"
+            ],
+            "description": "Feedback category"
+          },
+          "tool": {
+            "description": "Related tool name from the available catalog",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Feedback without contract text, personal data or credentials"
+          }
+        },
+        "required": [
+          "category",
+          "message"
         ],
-        "type": "object"
+        "additionalProperties": false
       }
     }
   ]

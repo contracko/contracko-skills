@@ -1,157 +1,61 @@
 # Importing contracts
 
-Follow [core readiness and billing checks](../SKILL.md#connect-and-discover). Imports need `contract:write`.
+Default to managed import whenever a document exists so Contracko's extraction pipeline fills the terms. Prefer Contracko's extracted values over manual supplementation with `clm_update_contract`. Creating a contract without a document is app-only.
 
-## Choose import or sync
+## Find and group files
 
-**When a document exists, default to managed import.** Let Contracko's purpose-built, accurate extraction pipeline fill the terms. Files from the user's disk, Google Drive or any cloud drive, and URLs go to `clm_import_contracts`. Chat attachments follow the [client transfer path](#getting-the-bytes-there): `clm_import_files` for ChatGPT attachments, and the offered upload panel first in Claude chat.
+Contracko MCP does not browse disks or cloud drives; use your local or cloud-drive tools first, or ask the user to attach files or paste a signed download link. Skip noise and duplicates. Group related versions, an MSA with its SOWs, and signed with unsigned copies before filing them as separate contracts. Confirm the grouping with the user.
 
-You may adjust or supplement fields afterwards with `clm_update_contract`, but this is not recommended; prefer Contracko's extracted values.
+Before a bulk import, state the workspace, file count, and list of files, then wait.
 
-Creating a contract without a document, with agent-filled details, is the least-preferred path. Use it only when no document exists, through the Contracko app; no current MCP tool supports document-free creation.
+## Transfer path by client
 
-Use `clm_ingest_contract` only to sync a record that already exists in another system (DocuSign, a CRM, Zapier), with that system's existing contract details and real record id. Never invent `externalSystem` or `externalId` to file a document. Follow [sync submission](#sync-a-record-from-another-system).
+Decide how bytes reach Contracko before calling any upload tool:
 
-For related documents on an existing contract, use `clm_add_contract_documents`; follow [Add contract documents](#add-contract-documents).
-
-## Find the files first
-
-Contracko MCP does not browse disks or cloud drives. Use the file, Google Drive, SharePoint, Box or OneDrive tools *you already have*. For a cloud-drive file, download or fetch its bytes with those tools, then follow the import transfer path below. A drive connector is a file source, not an external contract record for sync. If you have none, ask the user to share the folder, attach files, or paste a signed download link.
-
-Ask where the contracts live and list supported documents, skipping noise and duplicates. Group related versions, an MSA with its SOWs, and signed with unsigned copies before filing them as unrelated records. Confirm the grouping with the user.
-
-## Getting the bytes there
-
-MCP has no file transfer, so where you run decides how a document reaches Contracko. Decide this first, before anything else.
-
-| You are | Use | Why |
+| Client or environment | Path | Notes |
 |---|---|---|
-| in a shell with network access | [Working the upload path](#working-the-upload-path), then [managed import](#managed-import) | the bytes go machine-to-machine and never touch your context |
-| in ChatGPT with the file attached | `clm_import_files` with the attached files | Contracko downloads them from ChatGPT's file service. Ask for an attachment if there is none. |
-| in Claude chat (web, desktop, Cowork or mobile) | follow [Claude chat transfer order](#claude-chat-transfer-order) | the panel lets the person choose documents without reading sandbox bytes |
-| without network, and the file is tiny | `clm_import_contracts` with `kind: "inline"` | base64 travels through your context: roughly 1.4x the file size, so a 50 KB PDF costs around 17k tokens. The cap is 35 MiB per file, but clients manage only tens of KB in practice. |
-| unable to send the bytes at all | `clm_create_upload_session`, then give the user its `uploadPageUrl` | the user adds the files in their browser, signed in to Contracko, within the hour |
-| pointing at a URL Contracko can fetch | `clm_import_contracts` with `kind: "remote"` | Contracko downloads it directly. |
+| Claude chat (web, desktop, Cowork, mobile) | `clm_show_upload_widget` first; then sandbox PUT only if egress to the upload host is allowed; otherwise `clm_create_upload_session` | Ask permission before reading or uploading sandbox files. On blocked or unknown egress, name the setting once (Individual: **Settings → Capabilities → Create and edit files → Use the internet while making files**; Team/Enterprise: add upload host or `*.contracko.com` to code execution allowed domains). Stop on egress 403. |
+| ChatGPT with attachments | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
+| Shell with network (Claude Code, Codex CLI, Cursor CLI) | Prepared PUT via `clm_create_upload_url`, then `clm_import_contracts` | Restrict egress to the upload host (Codex CLI: `sandbox_workspace_write.network_access = true`). Cursor web attachments cap at 4 MB; use upload link above that. |
+| Reachable signed HTTPS URL | `clm_import_contracts` (`kind: "remote"`) | Never publish a contract to a public URL; use a signed link from the user's store. |
+| No network, tiny file | `clm_import_contracts` (`kind: "inline"`) | Base64 adds ~1.4x context tokens (practical limit tens of KB). |
+| Bytes cannot be sent | `clm_create_upload_session` | Give the user `uploadPageUrl` to upload signed in within an hour. |
 
-### Claude chat transfer order
+Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 
-1. Show `clm_show_upload_widget` first when offered. Ask the person to choose documents in the panel.
-2. If the panel is unavailable or fails, use sandbox PUT only when you know egress to the prepared upload host is allowed. Ask permission before reading or uploading the sandbox file.
-3. If sandbox PUT cannot proceed, offer a signed-in browser upload link using `clm_create_upload_session`. For unknown or blocked egress, name the relevant Claude setting once before offering the link. Stop without retrying on an egress 403.
+## Prepared PUT rules
 
-   - Individual plans use **Settings → Capabilities → Create and edit files → Use the internet while making files**. It is off by default.
-   - On Team and Enterprise, an admin adds the prepared upload hostname to the code execution allowed domains. An existing `*.contracko.com` entry covers Contracko subdomains.
+1. Measure `fileSize` and `mimeType` without reading file bytes (`stat` and `file --mime-type -b`, passing the absolute path as one literal quoted argument).
+2. Call `clm_create_upload_url` with `fileName`, `mimeType`, and `fileSize`.
+3. Verify the returned `uploadUrl` against the configured MCP server URL before uploading:
+   - Require HTTPS and the exact same origin (hostname and port).
+   - Require the pathname to start with `/mcp/files/v1.`.
+   - Reject URLs containing a username or password.
+   - If verification fails, use the signed-in browser upload flow instead.
+4. Send one HTTPS PUT with the raw file bytes and declared `Content-Type` as the only application header. Pass the path and unchanged URL as separate literal arguments. Do not send MCP credentials, authorization headers, or cookies; do not follow redirects or use proxy overrides; avoid chaining, subshells, variables, or URL files.
+5. Never upload contract bytes to third-party hosts or file-sharing services.
+6. A successful PUT does not mean the contract is filed: submit `uploadReference` to `clm_import_contracts`.
 
-### Other client limits
+## Add documents to an existing contract
 
-- **Claude Code:** use the local shell to PUT directly after command approval. With a restricted shell, allow access to the prepared upload host.
-- **Codex CLI:** PUT needs `sandbox_workspace_write.network_access = true`, with egress limited to that host. Non-interactive imports need tool approval.
-- **Cursor CLI:** use the literal upload command in [Working the upload path](#working-the-upload-path). **Cursor web:** attachments are limited to 4 MB, so use the upload link.
-- **ChatGPT:** its sandbox has no internet. If the connector cannot pass attachments to `clm_import_files`, use the upload link.
+Read the contract with `clm_get_contract` and confirm the target before calling `clm_add_contract_documents` (`intent: "related"`, `"draft"`, or at most one `"replace"`). Sources are inline bytes or a reachable signed URL, not prepared upload references. If neither works, report transfer blocked rather than importing a new contract.
 
-Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT cannot reach Contracko. Use only returned upload destinations. Never publish a contract to a public URL to make remote import work; use a signed or authenticated link from the user's own store.
+## Duplicates
 
-If the document is already associated with a contract the user can see, import and ingest return a duplicate conflict instead of a second copy. Tell them which contract holds it. Only retry with `allowDuplicate: true` if they insist on another copy.
+If a document is already linked to a visible contract, tell the user which contract holds it and offer to open it. Retry with `allowDuplicate: true` only if they insist on a second copy.
 
-### Add contract documents
+## After intake is accepted
 
-For an existing contract, read it with `clm_get_contract` and confirm the target before calling `clm_add_contract_documents`. Send its `id`, a new `idempotencyKey` and `documents` with `intent: "related"`, `"draft"` or `"replace"` (at most one replacement per request). Sources are inline bytes or a reachable signed download URL, not prepared upload references. If neither source works, report the transfer blocked rather than importing a new contract. Use the returned document outcomes. If the result is unknown or cannot establish the effective primary version or another requested attachment change, use `clm_get_contract` to confirm that change.
+1. **Confirm receipt first.** Before any status check or wait, tell the user Contracko received their contract(s), how many, and is reading them now (even for upload links); longer contracts take a little while, do not promise a duration. If the call returned a Task, report receipt without stating the accepted count and let the client deliver the Task result.
+2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_import_status` with `processing.jobId` or `uploadSessionId`). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.
+3. **List existing notifications:** once filed, call `clm_get_contract` with `include: ["events"]` and name notifications already added (including workspace defaults). Never propose notifications while still reading.
 
-## Confirm before writing
+Acceptance is not completed extraction. Related classification does not attach a document to another contract or search for a parent.
 
-Nothing here can be undone. Contracko deliberately keeps delete and archive out of an agent's hands, so a batch sent to the wrong workspace is cleaned up by hand in the web app, one record at a time.
+## Import errors
 
-Before a bulk import, put three things in front of the user and wait: the workspace `auth_validate` reports, how many documents you are about to send, and what they are. A single file the user just handed you needs no ceremony. Fifty files out of a shared drive does.
-
-## Managed import
-
-For a first contract, start with [onboarding and file consent](onboarding.md#add-your-first-contract).
-
-One call per batch, up to 100 documents, one managed contract per document.
-
-```json
-{
-  "idempotencyKey": "migration-2026-09-batch-01",
-  "files": [
-    {"kind": "inline", "fileName": "vendor-msa.pdf", "mimeType": "application/pdf", "dataBase64": "..."}
-  ]
-}
-```
-
-Files are `upload` (the `uploadReference`, `fileName`, `mimeType` and `fileSize` from `clm_create_upload_url`, up to 50 MiB), `inline` base64 (up to 35 MiB per file), or `remote` with a `downloadUrl` and `fileSize` (up to 50 MiB).
-
-The `idempotencyKey` is bound to the payload. Replaying it with the same files returns the original import; replaying it with different files returns a 409, which says the key is spent rather than that the import failed. One key per batch, named so a human can recognise it later.
-
-### After intake is accepted
-
-If the intake call returned a Task, tell the user their request was received and is being processed, without stating how many contracts were accepted. Let the client deliver the Task result and skip steps 1 to 4. When the result arrives, report how many contracts were accepted and any refused files, then finish as in step 5: confirm success only for documents that are filed and summarize the extracted fields in the same conversation. Follow steps 1 to 4 only when no Task was returned.
-
-1. **Say it first.** Before any status check or wait, tell the user Contracko received their contract and is reading it now. For several files, say how many contracts were received. Longer contracts can take a little while; do not promise a duration. Send this message even when the files arrived through an upload link.
-2. **Subscribe if the client can.** A client that supports [Events](events.md) subscribes to the import events instead of checking, and reads the result with `clm_get_import_status` once `contract.import.completed` or `contract.import.failed` arrives. Do not also poll.
-3. **Check with the job id.** Pass `processing.jobId` from the import or ingest result to `clm_get_import_status`. A legacy `importId` or an upload link's `uploadSessionId` also works; supply exactly one handle.
-4. **Snapshot or wait.** A plain call returns an immediate snapshot. `wait: true` waits until the job finishes or at most 25 seconds, so use it only after the message in step 1. No call can wait longer.
-5. **Report progress.** If the result says the contract is still being read, tell the user, show the elapsed time (and, for several files, how many are read), and check again. Repeat until it finishes. Hold the success message until the documents are actually filed, then summarize the extracted fields in the same conversation.
-6. **Name the notifications that already exist.** Once the contract is filed, list its events with `clm_list_contract_events` and tell the user which notifications already exist, including any workspace defaults added at import. Do not propose reminders while the contract is still being read, because there is nothing to list yet.
-
-The wording follows the count: one contract reads "Your contract is still being read", several read "Your contracts are still being read" with "N of M contracts read". Read each item's `intakeOutcome`.
-
-### Upload errors
-
-| Code | Meaning | Do |
-|---|---|---|
-| `UPLOAD_NOT_RECEIVED` | The file never reached the prepared destination. | Follow the returned hint and [transfer order](#getting-the-bytes-there); do not poll intake to check an upload. |
-| `UPLOAD_EXPIRED` | The prepared upload passed its hour. | Prepare the file again, upload to the new URL, and use the new reference. |
-| `INVALID_FILE_CONTENT` | The content is not valid base64 or not a supported document. | Ask the user for the file again. Do not resend the same bytes. |
-
-Per document you get `status`, a `contractId` as soon as the record exists, and on failure an `errorCode` with a `retryable` flag. Retry what is marked retryable, under a new key, and treat the rest as documents that need a human.
-
-After filing, explain [what extraction provides and import before modelling](onboarding.md#what-extraction-gives-you-for-free), and the [pending-review status](reviewing-ai-analysis.md#pending-review-and-reconciliations). For questions use [portfolio review](portfolio-review.md); for requested filing changes use [workspace organisation](organising-the-workspace.md#folders-and-filing).
-
-## Sync a record from another system
-
-For `clm_ingest_contract` ("Sync contract from another system"), first apply [Choose import or sync](#choose-import-or-sync). At least one prepared document is required.
-
-Prepare and upload the documents through [Working the upload path](#working-the-upload-path), or reuse their existing references. Submit `externalSystem`, `externalId`, the source's `contract` details, and `files` containing each unchanged `uploadReference`, `fileName`, `mimeType` and `fileSize`; mark the main document `isPrimary`. Discovery requires `uploadReference`; legacy `r2Key` is accepted only for compatibility and is hidden from discovery. Never derive either reference from a storage key.
-
-Reusing the same source id with identical details and document references returns the same contract; keep those inputs unchanged on retry. Follow [accepted intake](#after-intake-is-accepted). Read the contract with `clm_get_contract` only when the result does not confirm the filing or another value you need.
-
-Send `contract.endDate`, or `contract.isOpenEnded: true`. Set source values explicitly: otherwise `status` defaults to `active`, `autoRenewing` to true, the renewal period to 1 year and the notice period to 1 month.
-
-## Working the upload path
-
-Prepare with `clm_create_upload_url` using the actual `fileName`, `mimeType` and `fileSize`. Reuse an existing upload reference instead of uploading the same document again. Supported files: PDF, DOCX, TXT, RTF, JPEG and PNG, up to 50 MiB each. Upload destinations and unused references expire within an hour.
-
-**1. Measure the file without reading it.** You need `fileSize` in bytes and a `mimeType`, and neither requires the contents:
-
-```bash
-stat -f%z contract.pdf          # bytes (macOS; stat -c%s on Linux)
-file --mime-type -b contract.pdf
-```
-
-Reading a PDF to size it defeats the entire point of this path.
-
-For `stat` and `file`, use the absolute local path as one literal argument. In a POSIX-compatible shell, enclose the path in single quotes and replace each embedded apostrophe with `'\''`. If the client accepts an argument array, pass the path directly as one element.
-
-**2. PUT the bytes only to the returned `uploadUrl`.** `clm_create_upload_url` returns a destination valid for one hour and a reference. Compare the parsed destination with the configured Contracko MCP server URL from the connection settings. Require HTTPS and the exact same origin (hostname and port). Require the pathname to start with `/mcp/files/v1.` and reject URLs containing a username or password. If you cannot verify the configured origin or the destination fails a check, offer the signed-in browser upload flow. Otherwise, keep the returned URL unchanged. Never upload contract bytes to third-party hosts or file-sharing services, including as a workaround for a blocked upload.
-
-Send one HTTPS PUT with the original file bytes as the body and the declared `Content-Type` as the only application header (for a PDF, `application/pdf`). Pass the absolute path and unchanged returned URL as separate literal inputs. Do not send MCP credentials, authorization headers or cookies, follow redirects, or use proxy or routing overrides. Avoid chaining, subshells, variables, URL files, and additional destinations. Use the signed-in browser upload flow if the client might rewrite or expand either input, add credentials, or cannot enforce these restrictions.
-
-Continue to intake with the returned reference only if the PUT finishes without a transport error or upload-error response. A successful transfer alone does not establish filing. Contracko validates stored bytes before creating a contract. Confirm the intake outcome from the result. If it does not establish the requested filing, use `clm_get_contract` with the returned contract ID to verify the destination. If intake returns `UPLOAD_NOT_RECEIVED`, stop and tell the user or use an offered fallback. Do not retry intake as an upload-status polling loop.
-
-If upload fails or policy blocks it, stop and tell the user. Follow [transfer order](#getting-the-bytes-there); keep policy intact.
-
-In Cursor CLI, Codex CLI and Claude Code, restrict upload egress to the prepared upload host. Without enforceable restrictions, keep uploads approval-gated or use a fallback. For Cursor, restrict the shell rule to the exact HTTPS origin from the configured MCP connection and the `/mcp/files/v1.` path prefix. Also deny a second `://` and standalone flags `-x`, `--proxy`, `--resolve`, `--connect-to`, `-k`, `--insecure`, `-K`, and `--config`. Match arguments, not substrings in base64url tokens. The glob alone is not a security boundary.
-
-**3. Submit through the chosen intake path.** For a known external record, return to [sync submission](#sync-a-record-from-another-system); otherwise follow [managed import](#managed-import). Then follow [accepted intake](#after-intake-is-accepted). Read a resulting contract with `clm_get_contract` only when the result does not confirm its filing or another value you need. Acceptance is not completed extraction. Related classification neither attaches to another contract nor searches for a parent.
-
-## When something goes wrong
-
-| Symptom | Reading |
+| Code or symptom | Action |
 |---|---|
-| 409 on a retry | the idempotency key is spent; where the payload is identical, the import already exists, so go look it up |
-| stuck in `extracting` | normal for minutes; keep honouring `pollAfterMs` before calling it stuck, or wait for the [extraction events](events.md) if subscribed |
-| `retryable: false` on an item | the document itself is the problem, so surface it to the user |
-| 400 `code: "custom"` on `endDate` | the open-ended rule above |
-| the tools are missing entirely | follow [readiness and recovery](../SKILL.md#errors) |
-
-**Done when:** successful intake outcomes establish the requested contracts, and you report per-item failures and extraction-review status. Use `clm_get_import_status` when the managed import returned no Task and has no terminal outcome yet, and `clm_get_contract` when the result cannot confirm the requested filing.
+| `UPLOAD_NOT_RECEIVED` | File never reached upload storage; stop and use an offered fallback. Do not poll intake. |
+| `UPLOAD_EXPIRED` | Prepare a new upload URL, PUT again, and submit the new reference. |
+| `INVALID_FILE_CONTENT` or `retryable: false` | Document problem; ask the user for a valid file rather than resending. Retry `retryable: true` items under a new `idempotencyKey` with `clm_import_contracts` (or re-submit failed attachments with `clm_import_files`). |

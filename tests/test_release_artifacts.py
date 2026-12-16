@@ -75,14 +75,6 @@ class ReleaseArtifactTests(unittest.TestCase):
 
         self.assertEqual(manifest["skills"], "./skills")
         self.assertEqual(manifest["mcpServers"], "./.mcp.json")
-        path = "skills/contracko/references/tool-index.md"
-        index = archive.read(path).decode()
-        canonical = (ROOT / path).read_text()
-        rows = [line for line in index.splitlines() if line.startswith("| `")]
-        self.assertIn(f"{len(rows)} definitions: {len(rows) - 2} normal tools", index)
-        self.assertNotIn("`clm_bulk_update_contracts`", index)
-        for name in ("clm_get_contract", "clm_update_contract"):
-            self.assertIn(next(line for line in canonical.splitlines() if line.startswith(f"| `{name}`")), rows)
 
     def build(
         self, output: Path, version: str = VERSION,
@@ -172,14 +164,14 @@ class ReleaseArtifactTests(unittest.TestCase):
         self.assertEqual({path.name for path in (ROOT / "skills").iterdir()}, {"contracko"})
         skill = (skill_root / "SKILL.md").read_text()
         references = {
-            "onboarding.md", "importing-contracts.md", "notifications.md",
+            "importing-contracts.md", "notifications.md",
             "reviewing-ai-analysis.md", "portfolio-review.md",
-            "organising-the-workspace.md", "new-agreement.md", "tool-index.md", "events.md",
+            "organising-the-workspace.md", "new-agreement.md", "events.md",
         }
         self.assertEqual({path.name for path in (skill_root / "references").iterdir()}, references)
         for name in references:
             self.assertIn(f"](references/{name})", skill)
-        self.assertLess(len(skill.split()), 1120)
+        self.assertLess(len(skill.split()), 900)
         description = skill.split("description: ", 1)[1].splitlines()[0].strip("'")
         self.assertLessEqual(len(description), 200)
         self.assertNotIn("/", description)
@@ -188,10 +180,10 @@ class ReleaseArtifactTests(unittest.TestCase):
                         "reports", "folders", "types", "draft new agreements", "Parser jobs"):
             self.assertIn(trigger, description)
         routing = skill.split("# Contracko\n\n", 1)[1].split("\n\n", 1)[0]
-        for trigger in ("connecting", "onboarding", "importing", "uploading", "syncing",
-                        "other systems", "notifications", "reminders", "notice and end dates",
+        for trigger in ("connecting", "onboarding", "importing", "uploading",
+                        "notifications", "reminders", "notice and end dates",
                         "AI analysis", "portfolio reports", "comparing contracts", "folders",
-                        "types", "parties", "creating", "drafting", "templates",
+                        "types", "parties", "drafting",
                         "signature handoffs", "filing signed agreements"):
             self.assertIn(trigger, routing)
 
@@ -206,12 +198,11 @@ class ReleaseArtifactTests(unittest.TestCase):
         )
         for rule in ("completed Task", "nested `result`", "current audience-safe message",
                      "never retry the refused work",
-                     "Use the returned trial date rather than assuming a duration"):
+                     "Use the returned trial date rather than assuming a duration",
+                     "Consent belongs to the user", "Connecting imports nothing"):
             self.assertIn(rule, core)
         expected = {
-            "onboarding.md": ("Consent belongs to the user", "Connecting imports nothing"),
             "importing-contracts.md": (
-                "Never invent `externalSystem` or `externalId`",
                 "Never upload contract bytes to third-party hosts",
                 "Confirm the grouping with the user",
                 "Before a bulk import",
@@ -221,7 +212,7 @@ class ReleaseArtifactTests(unittest.TestCase):
                 "Changing notifications on a custom event advances that event's version",
             ),
             "reviewing-ai-analysis.md": (
-                "Explain that write and get approval before calling it",
+                "explain that write and get approval before calling it",
                 "a person approves each finding in Contracko",
                 "Use `exact` when external query transfer is not authorised",
             ),
@@ -245,50 +236,38 @@ class ReleaseArtifactTests(unittest.TestCase):
 
     def test_feedback_requires_user_request_and_approval_in_each_skill_variant(self) -> None:
         for variant in (ROOT, ROOT / "packaging/chatgpt", ROOT / "packages/agent-plugin"):
-            for name in ("SKILL.md", "references/tool-index.md"):
-                with self.subTest(variant=variant, name=name):
-                    text = (variant / "skills/contracko" / name).read_text()
-                    feedback = text.partition("## Feedback\n")[2].partition("\n## ")[0]
-                    self.assertIn("`submit_feedback`", feedback)
-                    self.assertIn("user explicitly asks", feedback)
-                    self.assertIn("ask for approval", feedback)
-                    self.assertIn("only after approval", feedback)
-                    self.assertIn("conversation summaries", feedback)
+            with self.subTest(variant=variant):
+                text = (variant / "skills/contracko/SKILL.md").read_text()
+                feedback = text.partition("## Feedback\n")[2].partition("\n## ")[0]
+                self.assertIn("`submit_feedback`", feedback)
+                self.assertIn("user explicitly asks", feedback)
+                self.assertIn("ask for approval", feedback)
+                self.assertIn("only after approval", feedback)
+                self.assertIn("conversation summaries", feedback)
 
-    def test_skills_cover_tool_search_and_full_catalog(self) -> None:
+    def test_skills_cover_tool_search_and_reference_only_live_mcp_tools(self) -> None:
         catalog = json.loads((ROOT / "tests/fixtures/mcp-contract.json").read_text())
         names = {tool["name"] for tool in catalog["tools"]}
-        self.assertEqual(len(names), 81)
-        panel_tools = {"clm_show_upload_widget", "clm_prepare_widget_upload"}
-        self.assertEqual(len(names - panel_tools), 79)
-        index = (ROOT / "skills/contracko/references/tool-index.md").read_text()
-        self.assertIn("81 definitions: 79 normal tools plus two Claude-chat upload-panel tools", index)
-        self.assertEqual({name for name in names if f"`{name}`" not in index}, set())
+        self.assertEqual(len(names), 69)
+        tool_name_pattern = re.compile(r"`((?:clm|report|parser|auth)_[a-z0-9_]+|submit_feedback)`")
+        for root in (ROOT / "skills/contracko", ROOT / "packaging/chatgpt/skills/contracko"):
+            for path in sorted(root.rglob("*.md")):
+                text = path.read_text()
+                referenced = set(tool_name_pattern.findall(text))
+                unknown = sorted(referenced - names)
+                self.assertEqual(unknown, [], f"{path.relative_to(ROOT)} references unknown tools: {unknown}")
+                self.assertNotRegex(
+                    text,
+                    r"\b(?:key[-_ ]?dates?|event[-_ ]?reminders?|notification[-_ ]?setups?|continuation)\b",
+                    str(path.relative_to(ROOT)),
+                )
 
         skill = (ROOT / "skills/contracko/SKILL.md").read_text()
-        when_to_use = skill[skill.index("## Find the right tool") :]
-        when_to_use = when_to_use[: when_to_use.index("\n## ", 1)]
+        connect = skill[skill.index("## Connect") :]
+        connect = connect[: connect.index("\n## ", 1)]
         for trigger in ("unsure which tool", "multi-step job", "first contract"):
             with self.subTest(trigger=trigger):
-                self.assertIn(trigger, when_to_use)
-
-        rows = [line for line in index.splitlines() if line.startswith("| `")]
-        self.assertEqual(len(rows), len(names))
-        self.assertEqual({line.split("`")[1] for line in rows}, names)
-        import_skill = (ROOT / "skills/contracko/references/importing-contracts.md").read_text()
-        upload = import_skill.split("## Working the upload path\n", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("#managed-import", upload)
-        self.assertIn("#sync-a-record-from-another-system", upload)
-        self.assertNotIn("`clm_ingest_contract`", upload)
-        sync = import_skill.split("## Sync a record from another system\n", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("Sync contract from another system", sync)
-        self.assertIn("#choose-import-or-sync", sync)
-        attachments = import_skill.split("### Add contract documents\n", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("`clm_add_contract_documents`", attachments)
-        for argument in ("`externalSystem`", "`externalId`", "`uploadReference`"):
-            self.assertIn(argument, sync)
-        onboarding = (ROOT / "skills/contracko/references/onboarding.md").read_text()
-        self.assertIn("importing-contracts.md", onboarding)
+                self.assertIn(trigger, connect)
 
     def test_committed_directory_package_exposes_canonical_skills(self) -> None:
         package = ROOT / "packages" / "agent-plugin"
@@ -582,27 +561,17 @@ class ReleaseArtifactTests(unittest.TestCase):
     def test_chatgpt_archive_has_no_commerce_or_parser_content(self) -> None:
         pattern = re.compile(r"\bfree\b|credit|trial|subscrib|subscription|upgrad|pricing|checkout|billing|parser", re.I)
         allowlist = {
-            "skills/contracko/references/importing-contracts.md": {
-                "2. **Subscribe if the client can.** A client that supports [Events](events.md) subscribes to the import events instead of checking, and reads the result with `clm_get_import_status` once `contract.import.completed` or `contract.import.failed` arrives. Do not also poll.",
-                "| stuck in `extracting` | normal for minutes; keep honouring `pollAfterMs` before calling it stuck, or wait for the [extraction events](events.md) if subscribed |",
-            },
             "skills/contracko/references/events.md": {
-                "A client that supports MCP Events can subscribe to Contracko events and be notified when something happens, instead of checking again and again. ChatGPT supports Events and delivers them by webhook, for example into Work chats. A client without Events support keeps using the normal status tools, and nothing changes for it.",
-                "## Subscribe or poll",
-                "- **Subscribe** for work that takes a while or lands later: an import or AI extraction finishing, an upcoming contract date, a reminder being sent.",
-                "- **Poll** only when the client cannot subscribe: check once with the status tools, following [after intake is accepted](importing-contracts.md#after-intake-is-accepted).",
+                "A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.",
+                "- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.",
                 "## Subscriptions",
-                "A subscription lasts up to seven days. Refresh it before it lapses if the work needs to run longer. Delivery only includes what the connection can read: events for contracts outside its access are not sent.",
+                "A subscription lasts up to seven days; refresh it before it lapses for longer-running work. Delivery includes only contracts the connection can read.",
+            },
+            "skills/contracko/references/importing-contracts.md": {
+                "2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_import_status` with `processing.jobId` or `uploadSessionId`). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.",
             },
             "skills/contracko/references/notifications.md": {
-                "A client that supports [Events](events.md) can subscribe to `contract.event.upcoming` and `contract.notification.sent` instead of checking dates itself.",
-            },
-            "skills/contracko/references/organising-the-workspace.md": {
-                "SaaS subscriptions, leases, permits, certificates, insurance policies, warranties, and domains use the same pattern: a type, countable fields, native renewal dates, and a notification. Follow the linked portfolio pagination rules.",
-            },
-            "skills/contracko/references/new-agreement.md": {
-                "2. What is bought or sold, for what value, currency and billing rhythm?",
-                "For an approved secure destination, record the parties and owned entity, dates/open-ended status, renewal term, notice period and deadline, value/currency/billing rhythm, liability cap, governing law/jurisdiction, filing type, and rejected terms with reasons. In a later conversation, read that handoff before repeating questions.",
+                "- A client that supports [Events](events.md) can subscribe to `contract.event.upcoming` and `contract.notification.sent` instead of polling dates.",
             },
         }
         seen = {}
