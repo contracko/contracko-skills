@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
@@ -27,8 +29,11 @@ jobs:
         run: node scripts/check-dependency-pinning.mjs
       - name: Check complete skill tree parity and generated Agent Plugins package
         run: python3 scripts/build_release_artifacts.py --check-directory
-      - name: Check released tool contracts and packaged skill links
+      - name: Check released tool contracts, skill links and client manifests
         run: python3 -m unittest discover -s tests -v
+      - name: Report public directory drift
+        if: github.event_name == 'schedule'
+        run: python3 scripts/check_directory_sync.py --live
 
   chatgpt-package:
     name: ChatGPT package

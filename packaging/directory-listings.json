@@ -6,6 +6,7 @@
   },
   "claude": {
     "pluginName": "contracko",
-    "version": "1.2.10"
+    "version": "1.2.10",
+    "appealHold": true
   }
 }
