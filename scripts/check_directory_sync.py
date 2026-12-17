@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import subprocess
+from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -31,6 +32,7 @@ RELEASE_ASSETS = {
     "contracko.zip", "contracko-chat.zip", "contracko-agent-plugin.zip",
     "contracko-agent-plugin-chatgpt.zip", "contracko-openclaw.zip", "contracko-hermes.zip",
 }
+OBSERVATION_ERRORS = (OSError, ValueError, KeyError, TypeError, HTTPException, subprocess.SubprocessError)
 
 
 def fetch(url):
@@ -111,7 +113,7 @@ def observe(check, retry, missing_action=None):
         if error.code == 404 and missing_action is not None:
             return result(True, missing_action, observed=None)
         return {"status": "unknown", "action": retry, "error": f"HTTP {error.code}"}
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except OBSERVATION_ERRORS as error:
         return {"status": "unknown", "action": retry, "error": type(error).__name__}
 
 
@@ -124,7 +126,7 @@ def check_cursor(read, main_tree, version, action):
     sha = commits.pop()
     manifest = json.loads(read(f"{RAW}/{sha}/.cursor-plugin/plugin.json"))
     observed_version = require_version(manifest["version"])
-    paths = ("skills/", ".cursor-plugin/", ".mcp.json")
+    paths = ("skills/", ".cursor-plugin/", ".mcp.json", "mcp.json")
     files = changed(selected(main_tree, paths), selected(read_tree(read, sha), paths))
     return result(observed_version != version or files, action, observed=observed_version, commit=sha, changedFiles=files)
 
@@ -240,7 +242,7 @@ def inspect(read, refs):
 def run(read=fetch, get_refs=remote_refs):
     try:
         report = inspect(read, parse_refs(get_refs()))
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except OBSERVATION_ERRORS as error:
         return {"error": type(error).__name__, "action": "Verify the public main ref and release configuration."}, 2
     statuses = {check["status"] for check in report["checks"].values()}
     return report, 2 if "unknown" in statuses else int("drift" in statuses)

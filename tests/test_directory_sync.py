@@ -1,6 +1,7 @@
 import json
 import sys
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -23,6 +24,7 @@ FILES = {
     "assets/icon.png": "d" * 40,
     "packaging/claude/README.md": "e" * 40,
     ".cursor-plugin/plugin.json": "f" * 40,
+    "mcp.json": "9" * 40,
 }
 CLAUDE_FILES = {
     SKILL: FILES[SKILL],
@@ -130,3 +132,19 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(checks["cursor"]["status"], "unknown")
         self.assertEqual(checks["npm"]["status"], "drift")
         self.assertEqual(checks["github"]["error"], "HTTP 429")
+
+    def test_cursor_checks_the_mcp_descriptor_declared_by_its_manifest(self):
+        self.responses[f"{API}/git/trees/{CURSOR_SHA}?recursive=1"] = tree({**FILES, "mcp.json": "0" * 40})
+        checks, status = self.get_report()
+        self.assertEqual(status, 1)
+        self.assertEqual(checks["cursor"]["changedFiles"], ["mcp.json"])
+
+    def test_interrupted_response_reports_unavailability_without_lifting_hold(self):
+        self.listings["claude"]["appealHold"] = True
+        self.responses[f"{API}/git/trees/{CLAUDE_SHA}?recursive=1"] = IncompleteRead(b"")
+        self.responses[CURSOR] = IncompleteRead(b"")
+        checks, status = self.get_report()
+        self.assertEqual(status, 2)
+        self.assertEqual(checks["claude"]["status"], "held")
+        self.assertEqual(checks["claude"]["underlyingStatus"], "unknown")
+        self.assertEqual(checks["cursor"]["status"], "unknown")
