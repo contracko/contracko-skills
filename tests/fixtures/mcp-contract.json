@@ -1413,7 +1413,7 @@
       "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Get contract reprocess run"
@@ -1421,7 +1421,7 @@
       "effect": {
         "kind": "update",
         "boundary": "workspace",
-        "retry": "settled"
+        "retry": "none"
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

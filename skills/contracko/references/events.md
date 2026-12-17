@@ -16,4 +16,4 @@ Use `contract.notice_deadline.approaching` to start work ahead of a notice deadl
 
 ## Subscriptions
 
-A subscription lasts up to seven days; refresh it before it lapses for longer-running work. Delivery includes only contracts the connection can read.
+Webhook subscriptions last up to seven days (refresh before lapse); polling and streaming stay active for the session. Delivery includes only contracts the connection can read.
