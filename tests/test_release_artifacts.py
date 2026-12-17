@@ -565,7 +565,7 @@ class ReleaseArtifactTests(unittest.TestCase):
                 "A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.",
                 "- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.",
                 "## Subscriptions",
-                "A subscription lasts up to seven days; refresh it before it lapses for longer-running work. Delivery includes only contracts the connection can read.",
+                "Webhook subscriptions last up to seven days (refresh before lapse); polling and streaming stay active for the session. Delivery includes only contracts the connection can read.",
             },
             "skills/contracko/references/importing-contracts.md": {
                 "2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_import_status` with `processing.jobId` or `uploadSessionId`). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.",
