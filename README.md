@@ -108,6 +108,9 @@ Using an API key without the plugin? Run this only if `claude mcp list` shows no
 claude mcp add --transport http contracko https://app.contracko.com/mcp
 ```
 
+MCP Events require Claude Code CLI v2.1.345+ and a directly configured HTTP MCP server.
+See [Claude Code setup](skills/contracko/references/events.md#claude-code) for the Events settings.
+
 If you installed the older `contracko-skills` plugin, remove that plugin and install `contracko@contracko` after updating the marketplace. The GitHub repository remains `contracko/contracko-skills`; the MCP connection remains `contracko`.
 
 Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#getting-the-bytes-there).
@@ -271,15 +274,13 @@ One skill, [contracko](skills/contracko/SKILL.md), routes each job to a referenc
 
 | Workflow | Reference |
 |---|---|
-| Connecting and first contract | [Onboarding](skills/contracko/references/onboarding.md) |
 | Files and external-record sync | [Importing contracts](skills/contracko/references/importing-contracts.md) |
-| Events and email reminders | [Notifications](skills/contracko/references/notifications.md) |
+| Calendar events and email reminders | [Notifications](skills/contracko/references/notifications.md) |
+| MCP event subscriptions | [Events](skills/contracko/references/events.md) |
 | Risks, obligations and evidence | [Reviewing AI analysis](skills/contracko/references/reviewing-ai-analysis.md) |
 | Calendar, audits, reports and comparisons | [Portfolio review](skills/contracko/references/portfolio-review.md) |
 | Folders, types, fields and parties | [Organising the workspace](skills/contracko/references/organising-the-workspace.md) |
 | Drafting handoff and filing the signed copy | [New agreement](skills/contracko/references/new-agreement.md) |
-| Reports dashboards | [Tool index: Reports dashboards](skills/contracko/references/tool-index.md#reports-dashboards) |
-| Available tools and effects | [Tool index](skills/contracko/references/tool-index.md) |
 
 For 1.2.0, reinstall or update the plugin to replace the three retired skill names. Their content now lives in these references, not in separate skills.
 

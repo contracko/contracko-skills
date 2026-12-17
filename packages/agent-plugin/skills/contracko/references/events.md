@@ -2,6 +2,11 @@
 
 A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.
 
+## Claude Code
+
+Use Claude Code CLI v2.1.345 or later. Register Contracko as an HTTP MCP server with `claude mcp add --transport http` or `.mcp.json`. The `claude.ai` connector does not support Events in the CLI.
+Set `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`, turn off Code Mode, and keep feature-flag fetching enabled.
+
 ## One waiting mechanism per job
 
 Pick exactly one path for a job; never combine two:
