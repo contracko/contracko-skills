@@ -14,12 +14,14 @@ Decide how bytes reach Contracko before calling any upload tool:
 
 | Client or environment | Path | Notes |
 |---|---|---|
-| Claude chat (web, desktop, Cowork, mobile) | `clm_show_upload_widget` first; then sandbox PUT only if egress to the upload host is allowed; otherwise `clm_create_upload_session` | Ask permission before reading or uploading sandbox files. On blocked or unknown egress, name the setting once (Individual: **Settings → Capabilities → Create and edit files → Use the internet while making files**; Team/Enterprise: add upload host or `*.contracko.com` to code execution allowed domains). Stop on egress 403. |
+| Claude chat (web, desktop, Cowork, mobile) | Use `clm_create_upload_url` for a sandbox PUT when egress to the upload host is allowed. Otherwise use a signed-in upload link from `clm_create_upload_session`. | Ask permission before reading or uploading sandbox files. On blocked or unknown egress, name the setting once (Individual: **Settings → Capabilities → Create and edit files → Use the internet while making files**; Team/Enterprise: add upload host or `*.contracko.com` to code execution allowed domains). Stop on egress 403. |
 | ChatGPT with attachments | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
 | Shell with network (Claude Code, Codex CLI, Cursor CLI) | Prepared PUT via `clm_create_upload_url`, then `clm_import_contracts` | Restrict egress to the upload host (Codex CLI: `sandbox_workspace_write.network_access = true`). Cursor web attachments cap at 4 MB; use upload link above that. |
 | Reachable signed HTTPS URL | `clm_import_contracts` (`kind: "remote"`) | Never publish a contract to a public URL; use a signed link from the user's store. |
 | No network, tiny file | `clm_import_contracts` (`kind: "inline"`) | Base64 adds ~1.4x context tokens (practical limit tens of KB). |
 | Bytes cannot be sent | `clm_create_upload_session` | Give the user `uploadPageUrl` to upload signed in within an hour. |
+
+Across MCP clients, prefer the prepared upload URL with sandbox PUT or the signed-in upload link wherever supported. Use `clm_show_upload_widget` only when neither path can be used and the client supports `io.modelcontextprotocol/ui`.
 
 Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 
