@@ -1,6 +1,6 @@
 {
   "name": "contracko",
-  "version": "1.2.7",
+  "version": "1.3.0",
   "description": "AI contract management and CLM: AI contract review and analysis, a contract repository, data extraction, and reminders for renewals and notice deadlines.",
   "mcpServers": {
     "contracko": {

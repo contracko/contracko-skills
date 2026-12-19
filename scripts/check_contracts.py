@@ -14,22 +14,16 @@ CATALOG = ROOT / "tests/fixtures/mcp-contract.json"
 
 def refresh(source, revision):
     catalog = json.loads(Path(source).read_text())
-    selected = {
-        "clm_list_contracts", "clm_get_contract", "clm_list_parties", "clm_list_folders",
-        "clm_get_folder", "clm_create_folder", "clm_update_folder", "clm_move_contract",
-        "clm_search_tools", "clm_create_upload_url",
-        "clm_list_contract_shares", "clm_revoke_contract_share",
-    }
-    selected |= {tool["name"] for tool in catalog["tools"] if tool["name"].startswith("report_")}
     snapshot = {
         "source": "Contracko released MCP catalog",
         "revision": revision,
         "tools": [
             {"name": tool["name"],
+             **({"callOnly": True} if tool.get("callOnly") else {}),
              "introducedInCapabilityPolicyVersion": tool["introducedInCapabilityPolicyVersion"],
              "annotations": tool["annotations"],
              "effect": tool["effect"],
-             **({"inputSchema": tool["inputSchema"]} if tool["name"] in selected else {})}
+             "inputSchema": tool["inputSchema"]}
             for tool in catalog["tools"]
         ],
     }

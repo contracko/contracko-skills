@@ -25,6 +25,7 @@ class ContractDocumentationTests(unittest.TestCase):
     def test_renewal_and_vendor_examples(self):
         examples = self.call({"endDateFrom": "2026-09-01", "endDateTo": "2026-11-30"})
         examples += self.call({"query": "Acme", "type": "company"}, "clm_list_parties")
+        examples += self.call({"id": "b563cddb-121f-4f7b-9c43-687a524ccbe2"}, "clm_list_parties")
         examples += self.call({"counterpartyId": "b563cddb-121f-4f7b-9c43-687a524ccbe2"})
         result = self.check(examples)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -36,7 +37,7 @@ class ContractDocumentationTests(unittest.TestCase):
         examples += self.call({"name": "Suppliers", "parentFolderId": None}, "clm_create_folder")
         examples += self.call({"contractIds": [contract], "folderId": None}, "clm_move_contract")
         examples += self.call({"ids": [contract], "include": ["access"]}, "clm_get_contract")
-        examples += self.call({"id": contract}, "clm_get_folder")
+        examples += self.call({"id": contract}, "clm_list_folders")
         examples += self.call({"id": contract, "name": "Vendors"}, "clm_update_folder")
         examples += self.call({"id": contract, "parentFolderId": None}, "clm_update_folder")
         result = self.check(examples)
@@ -50,7 +51,7 @@ class ContractDocumentationTests(unittest.TestCase):
             ("clm_list_folders", {"parentFolderId": "hidden-folder"}),
             ("clm_move_contract", {"contractIds": [contract]}),
             ("clm_move_contract", {"contractIds": [contract], "folderId": 123}),
-            ("clm_get_folder", {"id": contract, "permission": "admin"}),
+            ("clm_list_folders", {"id": contract, "permission": "admin"}),
             ("clm_get_folder_access", {"id": contract}),
         ):
             with self.subTest(tool=tool, args=args):
@@ -63,6 +64,15 @@ class ContractDocumentationTests(unittest.TestCase):
         for args in ({}, {"query": ""}, {"query": "renewals", "toolset": "billing"}):
             with self.subTest(args=args):
                 self.assertNotEqual(self.check(self.call(args, "clm_search_tools")).returncode, 0)
+
+    def test_dashboard_copy_example(self):
+        examples = self.call({})
+        examples += self.call({
+            "title": "Renewal review",
+            "copyFromDashboardId": "b563cddb-121f-4f7b-9c43-687a524ccbe2",
+        }, "report_create_dashboard")
+        result = self.check(examples)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_rejects_obsolete_folder_claims(self):
         for claim in ("folderId` you can read and cannot set", "Creating folders and moving contracts is app work"):

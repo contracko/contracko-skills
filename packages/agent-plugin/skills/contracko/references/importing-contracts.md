@@ -15,7 +15,7 @@ Decide how bytes reach Contracko before calling any upload tool:
 | Client or environment | Path | Notes |
 |---|---|---|
 | Claude chat (web, desktop, Cowork, mobile) | Use `clm_create_upload_url` for a sandbox PUT when egress to the upload host is allowed. Otherwise use a signed-in upload link from `clm_create_upload_session`. | Ask permission before reading or uploading sandbox files. On blocked or unknown egress, name the setting once (Individual: **Settings → Capabilities → Create and edit files → Use the internet while making files**; Team/Enterprise: add upload host or `*.contracko.com` to code execution allowed domains). Stop on egress 403. |
-| ChatGPT with attachments | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
+| ChatGPT only, with attachments | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
 | Shell with network (Claude Code, Codex CLI, Cursor CLI) | Prepared PUT via `clm_create_upload_url`, then `clm_import_contracts` | Restrict egress to the upload host (Codex CLI: `sandbox_workspace_write.network_access = true`). Cursor web attachments cap at 4 MB; use upload link above that. |
 | Reachable signed HTTPS URL | `clm_import_contracts` (`kind: "remote"`) | Never publish a contract to a public URL; use a signed link from the user's store. |
 | No network, tiny file | `clm_import_contracts` (`kind: "inline"`) | Base64 adds ~1.4x context tokens (practical limit tens of KB). |
@@ -60,4 +60,4 @@ Acceptance is not completed extraction. Related classification does not attach a
 |---|---|
 | `UPLOAD_NOT_RECEIVED` | File never reached upload storage; stop and use an offered fallback. Do not poll intake. |
 | `UPLOAD_EXPIRED` | Prepare a new upload URL, PUT again, and submit the new reference. |
-| `INVALID_FILE_CONTENT` or `retryable: false` | Document problem; ask the user for a valid file rather than resending. Retry `retryable: true` items under a new `idempotencyKey` with `clm_import_contracts` (or re-submit failed attachments with `clm_import_files`). |
+| `INVALID_FILE_CONTENT` or `retryable: false` | Ask the user for a valid file. For `retryable: true` items, use a new `idempotencyKey` with `clm_import_contracts`. In ChatGPT, resubmit retryable attachments with `clm_import_files`. |

@@ -248,7 +248,9 @@ class ReleaseArtifactTests(unittest.TestCase):
     def test_skills_cover_tool_search_and_reference_only_live_mcp_tools(self) -> None:
         catalog = json.loads((ROOT / "tests/fixtures/mcp-contract.json").read_text())
         names = {tool["name"] for tool in catalog["tools"]}
-        self.assertEqual(len(names), 69)
+        call_only = {tool["name"] for tool in catalog["tools"] if tool.get("callOnly")}
+        self.assertEqual(call_only, {"clm_bulk_update_contracts"})
+        self.assertEqual(len(names - call_only), 66)
         tool_name_pattern = re.compile(r"`((?:clm|report|parser|auth)_[a-z0-9_]+|submit_feedback)`")
         for root in (ROOT / "skills/contracko", ROOT / "packaging/chatgpt/skills/contracko"):
             for path in sorted(root.rglob("*.md")):

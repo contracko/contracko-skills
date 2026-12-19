@@ -21,7 +21,7 @@ Import a few real contracts first so Contracko's extraction shows what native fi
 
 ### Filing and folder changes
 
-1. Select the target folder from `clm_list_folders` (use `clm_get_folder` only for one named folder's member details; use `clm_get_contract` with `include: ["access"]` when effective contract access matters).
+1. Select the target folder with `clm_list_folders`. Pass `id` for one folder's path, permissions, and bounded member details. Use `clm_get_contract` with `include: ["access"]` when effective contract access matters.
 2. State the visible destination path and every affected folder or contract. Disclose that moves can drop inherited access and reassign scheduled email notifications to the contract owner, and that moving a folder to root disables limited access without restoring it if moved back. Confirm the destination and every bulk change before writing.
 3. Create folders with `clm_create_folder`; rename or move folders with `clm_update_folder`; file or unfile 1 to 100 contracts with `clm_move_contract` (`contractIds`, `folderId` or `null` only when unfiling is requested).
 4. Folder deletion and direct access administration stay in the Contracko app.
