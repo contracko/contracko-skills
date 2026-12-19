@@ -14,7 +14,7 @@ The single `contracko` skill teaches the assistant how to import, review, organi
 
 **No account yet?** Start a [7-day free trial](https://contracko.com) (no credit card). You can also create the trial account on the OAuth screen the first time you connect the server.
 
-[Billing and allowances](skills/contracko/SKILL.md#billing-and-allowances) covers CLM and Parser.
+[Billing and allowances](skills/contracko/SKILL.md#billing) covers CLM and Parser.
 
 ## Usage
 
@@ -39,7 +39,7 @@ Connecting this plugin is different: when Claude, ChatGPT, Codex, or another ass
 
 ### Local upload policy
 
-Local uploads and client network settings: [import reference](skills/contracko/references/importing-contracts.md#working-the-upload-path).
+Local uploads and client network settings: [import reference](skills/contracko/references/importing-contracts.md#prepared-put-rules).
 
 ## Install
 
@@ -82,7 +82,7 @@ The directory connector works on every Claude plan, including Free. On Team and 
 
 Added Contracko as a custom connector before? Remove that one, or you will see every tool twice.
 
-Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#getting-the-bytes-there).
+Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#transfer-path-by-client).
 
 On the Free plan, download [contracko.zip](https://github.com/contracko/contracko-skills/releases/latest/download/contracko.zip) and upload that single ZIP under **Customize, Skills**. Do not use GitHub's **Download ZIP** button. Enable the skill and start a new conversation. Updating from four skills? Upload the new ZIP and delete the old `contracko-import`, `contracko-review` and `contracko-create` skills.
 
@@ -113,7 +113,7 @@ See [Claude Code setup](skills/contracko/references/events.md#claude-code) for t
 
 If you installed the older `contracko-skills` plugin, remove that plugin and install `contracko@contracko` after updating the marketplace. The GitHub repository remains `contracko/contracko-skills`; the MCP connection remains `contracko`.
 
-Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#getting-the-bytes-there).
+Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#transfer-path-by-client).
 
 </details>
 
@@ -132,7 +132,7 @@ Workspace blocks directory apps? Add it manually instead:
 
 ChatGPT has no settings file for this. Use the screens above.
 
-Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#getting-the-bytes-there).
+Contract uploads: [import reference](skills/contracko/references/importing-contracts.md#transfer-path-by-client).
 
 </details>
 
@@ -254,7 +254,7 @@ Use the [Hermes setup](packaging/hermes/README.md) for its native configuration 
 These clients spawn a local process instead of opening the HTTP endpoint themselves:
 
 ```bash
-npx -y @contracko/mcp@1.2.7
+npx -y @contracko/mcp@1.3.0
 ```
 
 That package only launches the hosted server at `https://app.contracko.com/mcp`. It is not a second MCP implementation. Skills still install with `npx skills@1.7.4 add https://contracko.com`.

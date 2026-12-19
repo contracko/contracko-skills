@@ -4,24 +4,31 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
-- Updated the [change history section](skills/contracko/references/reviewing-ai-analysis.md#who-changed-what) for the new `clm_list_activity` options: several contracts in one call, party, contract type, folder and location scopes, one person across the workspace, a changed-field filter, and the provenance and summary views.
-- Added the `owner` and `ownerNot` filters on `clm_list_contracts` to [portfolio review](skills/contracko/references/portfolio-review.md) and the [tool index](skills/contracko/references/tool-index.md).
-- Added `clm_list_activity` to the [tool index](skills/contracko/references/tool-index.md) and a [change history section](skills/contracko/references/reviewing-ai-analysis.md#who-changed-what): read who changed a contract or party and when, and whether a person or AI entered a value.
+## 1.3.0, 2026-12-19
+
+- Matched the released Integration API and MCP conventions for `include` expansions, list-shaped actions, and Events and Notifications.
+- Read one folder or party by passing `id` to its list tool. Copy a saved dashboard by passing `copyFromDashboardId` to `report_create_dashboard`.
+- Limited attachment import to ChatGPT and removed the disabled share-creation tool. Existing share lookup and revocation remain available.
+- Shortened the MCP connection instructions to fit Claude Code and reduced MCP startup work. Pinned the released tool surface for automated contract checks.
+
+- Updated the [change history section](skills/contracko/references/reviewing-ai-analysis.md#activity-history) for the new `clm_list_activity` options: several contracts in one call, party, contract type, folder and location scopes, one person across the workspace, a changed-field filter, and the provenance and summary views.
+- Added the `owner` and `ownerNot` filters on `clm_list_contracts` to [portfolio review](skills/contracko/references/portfolio-review.md).
+- Added `clm_list_activity` to the [change history section](skills/contracko/references/reviewing-ai-analysis.md#activity-history): read who changed a contract or party and when, and whether a person or AI entered a value.
 - Re-pinned the contract fixture to the current tool catalog.
 - The assistant now shows you the exact problem report and asks for approval before sending feedback you request.
-- Updated the [tool index](skills/contracko/references/tool-index.md) to the current tool list. `clm_bulk_update_contracts` is no longer listed. `clm_update_contract` now takes 1 to 100 updates in one call and `clm_get_contract` takes 1 to 20 IDs, each with per-item errors.
+- Updated the tool index to the current tool list. `clm_bulk_update_contracts` is no longer listed. `clm_update_contract` now takes 1 to 100 updates in one call and `clm_get_contract` takes 1 to 20 IDs, each with per-item errors.
 - The [import guide](skills/contracko/references/importing-contracts.md) now keeps the accepted count and the extracted-field summary for the delivered result when an import returns a Task.
 - The [import guide](skills/contracko/references/importing-contracts.md) now lets the client deliver the result when an import returns a Task, and reads a contract after intake only when the result does not confirm what was needed.
 - Write guidance now treats the saved values in a successful result as confirmation. Read again only after an unknown outcome or when the result cannot show what was saved.
 - Added the `contract.notice_deadline.approaching` event to the [Events reference](skills/contracko/references/events.md), with its `daysAhead` and `folderId` options.
 - Noted that contract type generation, contract type re-reads and other long-running jobs can return a Task when the client supports Tasks.
 - Corrected the fields listed for contract list rows in [portfolio review](skills/contracko/references/portfolio-review.md).
-- Added a Feedback section to the [tool index](skills/contracko/references/tool-index.md): when to call `submit_feedback`, what to send, and what never to include.
-- Pinned the [stdio launcher examples](README.md#install) to the published `@contracko/mcp@1.2.7` package.
+- Added a Feedback section to the tool index: when to call `submit_feedback`, what to send, and what never to include.
+- Pinned the [stdio launcher examples](README.md#install) to `@contracko/mcp@1.3.0`.
 
 ## 1.2.7, 2026-11-18
 
-- Added `report_get_dashboard_data` to the [tool index](skills/contracko/references/tool-index.md): read a saved dashboard with every block's current results in one call, with guidance for summarising or charting those results.
+- Added `report_get_dashboard_data` to the tool index: read a saved dashboard with every block's current results in one call, with guidance for summarising or charting those results.
 - Removed `report_start_generation` and `report_get_generation_status`, which are no longer available. Build dashboards with the preview, create and block tools.
 - Added `clm_expand_type_generation`, which adds selected missing fields to an existing contract type matched by type generation.
 - Re-pinned the contract fixture to the current tool catalog.
@@ -30,7 +37,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 ## 1.2.6, 2026-11-11
 
 - Added an [Events reference](skills/contracko/references/events.md): when a client supports MCP Events, subscribe instead of polling for imports, extraction and upcoming dates, and use the status tools only when it cannot. Import waiting guidance now points to it.
-- Added the Reports dashboard tools and the external contract link tools to the [tool index](skills/contracko/references/tool-index.md), with the preview, approval and deletion rules, and a route for building, editing and sharing dashboards.
+- Added the Reports dashboard tools and the external contract link tools to the tool index, with the preview, approval and deletion rules, and a route for building, editing and sharing dashboards.
 - Corrected the tool counts and the guidance for older credentials: an admin can add the missing access to the key, or the user can re-consent.
 - Documented the custom-fields-only re-read on `clm_reprocess_contract_document`, listed all four free-trial caps in the launcher help, and updated the Gemini and directory package descriptions for the single `contracko` skill.
 - Re-pinned the contract fixture to the current tool catalog.
@@ -66,24 +73,24 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## 1.1.5, 2026-10-20
 
-- Made [import versus sync](skills/contracko/references/importing-contracts.md#choose-import-or-sync) explicit: default to Contracko's extraction pipeline when a document exists; later agent field updates are possible but not recommended. Document-free entry in the app is the least-preferred path; sync requires an existing external record with real source identifiers.
+- Made [import versus sync](skills/contracko/references/importing-contracts.md#transfer-path-by-client) explicit: default to Contracko's extraction pipeline when a document exists; later agent field updates are possible but not recommended. Document-free entry in the app is the least-preferred path; sync requires an existing external record with real source identifiers.
 - Clarified cloud-drive download/fetch before import and routed tool-choice guidance to the import skill.
 - Bumped the unified public version to 1.1.5 and regenerated the directory package.
 
 ## 1.1.4, 2026-10-16
 
-- Synced Release 17 [billing and allowances](skills/contracko/SKILL.md#billing-and-allowances): plain-text refusal envelopes, partial imports, current-reader Task notices, connection summaries and remaining allowances.
+- Synced Release 17 [billing and allowances](skills/contracko/SKILL.md#billing): plain-text refusal envelopes, partial imports, current-reader Task notices, connection summaries and remaining allowances.
 - Bumped the unified public version to 1.1.4 and regenerated the directory package.
 
 ## 1.1.3, 2026-10-15
 
-- Synced Release 16 [CLM billing notices](skills/contracko/SKILL.md#billing-and-allowances): relay audience-specific messages and links verbatim, preserve accepted imports, and do not retry refused work.
+- Synced Release 16 [CLM billing notices](skills/contracko/SKILL.md#billing): relay audience-specific messages and links verbatim, preserve accepted imports, and do not retry refused work.
 - Updated launcher help to follow the returned billing notice instead of prescribing a subscription at every limit.
 - Bumped the unified public version to 1.1.3 and regenerated the directory package.
 
 ## 1.1.2, 2026-10-14
 
-- Synced Release 15 intake wording and read-only Parser balance checks; see [import and sync](skills/contracko/references/importing-contracts.md) and [Parser effects](skills/contracko/references/tool-index.md#contracko-parser-separate-bulk-document-processing).
+- Synced Release 15 intake wording and read-only Parser balance checks; see [import and sync](skills/contracko/references/importing-contracts.md).
 - Bumped the unified public version to 1.1.2 and regenerated the directory package.
 - Added the [ChatGPT package](packaging/chatgpt/README.md), separate from the generic directory ZIP.
 
@@ -91,8 +98,8 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 - Synced Release 11 [workspace consent](README.md#install) and [Contract Management refusal recovery](skills/contracko/SKILL.md#errors).
 - Synced Release 12 part 1 [CIMD/DCR compatibility](README.md#install) and immediate refusal of revoked credentials.
-- Added the missing generation, type re-read and upload-panel tools to the [tool index](skills/contracko/references/tool-index.md), including costs and saved-state effects.
-- Corrected [Claude chat transfer order](skills/contracko/references/importing-contracts.md#claude-chat-transfer-order) and [ChatGPT ZIP guidance](packaging/directory/README.md).
+- Added the missing generation, type re-read and upload-panel tools to the tool index, including costs and saved-state effects.
+- Corrected [Claude chat transfer order](skills/contracko/references/importing-contracts.md#transfer-path-by-client) and [ChatGPT ZIP guidance](packaging/directory/README.md).
 - Unified public versions and regenerated mirrors at 1.1.1; deduplicated instructions and trimmed the install prompt.
 
 ## 1.1.0, 2026-10-09

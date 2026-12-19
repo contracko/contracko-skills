@@ -29,12 +29,13 @@ Bucket paged results in this order (drop empty buckets), ranking inside each buc
 8. Unfiled contracts (`filing.kind === "unfiled"`)
 9. Analysis missing (`risks: null` means no analysis, not no risk)
 
-- **Vendor queries:** resolve the vendor with `clm_list_parties` first (confirm if ambiguous), then page `clm_list_contracts` with `counterpartyId`.
+- **Vendor queries:** resolve the vendor with `clm_list_parties` first (confirm if ambiguous), then page `clm_list_contracts` with `counterpartyId`. Pass `id` to `clm_list_parties` for one party's full contact and address details.
 - **Currencies:** check `financialValueCurrency` before summing. Sum per currency or state your conversion rate.
 
 ## Saved report dashboards
 
 - Call `report_get_schema` for block templates and field capabilities, then validate with `report_preview_block` before `report_create_dashboard`, `report_add_block`, or `report_update_block`.
+- To copy a saved dashboard, call `report_create_dashboard` with a `title` and `copyFromDashboardId`. Omit `blocks` when copying.
 - Read dashboard blocks, live data, sharing grants, and eligible recipients together via `report_get_dashboard` (`include: ["data", "sharing", "principals"]`).
 - Deletion is two-step (`report_propose_dashboard_deletion` then `report_delete_dashboard` with approval). Sharing replacement (`report_set_sharing`) and block removal (`report_remove_block`) are irreversible and require explicit approval.
 
