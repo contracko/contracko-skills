@@ -26,13 +26,12 @@ REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers/{}/versions/late
 MAIN = "refs/heads/main"
 CLAUDE = "refs/heads/claude-directory-release"
 SKILL = "skills/contracko/SKILL.md"
-CONTRACT = "tests/fixtures/mcp-contract.json"
 ROOT = Path(__file__).resolve().parents[1]
-HINTS = ("destructiveHint", "idempotentHint", "openWorldHint", "readOnlyHint")
-CLASSES = ("read", "write", "sensitive")
+TOKEN = "GITHUB_TOKEN"
+AUTHORIZED = f"{API}/"
 KINDS = {"registry", "package", "release", "marketplace", "portal", "directory", "client"}
 STATES = {"active", "absent", "candidate", "unverified", "documented"}
-VERIFICATIONS = {"automated", "surface", "portal", "community", "docs"}
+VERIFICATIONS = {"automated", "portal", "community", "docs"}
 VERSION_SOURCES = {"manifest", "pinned", "none"}
 CHECKED = {
     "mcpRegistry": "registry",
@@ -41,18 +40,8 @@ CHECKED = {
     "cursor": "cursor",
     "chatgpt": "chatgpt",
     "claude": "claude",
-    "muse": "muse",
 }
-DECLARED = {"portal": "manual", "surface": "manual", "community": "manual", "docs": "documented"}
-APP_REPOSITORY = "CONTRACKO_APP_REPOSITORY"
-APP_SURFACE = "CONTRACKO_SURFACE_PATH"
-APP_PIN = "CONTRACKO_APP_PIN_PATH"
-APP_TOKEN = "CONTRACKO_APP_TOKEN"
-AUTHORIZED = ("https://api.github.com/", "https://raw.githubusercontent.com/")
-CONFIG_ACTION = (
-    f"Set {APP_REPOSITORY}, {APP_SURFACE}, {APP_PIN} and {APP_TOKEN} so the published MCP surface "
-    f"and the app skill pin are compared with this repository."
-)
+DECLARED = {"portal": "manual", "community": "manual", "docs": "documented"}
 STABLE_TAG = re.compile(r"refs/tags/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))")
 RELEASE_INPUTS = (
     "skills/", ".agents/plugins/", ".claude-plugin/", ".codex-plugin/", ".cursor-plugin/",
@@ -69,7 +58,7 @@ OBSERVATION_ERRORS = (OSError, ValueError, KeyError, TypeError, HTTPException, s
 
 def request_headers(url):
     headers = {"User-Agent": "contracko-directory-sync"}
-    token = os.environ.get(APP_TOKEN, "").strip()
+    token = os.environ.get(TOKEN, "").strip()
     if token and url.startswith(AUTHORIZED):
         headers["Authorization"] = f"Bearer {token}"
     return headers
@@ -91,29 +80,6 @@ def fetch_bytes(url):
         if len(body) > 8_000_000:
             raise ValueError("response exceeds size limit")
         return body
-
-
-def read_local(relative):
-    return (ROOT / relative).read_text()
-
-
-def configuration():
-    repository = os.environ.get(APP_REPOSITORY, "").strip()
-    paths = {APP_SURFACE: os.environ.get(APP_SURFACE, "").strip(), APP_PIN: os.environ.get(APP_PIN, "").strip()}
-    if not repository and not any(paths.values()):
-        return None
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
-        raise ValueError(f"{APP_REPOSITORY} must be an owner/name pair")
-    for name, path in paths.items():
-        parts = path.split("/")
-        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]*", path) or any(part in ("", ".", "..") for part in parts):
-            raise ValueError(f"{name} must be a repository-relative path")
-    return {
-        "repository": repository,
-        "surface": paths[APP_SURFACE],
-        "pin": paths[APP_PIN],
-        "token": bool(os.environ.get(APP_TOKEN, "").strip()),
-    }
 
 
 def remote_refs():
@@ -320,124 +286,6 @@ def check_chatgpt(read, read_bytes, listing):
     }
 
 
-def classify(annotations, scopes):
-    if annotations.get("readOnlyHint") is True:
-        return "read"
-    if annotations.get("destructiveHint") is True or annotations.get("openWorldHint") is True or "parser:compute" in scopes:
-        return "sensitive"
-    return "write"
-
-
-def surface_facts(document):
-    tools = document["tools"]
-    if not isinstance(tools, list) or not tools:
-        raise ValueError("public surface must list its tools")
-    counts = dict.fromkeys(CLASSES, 0)
-    hints = {}
-    call_only = 0
-    for tool in tools:
-        name = tool["name"]
-        annotations = tool["annotations"]
-        scopes = tool.get("requiredScopes", [])
-        if not isinstance(name, str) or not name:
-            raise ValueError("public surface tool names are malformed")
-        if not isinstance(annotations, dict) or not isinstance(scopes, list):
-            raise ValueError("public surface tool annotations are malformed")
-        counts[classify(annotations, scopes)] += 1
-        hints[name] = tuple(annotations.get(hint) for hint in HINTS)
-        call_only += int(tool.get("callOnly") is True)
-    return {"toolCount": len(tools), "callOnly": call_only, "tools": counts, "hints": hints}
-
-
-def changed_tools(surface, contract):
-    published = surface["hints"]
-    expected = {
-        tool["name"]: tuple(tool["annotations"].get(hint) for hint in HINTS)
-        for tool in contract["tools"]
-    }
-    return sorted(name for name in published.keys() | expected.keys() if published.get(name) != expected.get(name))
-
-
-def unavailable_surface(error, config):
-    return {
-        "status": "unknown" if config["token"] else "manual",
-        "error": error,
-        "action": (
-            f"Verify the published path, or provide {APP_TOKEN} when the repository is private, then rerun the drift check."
-            if not config["token"]
-            else "Verify the published surface path and rerun the drift check."
-        ),
-    }
-
-
-def app_url(config, path, ref="main"):
-    return f"https://raw.githubusercontent.com/{config['repository']}/{ref}/{path}"
-
-
-def check_surface(read, local, config):
-    if config is None or not config["surface"]:
-        return {"status": "manual", "action": CONFIG_ACTION}
-    try:
-        document = json.loads(read(app_url(config, config["surface"])))
-    except HTTPError as error:
-        return unavailable_surface(f"HTTP {error.code}", config)
-    except OBSERVATION_ERRORS as error:
-        return unavailable_surface(type(error).__name__, config)
-    surface = surface_facts(document)
-    drift = changed_tools(surface, json.loads(local(CONTRACT)))
-    return result(
-        bool(drift),
-        "Re-pin the contract baseline to the released catalog, then update the skills that reuse its arguments.",
-        toolCount=surface["toolCount"], callOnly=surface["callOnly"], tools=surface["tools"], changedTools=drift,
-    )
-
-
-def check_app_pin(read, read_bytes, config, main):
-    if config is None or not config["pin"]:
-        return {"status": "manual", "action": CONFIG_ACTION}
-    try:
-        pin = json.loads(read(app_url(config, config["pin"])))
-    except HTTPError as error:
-        return unavailable_surface(f"HTTP {error.code}", config)
-    except OBSERVATION_ERRORS as error:
-        return unavailable_surface(type(error).__name__, config)
-    revision = pin["revision"]
-    if not isinstance(revision, str) or not COMMIT_PATTERN.fullmatch(revision):
-        raise ValueError("app skill pin revision must be a commit ID")
-    resources = pin["manifest"]["resources"]
-    if not isinstance(resources, list) or not resources:
-        raise ValueError("app skill pin must list its skill resources")
-    stale = []
-    for resource in resources:
-        uri = resource["uri"]
-        if not isinstance(uri, str) or not uri.startswith("skill://contracko/"):
-            raise ValueError("app skill pin resource is outside the contracko skill")
-        path = uri.removeprefix("skill://contracko/")
-        body = read_bytes(f"{RAW}/{revision}/skills/contracko/{path}")
-        digest = "sha256:" + hashlib.sha256(body).hexdigest()
-        if digest != resource.get("digest") or len(body) != resource.get("size"):
-            stale.append(path)
-    ancestry = json.loads(read(f"{API}/compare/{revision}...{main}")).get("status")
-    unreviewed = ancestry not in ("ahead", "identical")
-    action = f"Re-pin the app to a reviewed commit on {REPOSITORY} main and rebuild its skill bundle."
-    return result(bool(stale) or unreviewed, action, revision=revision, ancestry=ancestry, changedPaths=stale)
-
-
-def check_pack(listing, fact, label):
-    if fact is None:
-        return {
-            "status": "manual",
-            "action": f"Record the {label} tool counts from the published surface, then rerun the drift check.",
-        }
-    declared = {key: (listing.get("tools") or {}).get(key) for key in CLASSES}
-    drift = listing.get("toolCount") != fact["toolCount"] or declared != fact["tools"]
-    action = (
-        f"Update the {label} submission to {fact['toolCount']} tools "
-        f"({fact['tools']['read']} Read, {fact['tools']['write']} Write, {fact['tools']['sensitive']} Sensitive)."
-    )
-    return result(drift, action, toolCount=fact["toolCount"], tools=fact["tools"], declared=declared)
-
-
 def validate_listings(listings):
     if not isinstance(listings, dict) or not listings:
         raise ValueError("directory listings must be a non-empty object")
@@ -453,12 +301,6 @@ def validate_listings(listings):
                 require_version(listing.get("version"))
             except ValueError:
                 raise ValueError(f"{name}: pinned listing requires a semantic version") from None
-        if "toolCount" in listing:
-            tools = listing.get("tools")
-            if not isinstance(tools, dict) or set(tools) != set(CLASSES):
-                raise ValueError(f"{name}: tool counts must name read, write and sensitive")
-            if any(type(tools[key]) is not int or tools[key] < 0 for key in CLASSES) or sum(tools.values()) != listing["toolCount"]:
-                raise ValueError(f"{name}: tool counts must be non-negative integers that sum to the declared total")
 
 
 def vendor_report(listings, checks):
@@ -474,7 +316,7 @@ def vendor_report(listings, checks):
     return report
 
 
-def inspect(read, refs, read_bytes, local, config):
+def inspect(read, refs, read_bytes):
     main = refs[MAIN]
     tag, release_commit = latest_tag(refs)
     main_tree = read_tree(read, main)
@@ -496,11 +338,6 @@ def inspect(read, refs, read_bytes, local, config):
     cursor_action = "After the bundle release, submit the current Contracko plugin revision in the Cursor Marketplace publisher portal and verify the listing's source links."
     npm_action = f"After the bundle release, approve the staged @contracko/mcp {version} publication with npm stage approve and verify the latest dist-tag."
     github_action = f"Verify the release workflow for {tag or f'v{version}'} and publish its complete ZIP set on GitHub."
-    surface = observe(
-        lambda: check_surface(read, local, config),
-        "Verify the app surface configuration and rerun the drift check.",
-    )
-    facts = surface if "toolCount" in surface else None
     checks = {
         "tag": observe(compare_tag, "Verify the tagged Git tree and rerun the drift check."),
         "claude": observe(lambda: check_claude(read, refs.get(CLAUDE), main, main_tree, listings["claude"]),
@@ -515,13 +352,7 @@ def inspect(read, refs, read_bytes, local, config):
                           "Verify GitHub Releases availability and rerun the drift check.", github_action),
         "registry": observe(lambda: check_registry(read, version, descriptor),
                             "Verify MCP Registry availability and rerun the drift check."),
-        "surface": surface,
-        "appPin": observe(lambda: check_app_pin(read, read_bytes, config, main),
-                          "Verify app repository access and rerun the drift check."),
     }
-    if "muse" in listings:
-        checks["muse"] = observe(lambda: check_pack(listings["muse"], facts, "Muse"),
-                                 "Verify the Muse surface metadata and rerun the drift check.")
     return {
         "main": {"commit": main, "version": version},
         "latestTag": tag,
@@ -530,30 +361,26 @@ def inspect(read, refs, read_bytes, local, config):
     }
 
 
-def run(read=fetch, get_refs=remote_refs, read_bytes=fetch_bytes, local=read_local, config=None):
+def run(read=fetch, get_refs=remote_refs, read_bytes=fetch_bytes):
     try:
-        report = inspect(read, parse_refs(get_refs()), read_bytes, local, config)
+        report = inspect(read, parse_refs(get_refs()), read_bytes)
     except OBSERVATION_ERRORS as error:
         return {
             "error": type(error).__name__,
             "detail": str(error)[:300],
             "action": "Verify the public main ref and release configuration.",
-        }, 2
+        }, 3
     statuses = {check["status"] for check in report["checks"].values()}
-    return report, 2 if "unknown" in statuses else int("drift" in statuses)
+    if "drift" in statuses:
+        return report, 1
+    return report, 2 if "unknown" in statuses else 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", required=True, help="Query public distribution sources.")
     parser.parse_args()
-    try:
-        config = configuration()
-    except ValueError as error:
-        report = {"error": type(error).__name__, "detail": str(error), "action": "Fix the directory sync variables."}
-        print(json.dumps(report, indent=2, sort_keys=True))
-        return 2
-    report, status = run(config=config)
+    report, status = run()
     print(json.dumps(report, indent=2, sort_keys=True))
     return status
 

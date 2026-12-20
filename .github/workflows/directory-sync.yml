@@ -3,24 +3,10 @@ name: directory-sync
 on:
   schedule:
     - cron: '43 6 * * 1'
-  push:
-    tags: ['v*']
-  pull_request:
-    paths:
-      - '.github/workflows/directory-sync.yml'
-      - 'packaging/directory-listings.json'
-      - 'scripts/check_directory_sync.py'
-      - 'tests/fixtures/mcp-contract.json'
-      - 'tests/test_directory_sync.py'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-env:
-  CONTRACKO_APP_REPOSITORY: ${{ vars.CONTRACKO_APP_REPOSITORY }}
-  CONTRACKO_SURFACE_PATH: ${{ vars.CONTRACKO_SURFACE_PATH }}
-  CONTRACKO_APP_PIN_PATH: ${{ vars.CONTRACKO_APP_PIN_PATH }}
 
 jobs:
   drift:
@@ -36,7 +22,7 @@ jobs:
       - name: Compare every published listing with this repository
         id: drift
         env:
-          CONTRACKO_APP_TOKEN: ${{ secrets.CONTRACKO_APP_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           status=0
           python3 scripts/check_directory_sync.py --live > directory-sync.json || status=$?
@@ -57,16 +43,16 @@ jobs:
       - name: Fail on confirmed drift
         env:
           STATUS: ${{ steps.drift.outputs.status }}
-          ENFORCE: ${{ github.event_name != 'pull_request' }}
         run: |
           case "$STATUS" in
             0) echo "Every observed listing matches this repository." ;;
             1)
-              if [ "$ENFORCE" = "true" ]; then
-                echo "::error::A published listing drifted from this repository."
-                exit 1
-              fi
-              echo "::warning::Drift found; scheduled and post-release runs fail on it."
+              echo "::error::A published listing drifted from this repository."
+              exit 1
               ;;
-            *) echo "::warning::A listing could not be observed; the report names the unverified source." ;;
+            2) echo "::warning::A source could not be observed; nothing confirmed drifted." ;;
+            *)
+              echo "::error::The directory sync check could not run; the uploaded report names the failure."
+              exit 1
+              ;;
           esac

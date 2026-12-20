@@ -1,9 +1,11 @@
 import hashlib
 import json
+import os
 import sys
 import unittest
 from http.client import IncompleteRead
 from pathlib import Path
+from unittest import mock
 from urllib.error import HTTPError
 
 
@@ -11,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from check_directory_sync import (
     API,
+    AUTHORIZED,
     CLAUDE,
-    CONTRACT,
     CURSOR,
     GITHUB,
     MAIN,
@@ -20,6 +22,8 @@ from check_directory_sync import (
     RAW,
     REGISTRY,
     ROOT,
+    TOKEN,
+    request_headers,
     run,
     validate_listings,
 )
@@ -30,22 +34,7 @@ CLAUDE_SHA = "2" * 40
 CURSOR_SHA = "3" * 40
 TAG_SHA = "4" * 40
 TAG_OBJECT = "5" * 40
-PIN_SHA = "b" * 40
 SKILL = "skills/contracko/SKILL.md"
-EVENTS = "skills/contracko/references/events.md"
-APP_REPOSITORY = "contracko/app"
-SURFACE_PATH = "docs/mcp-public-surface.json"
-PIN_PATH = "src/lib/server/mcp/skill.generated.json"
-SURFACE_URL = f"https://raw.githubusercontent.com/{APP_REPOSITORY}/main/{SURFACE_PATH}"
-PIN_URL = f"https://raw.githubusercontent.com/{APP_REPOSITORY}/main/{PIN_PATH}"
-CONFIG = {"repository": APP_REPOSITORY, "surface": SURFACE_PATH, "pin": PIN_PATH, "token": True}
-ANNOTATIONS = {
-    "auth_validate": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
-    "clm_update_contract": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
-    "clm_delete_notifications": {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False},
-}
-SKILL_BYTES = b"# Contracko skill\n"
-EVENTS_BYTES = b"# Events\n"
 ARTIFACTS = {
     "contracko-agent-plugin-chatgpt.zip": b"chatgpt candidate",
 }
@@ -73,7 +62,7 @@ VENDORS = {
     "cursor": {"kind": "marketplace", "state": "active", "verification": "automated", "versionSource": "manifest"},
     "geminiCli": {"kind": "client", "state": "documented", "verification": "docs", "versionSource": "manifest"},
     "cline": {"kind": "client", "state": "documented", "verification": "docs", "versionSource": "none"},
-    "glama": {"kind": "directory", "state": "absent", "verification": "community", "versionSource": "none"},
+    "lobehub": {"kind": "directory", "state": "active", "verification": "community", "versionSource": "none"},
 }
 
 
@@ -84,10 +73,6 @@ def tree(files):
     }
 
 
-def resource(path, body):
-    return {"uri": f"skill://contracko/{path}", "digest": "sha256:" + hashlib.sha256(body).hexdigest(), "size": len(body)}
-
-
 class DirectorySyncTests(unittest.TestCase):
     def setUp(self):
         self.refs = (
@@ -95,7 +80,6 @@ class DirectorySyncTests(unittest.TestCase):
             f"{TAG_OBJECT}\trefs/tags/v1.10.0\n{TAG_SHA}\trefs/tags/v1.10.0^{{}}\n"
             f"{'7' * 40}\trefs/tags/v1.9.9\n{'8' * 40}\trefs/tags/v2.0.0-rc.1\n"
         )
-        self.config = dict(CONFIG)
         self.listings = {
             "mcpRegistry": dict(VENDORS["mcpRegistry"]),
             "npm": dict(VENDORS["npm"]),
@@ -103,7 +87,7 @@ class DirectorySyncTests(unittest.TestCase):
             "cursor": dict(VENDORS["cursor"]),
             "geminiCli": dict(VENDORS["geminiCli"]),
             "cline": dict(VENDORS["cline"]),
-            "glama": dict(VENDORS["glama"]),
+            "lobehub": dict(VENDORS["lobehub"]),
             "claude": {
                 "kind": "portal", "state": "active", "verification": "automated", "versionSource": "pinned",
                 "pluginName": "contracko", "version": "2.0.0", "appealHold": False,
@@ -116,22 +100,7 @@ class DirectorySyncTests(unittest.TestCase):
                     "sha256": hashlib.sha256(ARTIFACTS["contracko-agent-plugin-chatgpt.zip"]).hexdigest(),
                 },
             },
-            "muse": {
-                "kind": "portal", "state": "candidate", "verification": "surface", "versionSource": "pinned",
-                "version": "1.10.0", "toolCount": 3, "tools": {"read": 1, "write": 1, "sensitive": 1},
-            },
         }
-        self.surface = {
-            "tools": [
-                {"name": name, "annotations": dict(annotations), "requiredScopes": []}
-                for name, annotations in ANNOTATIONS.items()
-            ],
-        }
-        self.contract = {
-            "revision": "9" * 40,
-            "tools": [{"name": name, "annotations": dict(annotations)} for name, annotations in ANNOTATIONS.items()],
-        }
-        self.pin = {"revision": PIN_SHA, "manifest": {"resources": [resource("SKILL.md", SKILL_BYTES), resource("references/events.md", EVENTS_BYTES)]}}
         self.descriptor = {
             "name": "com.contracko/contracko",
             "remotes": [{"type": "streamable-http", "url": "https://app.contracko.com/mcp"}],
@@ -167,20 +136,15 @@ class DirectorySyncTests(unittest.TestCase):
             f"{API}/git/trees/{CLAUDE_SHA}?recursive=1": tree(CLAUDE_FILES),
             f"{API}/git/trees/{CURSOR_SHA}?recursive=1": tree(FILES),
             f"{API}/releases/latest": self.release,
-            f"{API}/compare/{PIN_SHA}...{MAIN_SHA}": {"status": "ahead"},
             NPM: {"name": "@contracko/mcp", "version": "1.10.0"},
             REGISTRY.format("com.contracko%2Fcontracko"): self.registry,
             CURSOR: f'<a href="{GITHUB}/blob/{CURSOR_SHA}/{SKILL}">Contracko</a>',
-            SURFACE_URL: self.surface,
-            PIN_URL: self.pin,
         }
         self.blobs = {
-            f"{RAW}/{PIN_SHA}/{SKILL}": SKILL_BYTES,
-            f"{RAW}/{PIN_SHA}/{EVENTS}": EVENTS_BYTES,
             "https://assets.example/contracko-agent-plugin-chatgpt.zip": ARTIFACTS["contracko-agent-plugin-chatgpt.zip"],
         }
 
-    def get_report(self):
+    def readers(self):
         def read(url):
             self.assertIn(url, self.responses)
             body = self.responses[url]
@@ -192,11 +156,11 @@ class DirectorySyncTests(unittest.TestCase):
             self.assertIn(url, self.blobs)
             return self.blobs[url]
 
-        def local(path):
-            self.assertEqual(path, CONTRACT)
-            return json.dumps(self.contract)
+        return read, read_bytes
 
-        report, status = run(read, lambda: self.refs, read_bytes, local, self.config)
+    def get_report(self):
+        read, read_bytes = self.readers()
+        report, status = run(read, lambda: self.refs, read_bytes)
         return report, report["checks"], status
 
     def test_numeric_tag_order_and_independent_directory_versions(self):
@@ -204,22 +168,13 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertEqual(checks["tag"]["commit"], TAG_SHA)
         self.assertEqual(checks["tag"]["observed"], "v1.10.0")
-        for surface in ("tag", "claude", "cursor", "npm", "github", "registry", "surface", "appPin", "muse"):
-            self.assertEqual(checks[surface]["status"], "synced", surface)
+        self.assertEqual(set(checks), {"tag", "claude", "chatgpt", "cursor", "npm", "github", "registry"})
+        for name in ("tag", "claude", "cursor", "npm", "github", "registry"):
+            self.assertEqual(checks[name]["status"], "synced", name)
         self.assertEqual(checks["chatgpt"]["status"], "manual")
         self.assertEqual(checks["chatgpt"]["expected"], "3.0.0")
         self.assertEqual(report["vendors"]["cline"]["status"], "documented")
-        self.assertEqual(report["vendors"]["glama"]["status"], "manual")
-
-    def test_surface_publishes_tool_counts_and_the_contract_baseline(self):
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 0)
-        self.assertEqual(checks["surface"]["toolCount"], 3)
-        self.assertEqual(checks["surface"]["tools"], {"read": 1, "write": 1, "sensitive": 1})
-        self.assertEqual(checks["muse"]["toolCount"], 3)
-        self.assertIsNone(checks["muse"]["action"])
-        self.assertEqual(checks["appPin"]["revision"], PIN_SHA)
-        self.assertEqual(checks["appPin"]["ancestry"], "ahead")
+        self.assertEqual(report["vendors"]["lobehub"]["status"], "manual")
 
     def test_stale_content_and_missing_assets_have_specific_actions(self):
         for sha, files in ((TAG_SHA, FILES), (CLAUDE_SHA, CLAUDE_FILES), (CURSOR_SHA, FILES)):
@@ -228,9 +183,9 @@ class DirectorySyncTests(unittest.TestCase):
         self.responses[NPM] = {"name": "@contracko/mcp", "version": "1.9.9"}
         _, checks, status = self.get_report()
         self.assertEqual(status, 1)
-        for surface in ("tag", "claude", "cursor"):
-            self.assertEqual(checks[surface]["changedFiles"], [SKILL])
-            self.assertEqual(checks[surface]["status"], "drift")
+        for name in ("tag", "claude", "cursor"):
+            self.assertEqual(checks[name]["changedFiles"], [SKILL])
+            self.assertEqual(checks[name]["status"], "drift")
         self.assertIn("resubmit", checks["claude"]["action"])
         self.assertIn("Cursor Marketplace", checks["cursor"]["action"])
         self.assertIn("npm stage approve", checks["npm"]["action"])
@@ -249,56 +204,6 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertEqual(checks["registry"]["status"], "drift")
 
-    def test_pack_metadata_must_match_the_published_surface(self):
-        self.surface["tools"][2]["annotations"]["destructiveHint"] = False
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 1)
-        self.assertEqual(checks["muse"]["status"], "drift")
-        self.assertEqual(checks["muse"]["tools"], {"read": 1, "write": 2, "sensitive": 0})
-        self.assertIn("3 tools", checks["muse"]["action"])
-
-    def test_contract_baseline_drift_names_the_changed_tools(self):
-        self.contract["tools"][1]["annotations"]["readOnlyHint"] = True
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 1)
-        self.assertEqual(checks["surface"]["status"], "drift")
-        self.assertEqual(checks["surface"]["changedTools"], ["clm_update_contract"])
-        self.assertIn("contract baseline", checks["surface"]["action"])
-
-    def test_unconfigured_surface_is_manual_rather_than_passing(self):
-        self.config = {"repository": "", "surface": "", "pin": "", "token": False}
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 0)
-        self.assertEqual(checks["surface"]["status"], "manual")
-        self.assertEqual(checks["appPin"]["status"], "manual")
-        self.assertIn("CONTRACKO_APP_REPOSITORY", checks["surface"]["action"])
-
-    def test_unreadable_surface_needs_the_read_token(self):
-        self.responses[SURFACE_URL] = HTTPError(SURFACE_URL, 404, "Not Found", None, None)
-        self.config["token"] = False
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 0)
-        self.assertEqual(checks["surface"]["status"], "manual")
-        self.assertEqual(checks["muse"]["status"], "manual")
-        self.assertIn("CONTRACKO_APP_TOKEN", checks["surface"]["action"])
-        self.config["token"] = True
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 2)
-        self.assertEqual(checks["surface"]["status"], "unknown")
-
-    def test_app_pin_digests_and_ancestry_are_enforced(self):
-        self.blobs[f"{RAW}/{PIN_SHA}/{SKILL}"] = b"# changed skill\n"
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 1)
-        self.assertEqual(checks["appPin"]["changedPaths"], ["SKILL.md"])
-        self.assertIn("Re-pin the app", checks["appPin"]["action"])
-        self.blobs[f"{RAW}/{PIN_SHA}/{SKILL}"] = SKILL_BYTES
-        self.responses[f"{API}/compare/{PIN_SHA}...{MAIN_SHA}"] = {"status": "diverged"}
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 1)
-        self.assertEqual(checks["appPin"]["ancestry"], "diverged")
-        self.assertIn("reviewed commit", checks["appPin"]["action"])
-
     def test_chatgpt_artifact_digest_must_match_the_release_asset(self):
         self.blobs["https://assets.example/contracko-agent-plugin-chatgpt.zip"] = b"other payload"
         _, checks, status = self.get_report()
@@ -314,13 +219,12 @@ class DirectorySyncTests(unittest.TestCase):
         cases = (
             {"kind": "marketplace-typo"},
             {"verification": "guessed"},
+            {"verification": "surface"},
             {"versionSource": "pinned", "version": "latest"},
-            {"toolCount": 4, "tools": {"read": 1, "write": 1, "sensitive": 1}},
-            {"toolCount": 3, "tools": {"read": 3}},
         )
         for override in cases:
             with self.subTest(override=override):
-                listings = {**self.listings, "muse": {**self.listings["muse"], **override}}
+                listings = {**self.listings, "cursor": {**self.listings["cursor"], **override}}
                 with self.assertRaises(ValueError):
                     validate_listings(listings)
 
@@ -333,22 +237,6 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(checks["claude"]["underlyingStatus"], "drift")
         self.assertEqual(checks["claude"]["action"], "Keep the Claude directory release on hold until the appeal is cleared.")
 
-    def test_unavailable_surfaces_are_distinct_from_confirmed_drift(self):
-        self.responses[CURSOR] = "<html><title>Marketplace</title></html>"
-        self.responses[NPM] = HTTPError(NPM, 404, "Not Found", None, None)
-        self.responses[f"{API}/releases/latest"] = HTTPError(API, 429, "Too Many Requests", None, None)
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 2)
-        self.assertEqual(checks["cursor"]["status"], "unknown")
-        self.assertEqual(checks["npm"]["status"], "drift")
-        self.assertEqual(checks["github"]["error"], "HTTP 429")
-
-    def test_cursor_checks_the_mcp_descriptor_declared_by_its_manifest(self):
-        self.responses[f"{API}/git/trees/{CURSOR_SHA}?recursive=1"] = tree({**FILES, "mcp.json": "0" * 40})
-        _, checks, status = self.get_report()
-        self.assertEqual(status, 1)
-        self.assertEqual(checks["cursor"]["changedFiles"], ["mcp.json"])
-
     def test_interrupted_response_reports_unavailability_without_lifting_hold(self):
         self.listings["claude"]["appealHold"] = True
         self.responses[f"{API}/git/trees/{CLAUDE_SHA}?recursive=1"] = IncompleteRead(b"")
@@ -359,6 +247,56 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(checks["claude"]["underlyingStatus"], "unknown")
         self.assertEqual(checks["cursor"]["status"], "unknown")
 
+    def test_confirmed_drift_outranks_an_unobservable_source(self):
+        self.responses[CURSOR] = "<html><title>Marketplace</title></html>"
+        self.responses[f"{API}/releases/latest"] = HTTPError(API, 429, "Too Many Requests", None, None)
+        self.responses[NPM] = {"name": "@contracko/mcp", "version": "1.9.9"}
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 1)
+        self.assertEqual(checks["npm"]["status"], "drift")
+        self.assertEqual(checks["cursor"]["status"], "unknown")
+        self.assertEqual(checks["github"]["error"], "HTTP 429")
+
+    def test_unknown_only_run_reports_drift_free_uncertainty(self):
+        self.responses[NPM] = HTTPError(NPM, 429, "Too Many Requests", None, None)
+        self.responses[CURSOR] = IncompleteRead(b"")
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 2)
+        self.assertEqual(checks["npm"]["status"], "unknown")
+        self.assertEqual(checks["cursor"]["status"], "unknown")
+        self.assertEqual({name for name, check in checks.items() if check["status"] == "drift"}, set())
+
+    def test_an_unreadable_repository_reports_that_the_check_could_not_run(self):
+        self.refs = f"{CLAUDE_SHA}\t{CLAUDE}\n"
+        read, read_bytes = self.readers()
+        report, status = run(read, lambda: self.refs, read_bytes)
+        self.assertEqual(status, 3)
+        self.assertEqual(report["error"], "ValueError")
+        self.assertNotIn("checks", report)
+
+    def test_authorization_header_stays_inside_the_repository_api(self):
+        with mock.patch.dict(os.environ, {TOKEN: "review-token"}):
+            self.assertEqual(request_headers(f"{API}/releases/latest")["Authorization"], "Bearer review-token")
+            self.assertEqual(request_headers(AUTHORIZED)["Authorization"], "Bearer review-token")
+            for url in (
+                f"{RAW}/{MAIN_SHA}/packaging/manifest.json",
+                CURSOR,
+                NPM,
+                REGISTRY.format("com.contracko%2Fcontracko"),
+                "https://api.github.com/repos/contracko/contracko-skills-archive/releases/latest",
+                "https://api.github.com/repos/contracko/contracko",
+                "https://api.github.com/user",
+            ):
+                self.assertNotIn("Authorization", request_headers(url), url)
+                self.assertEqual(request_headers(url)["User-Agent"], "contracko-directory-sync")
+        self.assertNotIn("Authorization", request_headers(f"{API}/releases/latest"))
+
+    def test_cursor_checks_the_mcp_descriptor_declared_by_its_manifest(self):
+        self.responses[f"{API}/git/trees/{CURSOR_SHA}?recursive=1"] = tree({**FILES, "mcp.json": "0" * 40})
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 1)
+        self.assertEqual(checks["cursor"]["changedFiles"], ["mcp.json"])
+
 
 class ShippedVendorMatrixTests(unittest.TestCase):
     def test_vendor_matrix_is_valid_and_keeps_the_directory_contract(self):
@@ -367,18 +305,19 @@ class ShippedVendorMatrixTests(unittest.TestCase):
         self.assertEqual(
             set(listings),
             {
-                "mcpRegistry", "npm", "githubRelease", "cursor", "geminiCli", "cline", "claude", "chatgpt", "muse",
-                "lobehub", "clawhub", "skillsSh", "glama", "smithery", "pulseMcp", "mcpSo", "dockerMcp",
-                "mcpMarket", "awesomeLists",
+                "mcpRegistry", "npm", "githubRelease", "cursor", "claude", "chatgpt",
+                "geminiCli", "cline", "lobehub", "clawhub", "skillsSh",
             },
         )
         self.assertEqual(listings["claude"]["version"], "1.2.10")
         self.assertIs(listings["claude"]["appealHold"], True)
-        self.assertEqual(listings["muse"]["toolCount"], 67)
-        self.assertEqual(listings["muse"]["tools"], {"read": 28, "write": 10, "sensitive": 29})
         self.assertEqual(
             listings["chatgpt"]["artifact"]["sha256"],
             "410c895aafb71db6c6ed816a4c4d465af74e1523fc6328bbfba0ed2a36743b78",
+        )
+        self.assertEqual(
+            {field for listing in listings.values() for field in listing} & {"toolCount", "tools"},
+            set(),
         )
 
 

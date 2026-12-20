@@ -52,19 +52,6 @@
     },
     "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab"
   },
-  "muse": {
-    "kind": "portal",
-    "state": "candidate",
-    "verification": "surface",
-    "versionSource": "pinned",
-    "version": "1.3.0",
-    "toolCount": 67,
-    "tools": {
-      "read": 28,
-      "write": 10,
-      "sensitive": 29
-    }
-  },
   "geminiCli": {
     "kind": "client",
     "state": "documented",
@@ -99,54 +86,5 @@
     "verification": "community",
     "versionSource": "none",
     "url": "https://skills.sh/contracko"
-  },
-  "glama": {
-    "kind": "directory",
-    "state": "absent",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://glama.ai/mcp/servers/@contracko/mcp"
-  },
-  "smithery": {
-    "kind": "directory",
-    "state": "absent",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://smithery.ai/server/@contracko/mcp"
-  },
-  "pulseMcp": {
-    "kind": "directory",
-    "state": "absent",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://www.pulsemcp.com/servers/contracko"
-  },
-  "mcpSo": {
-    "kind": "directory",
-    "state": "absent",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://mcp.so/server/contracko"
-  },
-  "dockerMcp": {
-    "kind": "directory",
-    "state": "absent",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://hub.docker.com/mcp"
-  },
-  "mcpMarket": {
-    "kind": "directory",
-    "state": "unverified",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://mcpmarket.com/server/contracko"
-  },
-  "awesomeLists": {
-    "kind": "directory",
-    "state": "candidate",
-    "verification": "community",
-    "versionSource": "none",
-    "url": "https://github.com/topics/mcp-server"
   }
 }
