@@ -1,0 +1,58 @@
+name: directory-sync
+
+on:
+  schedule:
+    - cron: '43 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Compare every published listing with this repository
+        id: drift
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          status=0
+          python3 scripts/check_directory_sync.py --live > directory-sync.json || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          {
+            echo '```json'
+            cat directory-sync.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the drift report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: directory-sync
+          path: directory-sync.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail on confirmed drift
+        env:
+          STATUS: ${{ steps.drift.outputs.status }}
+        run: |
+          case "$STATUS" in
+            0) echo "Every observed listing matches this repository." ;;
+            1)
+              echo "::error::A published listing drifted from this repository."
+              exit 1
+              ;;
+            2) echo "::warning::A source could not be observed; nothing confirmed drifted." ;;
+            *)
+              echo "::error::The directory sync check could not run; the uploaded report names the failure."
+              exit 1
+              ;;
+          esac

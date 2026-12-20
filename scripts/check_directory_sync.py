@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Report release and directory drift using read-only public observations."""
+"""Report release, vendor and directory drift using read-only public observations."""
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import subprocess
 from http.client import HTTPException
+from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from build_directory_candidates import listing_version
@@ -18,9 +22,26 @@ API = f"https://api.github.com/repos/{REPOSITORY}"
 RAW = f"https://raw.githubusercontent.com/{REPOSITORY}"
 CURSOR = "https://cursor.com/marketplace/contracko"
 NPM = "https://registry.npmjs.org/@contracko%2fmcp/latest"
+REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers/{}/versions/latest"
 MAIN = "refs/heads/main"
 CLAUDE = "refs/heads/claude-directory-release"
 SKILL = "skills/contracko/SKILL.md"
+ROOT = Path(__file__).resolve().parents[1]
+TOKEN = "GITHUB_TOKEN"
+AUTHORIZED = f"{API}/"
+KINDS = {"registry", "package", "release", "marketplace", "portal", "directory", "client"}
+STATES = {"active", "absent", "candidate", "unverified", "documented"}
+VERIFICATIONS = {"automated", "portal", "community", "docs"}
+VERSION_SOURCES = {"manifest", "pinned", "none"}
+CHECKED = {
+    "mcpRegistry": "registry",
+    "npm": "npm",
+    "githubRelease": "github",
+    "cursor": "cursor",
+    "chatgpt": "chatgpt",
+    "claude": "claude",
+}
+DECLARED = {"portal": "manual", "community": "manual", "docs": "documented"}
 STABLE_TAG = re.compile(r"refs/tags/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))")
 RELEASE_INPUTS = (
     "skills/", ".agents/plugins/", ".claude-plugin/", ".codex-plugin/", ".cursor-plugin/",
@@ -35,13 +56,33 @@ RELEASE_ASSETS = {
 OBSERVATION_ERRORS = (OSError, ValueError, KeyError, TypeError, HTTPException, subprocess.SubprocessError)
 
 
+def request_headers(url):
+    headers = {"User-Agent": "contracko-directory-sync"}
+    token = os.environ.get(TOKEN, "").strip()
+    if token and url.startswith(AUTHORIZED):
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "contracko-directory-sync"})
+    request = Request(url, headers=request_headers(url))
     with urlopen(request, timeout=20) as response:
         body = response.read(8_000_001)
         if len(body) > 8_000_000:
             raise ValueError("response exceeds size limit")
         return body.decode("utf-8")
+
+
+def fetch_bytes(url):
+    request = Request(url, headers={**request_headers(url), "Accept": "application/zip"})
+    with urlopen(request, timeout=60) as response:
+        declared = response.headers.get("Content-Length")
+        body = response.read(8_000_001)
+        if len(body) > 8_000_000:
+            raise ValueError("response exceeds size limit")
+        if declared is not None and declared.strip().isdigit() and int(declared) != len(body):
+            raise ValueError("truncated download")
+        return body
 
 
 def remote_refs():
@@ -184,7 +225,105 @@ def check_npm(read, version, action):
     return result(observed != version, action, observed=observed, expected=version)
 
 
-def inspect(read, refs):
+def check_registry(read, version, descriptor):
+    name = descriptor.get("name")
+    if not isinstance(name, str) or not name:
+        raise ValueError("server.json must declare its registry name")
+    page = json.loads(read(REGISTRY.format(quote(name, safe=""))))
+    server = page.get("server") or {}
+    observed = require_version(server.get("version"))
+    remotes = {(entry.get("type"), entry.get("url")) for entry in server.get("remotes", []) if isinstance(entry, dict)}
+    packages = {
+        (entry.get("registryType"), entry.get("identifier"), entry.get("version"))
+        for entry in server.get("packages", []) if isinstance(entry, dict)
+    }
+    expected_remotes = {(entry.get("type"), entry.get("url")) for entry in descriptor.get("remotes", []) if isinstance(entry, dict)}
+    expected_packages = {
+        (entry.get("registryType"), entry.get("identifier"), entry.get("version"))
+        for entry in descriptor.get("packages", []) if isinstance(entry, dict)
+    }
+    drift = observed != version or server.get("name") != name or remotes != expected_remotes or packages != expected_packages
+    action = f"Publish server.json for {version} to the MCP Registry from the released tag and rerun the drift check."
+    return result(drift, action, observed=observed, expected=version, name=name)
+
+
+def chatgpt_action(version, listing_id):
+    return (
+        f"Verify the ChatGPT listing in its publisher portal against the candidate built from main. "
+        f"If stale, upload contracko-agent-plugin-chatgpt.zip to the existing Contracko listing "
+        f"{listing_id} for {version}."
+    )
+
+
+def check_chatgpt(read, read_bytes, listing):
+    version = listing_version(listing, "ChatGPT")
+    listing_id = listing["listingId"]
+    if not isinstance(listing_id, str) or not re.fullmatch(r"plugin_asdk_app_[a-f0-9]{32}", listing_id):
+        raise ValueError("invalid ChatGPT listing ID")
+    artifact = listing.get("artifact")
+    if not isinstance(artifact, dict):
+        return {"status": "manual", "expected": version, "listingId": listing_id, "action": chatgpt_action(version, listing_id)}
+    name = artifact.get("name")
+    digest = artifact.get("sha256")
+    if not isinstance(name, str) or not name.endswith(".zip"):
+        raise ValueError("ChatGPT listing artifact must name a ZIP")
+    if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("ChatGPT listing artifact needs its SHA-256 digest")
+    release = json.loads(read(f"{API}/releases/latest"))
+    asset = next((entry for entry in release.get("assets", []) if entry.get("name") == name and entry.get("state") == "uploaded"), None)
+    if asset is None:
+        return result(
+            True, f"Publish {name} on the released tag, then upload that exact asset to the ChatGPT listing.",
+            expected=version, listingId=listing_id, artifact=name, artifactDigest=None,
+        )
+    payload = read_bytes(asset["browser_download_url"])
+    declared_size = asset.get("size")
+    if type(declared_size) is int and len(payload) != declared_size:
+        raise ValueError("release asset size does not match the download")
+    observed = hashlib.sha256(payload).hexdigest()
+    if observed != digest:
+        return result(
+            True, f"Upload the reviewed {name} for {version} to the ChatGPT listing, or record its current digest.",
+            expected=version, listingId=listing_id, artifact=name,
+            artifactDigest={"expected": digest, "observed": observed},
+        )
+    return {
+        "status": "manual", "expected": version, "listingId": listing_id,
+        "artifact": name, "artifactDigest": observed, "action": chatgpt_action(version, listing_id),
+    }
+
+
+def validate_listings(listings):
+    if not isinstance(listings, dict) or not listings:
+        raise ValueError("directory listings must be a non-empty object")
+    for name, listing in listings.items():
+        if not isinstance(listing, dict):
+            raise ValueError(f"{name}: listing must be an object")
+        for field, allowed in (("kind", KINDS), ("state", STATES), ("verification", VERIFICATIONS), ("versionSource", VERSION_SOURCES)):
+            value = listing.get(field)
+            if value is not None and value not in allowed:
+                raise ValueError(f"{name}: unknown {field}")
+        if listing.get("versionSource") == "pinned":
+            try:
+                require_version(listing.get("version"))
+            except ValueError:
+                raise ValueError(f"{name}: pinned listing requires a semantic version") from None
+
+
+def vendor_report(listings, checks):
+    report = {}
+    for name, listing in listings.items():
+        entry = checks.get(CHECKED[name]) if name in CHECKED else None
+        report[name] = {
+            "kind": listing.get("kind"),
+            "state": listing.get("state"),
+            "verification": listing.get("verification"),
+            "status": entry["status"] if entry is not None else DECLARED.get(listing.get("verification"), "manual"),
+        }
+    return report
+
+
+def inspect(read, refs, read_bytes):
     main = refs[MAIN]
     tag, release_commit = latest_tag(refs)
     main_tree = read_tree(read, main)
@@ -192,6 +331,7 @@ def inspect(read, refs):
         raise ValueError("canonical skill is missing on main")
     version = require_version(json.loads(read(f"{RAW}/{main}/packaging/manifest.json"))["version"])
     listings = json.loads(read(f"{RAW}/{main}/packaging/directory-listings.json"))
+    validate_listings(listings)
     release_action = f"After app production is live, create a reviewed release from main with updated bundles and tag v{version}; bump the version first if that tag already exists."
 
     def compare_tag():
@@ -201,51 +341,47 @@ def inspect(read, refs):
         files = changed(selected(main_tree, RELEASE_INPUTS), selected(tag_tree, RELEASE_INPUTS))
         return result(tag != f"v{version}" or files, release_action, observed=tag, commit=release_commit, changedFiles=files)
 
-    def check_chatgpt():
-        listing = listings["chatgpt"]
-        chatgpt_version = listing_version(listing, "ChatGPT")
-        listing_id = listing["listingId"]
-        if not isinstance(listing_id, str) or not re.fullmatch(r"plugin_asdk_app_[a-f0-9]{32}", listing_id):
-            raise ValueError("invalid ChatGPT listing ID")
-        return {
-            "status": "manual",
-            "expected": chatgpt_version,
-            "listingId": listing_id,
-            "action": (
-                f"Verify the ChatGPT listing in its publisher portal against the candidate built from {main}. "
-                f"If stale, upload contracko-agent-plugin-chatgpt.zip to the existing Contracko listing "
-                f"{listing_id} with a new listing version."
-            ),
-        }
-
     cursor_action = "After the bundle release, submit the current Contracko plugin revision in the Cursor Marketplace publisher portal and verify the listing's source links."
     npm_action = f"After the bundle release, approve the staged @contracko/mcp {version} publication with npm stage approve and verify the latest dist-tag."
     github_action = f"Verify the release workflow for {tag or f'v{version}'} and publish its complete ZIP set on GitHub."
+    checks = {
+        "tag": observe(compare_tag, "Verify the tagged Git tree and rerun the drift check."),
+        "claude": observe(lambda: check_claude(read, refs.get(CLAUDE), main, main_tree, listings["claude"]),
+                          "Verify the Claude listing configuration and rerun the drift check."),
+        "chatgpt": observe(lambda: check_chatgpt(read, read_bytes, listings["chatgpt"]),
+                           "Verify the ChatGPT listing configuration and rerun the drift check."),
+        "cursor": observe(lambda: check_cursor(read, main_tree, version, cursor_action),
+                          "Verify the Cursor listing's public source revision and rerun the drift check."),
+        "npm": observe(lambda: check_npm(read, version, npm_action),
+                       "Verify npm registry availability and rerun the drift check.", npm_action),
+        "github": observe(lambda: check_github(read, tag, github_action),
+                          "Verify GitHub Releases availability and rerun the drift check.", github_action),
+        "registry": observe(
+            lambda: check_registry(read, version, json.loads(read(f"{RAW}/{main}/server.json"))),
+            "Verify MCP Registry availability and rerun the drift check.",
+        ),
+    }
     return {
         "main": {"commit": main, "version": version},
         "latestTag": tag,
-        "checks": {
-            "tag": observe(compare_tag, "Verify the tagged Git tree and rerun the drift check."),
-            "claude": observe(lambda: check_claude(read, refs.get(CLAUDE), main, main_tree, listings["claude"]),
-                              "Verify the Claude listing configuration and rerun the drift check."),
-            "chatgpt": observe(check_chatgpt, "Verify the ChatGPT listing configuration and rerun the drift check."),
-            "cursor": observe(lambda: check_cursor(read, main_tree, version, cursor_action),
-                              "Verify the Cursor listing's public source revision and rerun the drift check."),
-            "npm": observe(lambda: check_npm(read, version, npm_action),
-                           "Verify npm registry availability and rerun the drift check.", npm_action),
-            "github": observe(lambda: check_github(read, tag, github_action),
-                              "Verify GitHub Releases availability and rerun the drift check.", github_action),
-        },
+        "vendors": vendor_report(listings, checks),
+        "checks": checks,
     }
 
 
-def run(read=fetch, get_refs=remote_refs):
+def run(read=fetch, get_refs=remote_refs, read_bytes=fetch_bytes):
     try:
-        report = inspect(read, parse_refs(get_refs()))
+        report = inspect(read, parse_refs(get_refs()), read_bytes)
     except OBSERVATION_ERRORS as error:
-        return {"error": type(error).__name__, "action": "Verify the public main ref and release configuration."}, 2
+        return {
+            "error": type(error).__name__,
+            "detail": str(error)[:300],
+            "action": "Verify the public main ref and release configuration.",
+        }, 3
     statuses = {check["status"] for check in report["checks"].values()}
-    return report, 2 if "unknown" in statuses else int("drift" in statuses)
+    if "drift" in statuses:
+        return report, 1
+    return report, 2 if "unknown" in statuses else 0
 
 
 def main():

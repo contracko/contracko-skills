@@ -1,12 +1,97 @@
 {
-  "chatgpt": {
-    "listingId": "plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab",
-    "pluginName": "contracko",
-    "version": "1.3.0"
+  "mcpRegistry": {
+    "kind": "registry",
+    "state": "active",
+    "verification": "automated",
+    "versionSource": "manifest",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.contracko%2Fcontracko"
+  },
+  "npm": {
+    "kind": "package",
+    "state": "active",
+    "verification": "automated",
+    "versionSource": "manifest",
+    "package": "@contracko/mcp",
+    "url": "https://www.npmjs.com/package/@contracko/mcp"
+  },
+  "githubRelease": {
+    "kind": "release",
+    "state": "active",
+    "verification": "automated",
+    "versionSource": "manifest",
+    "url": "https://github.com/contracko/contracko-skills/releases/latest"
+  },
+  "cursor": {
+    "kind": "marketplace",
+    "state": "active",
+    "verification": "automated",
+    "versionSource": "manifest",
+    "url": "https://cursor.com/marketplace/contracko"
   },
   "claude": {
+    "kind": "portal",
+    "state": "active",
+    "verification": "automated",
+    "versionSource": "pinned",
     "pluginName": "contracko",
     "version": "1.2.10",
-    "appealHold": true
+    "appealHold": true,
+    "url": "https://claude.ai/directory/connectors/contracko"
+  },
+  "chatgpt": {
+    "kind": "portal",
+    "state": "active",
+    "verification": "portal",
+    "versionSource": "pinned",
+    "pluginName": "contracko",
+    "version": "1.3.0",
+    "listingId": "plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab",
+    "artifact": {
+      "name": "contracko-agent-plugin-chatgpt.zip",
+      "sha256": "410c895aafb71db6c6ed816a4c4d465af74e1523fc6328bbfba0ed2a36743b78"
+    },
+    "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab"
+  },
+  "muse": {
+    "kind": "portal",
+    "state": "candidate",
+    "verification": "portal",
+    "versionSource": "pinned",
+    "version": "1.3.0"
+  },
+  "geminiCli": {
+    "kind": "client",
+    "state": "documented",
+    "verification": "docs",
+    "versionSource": "manifest",
+    "url": "https://geminicli.com/extensions/"
+  },
+  "cline": {
+    "kind": "client",
+    "state": "documented",
+    "verification": "docs",
+    "versionSource": "none",
+    "url": "https://github.com/contracko/contracko-skills#install"
+  },
+  "lobehub": {
+    "kind": "directory",
+    "state": "active",
+    "verification": "community",
+    "versionSource": "none",
+    "url": "https://lobehub.com/mcp/contracko-mcp"
+  },
+  "clawhub": {
+    "kind": "directory",
+    "state": "active",
+    "verification": "community",
+    "versionSource": "none",
+    "url": "https://clawhub.ai/servers/contracko"
+  },
+  "skillsSh": {
+    "kind": "directory",
+    "state": "active",
+    "verification": "community",
+    "versionSource": "none",
+    "url": "https://skills.sh/contracko"
   }
 }

@@ -14,6 +14,10 @@ The release tests also build the OpenClaw and Hermes bundles from the canonical 
 check the Agent Plugins v1 manifest boundary, compare skill bytes, and verify reproducibility. They
 do not install or run OpenClaw or Hermes. Package layouts, regeneration and version checks: [DISTRIBUTION.md](../DISTRIBUTION.md). Tests compare package bytes, deterministic output and source metadata without installing clients.
 
+`tests/test_directory_sync.py` pins the vendor matrix in `packaging/directory-listings.json`: every destination, the Claude hold and the
+reviewed ChatGPT artifact digest. Comparing those entries with public sources is the read-only
+[directory sync](../DISTRIBUTION.md#directory-sync-enforcement), which needs network access and stays out of the offline suite.
+
 Mark executable examples with `json mcp:<tool-name>` on the opening code fence. Values must be
 syntactically valid examples, not placeholders. Explain nearby that real IDs come from discovery and
 dates come from the user's requested window.

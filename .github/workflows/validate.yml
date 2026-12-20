@@ -31,9 +31,6 @@ jobs:
         run: python3 scripts/build_release_artifacts.py --check-directory
       - name: Check released tool contracts, skill links and client manifests
         run: python3 -m unittest discover -s tests -v
-      - name: Report public directory drift
-        if: github.event_name == 'schedule'
-        run: python3 scripts/check_directory_sync.py --live
 
   chatgpt-package:
     name: ChatGPT package
