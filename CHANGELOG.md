@@ -4,6 +4,12 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+## 1.3.1, 2026-12-20
+
+- Re-released as `1.3.1` to publish a fresh `@contracko/mcp` package after the previous staged `1.3.0` release could not be restaged; no tool or skill behavior changes.
+- Pinned the [stdio launcher examples](README.md#install) to `@contracko/mcp@1.3.1`.
+- Updated directory sync to run public-only with no stored credentials.
+
 ## 1.3.0, 2026-12-19
 
 - Matched the released Integration API and MCP conventions for `include` expansions, list-shaped actions, and Events and Notifications.
