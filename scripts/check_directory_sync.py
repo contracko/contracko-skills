@@ -76,9 +76,12 @@ def fetch(url):
 def fetch_bytes(url):
     request = Request(url, headers={**request_headers(url), "Accept": "application/zip"})
     with urlopen(request, timeout=60) as response:
+        declared = response.headers.get("Content-Length")
         body = response.read(8_000_001)
         if len(body) > 8_000_000:
             raise ValueError("response exceeds size limit")
+        if declared is not None and declared.strip().isdigit() and int(declared) != len(body):
+            raise ValueError("truncated download")
         return body
 
 
@@ -229,12 +232,12 @@ def check_registry(read, version, descriptor):
     page = json.loads(read(REGISTRY.format(quote(name, safe=""))))
     server = page.get("server") or {}
     observed = require_version(server.get("version"))
-    remotes = {entry.get("url") for entry in server.get("remotes", []) if isinstance(entry, dict)}
+    remotes = {(entry.get("type"), entry.get("url")) for entry in server.get("remotes", []) if isinstance(entry, dict)}
     packages = {
         (entry.get("registryType"), entry.get("identifier"), entry.get("version"))
         for entry in server.get("packages", []) if isinstance(entry, dict)
     }
-    expected_remotes = {entry.get("url") for entry in descriptor.get("remotes", []) if isinstance(entry, dict)}
+    expected_remotes = {(entry.get("type"), entry.get("url")) for entry in descriptor.get("remotes", []) if isinstance(entry, dict)}
     expected_packages = {
         (entry.get("registryType"), entry.get("identifier"), entry.get("version"))
         for entry in descriptor.get("packages", []) if isinstance(entry, dict)
@@ -273,7 +276,11 @@ def check_chatgpt(read, read_bytes, listing):
             True, f"Publish {name} on the released tag, then upload that exact asset to the ChatGPT listing.",
             expected=version, listingId=listing_id, artifact=name, artifactDigest=None,
         )
-    observed = hashlib.sha256(read_bytes(asset["browser_download_url"])).hexdigest()
+    payload = read_bytes(asset["browser_download_url"])
+    declared_size = asset.get("size")
+    if type(declared_size) is int and len(payload) != declared_size:
+        raise ValueError("release asset size does not match the download")
+    observed = hashlib.sha256(payload).hexdigest()
     if observed != digest:
         return result(
             True, f"Upload the reviewed {name} for {version} to the ChatGPT listing, or record its current digest.",
@@ -325,7 +332,6 @@ def inspect(read, refs, read_bytes):
     version = require_version(json.loads(read(f"{RAW}/{main}/packaging/manifest.json"))["version"])
     listings = json.loads(read(f"{RAW}/{main}/packaging/directory-listings.json"))
     validate_listings(listings)
-    descriptor = json.loads(read(f"{RAW}/{main}/server.json"))
     release_action = f"After app production is live, create a reviewed release from main with updated bundles and tag v{version}; bump the version first if that tag already exists."
 
     def compare_tag():
@@ -350,8 +356,10 @@ def inspect(read, refs, read_bytes):
                        "Verify npm registry availability and rerun the drift check.", npm_action),
         "github": observe(lambda: check_github(read, tag, github_action),
                           "Verify GitHub Releases availability and rerun the drift check.", github_action),
-        "registry": observe(lambda: check_registry(read, version, descriptor),
-                            "Verify MCP Registry availability and rerun the drift check."),
+        "registry": observe(
+            lambda: check_registry(read, version, json.loads(read(f"{RAW}/{main}/server.json"))),
+            "Verify MCP Registry availability and rerun the drift check.",
+        ),
     }
     return {
         "main": {"commit": main, "version": version},

@@ -11,6 +11,8 @@ from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import check_directory_sync
+
 from check_directory_sync import (
     API,
     AUTHORIZED,
@@ -208,6 +210,35 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertEqual(checks["registry"]["status"], "drift")
 
+    def test_registry_compares_remote_transport_types(self):
+        self.registry["server"]["remotes"] = [{"type": "sse", "url": "https://app.contracko.com/mcp"}]
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 1)
+        self.assertEqual(checks["registry"]["status"], "drift")
+        self.assertIn("MCP Registry", checks["registry"]["action"])
+
+    def test_unreadable_descriptor_only_marks_the_registry_unknown(self):
+        for failure in (TimeoutError("timed out"), "not json"):
+            with self.subTest(failure=type(failure).__name__):
+                self.responses[f"{RAW}/{MAIN_SHA}/server.json"] = failure
+                _, checks, status = self.get_report()
+                self.assertEqual(status, 2)
+                self.assertEqual(checks["registry"]["status"], "unknown")
+                for name in ("tag", "npm", "cursor"):
+                    self.assertEqual(checks[name]["status"], "synced", name)
+
+    def test_truncated_release_asset_is_unknown_rather_than_drift(self):
+        asset = next(entry for entry in self.release["assets"] if entry["name"] == "contracko-agent-plugin-chatgpt.zip")
+        payload = ARTIFACTS["contracko-agent-plugin-chatgpt.zip"]
+        asset["size"] = len(payload) + 1
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 2)
+        self.assertEqual(checks["chatgpt"]["status"], "unknown")
+        asset["size"] = len(payload)
+        _, checks, status = self.get_report()
+        self.assertEqual(status, 0)
+        self.assertEqual(checks["chatgpt"]["status"], "manual")
+
     def test_chatgpt_artifact_digest_must_match_the_release_asset(self):
         self.blobs["https://assets.example/contracko-agent-plugin-chatgpt.zip"] = b"other payload"
         _, checks, status = self.get_report()
@@ -293,13 +324,33 @@ class DirectorySyncTests(unittest.TestCase):
             ):
                 self.assertNotIn("Authorization", request_headers(url), url)
                 self.assertEqual(request_headers(url)["User-Agent"], "contracko-directory-sync")
-        self.assertNotIn("Authorization", request_headers(f"{API}/releases/latest"))
+        with mock.patch.dict(os.environ, {TOKEN: ""}):
+            self.assertNotIn("Authorization", request_headers(f"{API}/releases/latest"))
 
     def test_cursor_checks_the_mcp_descriptor_declared_by_its_manifest(self):
         self.responses[f"{API}/git/trees/{CURSOR_SHA}?recursive=1"] = tree({**FILES, "mcp.json": "0" * 40})
         _, checks, status = self.get_report()
         self.assertEqual(status, 1)
         self.assertEqual(checks["cursor"]["changedFiles"], ["mcp.json"])
+
+
+class DownloadIntegrityTests(unittest.TestCase):
+    def fetch(self, body, declared):
+        response = mock.MagicMock()
+        response.__enter__.return_value.headers.get.return_value = None if declared is None else str(declared)
+        response.__enter__.return_value.read.return_value = body
+        with mock.patch.object(check_directory_sync, "urlopen", return_value=response):
+            return check_directory_sync.fetch_bytes("https://assets.example/contracko-agent-plugin-chatgpt.zip")
+
+    def test_matching_content_length_is_accepted(self):
+        self.assertEqual(self.fetch(b"zip payload", 11), b"zip payload")
+
+    def test_absent_content_length_is_accepted(self):
+        self.assertEqual(self.fetch(b"zip payload", None), b"zip payload")
+
+    def test_truncated_content_length_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.fetch(b"zip payload", 12)
 
 
 class ShippedVendorMatrixTests(unittest.TestCase):
