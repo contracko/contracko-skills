@@ -1,6 +1,6 @@
 {
   "name": "contracko",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "The contracko skill for AI contract review, repository search, data extraction, and renewal reminders.",
   "author": {
     "name": "Contracko",
