@@ -63,6 +63,7 @@ VENDORS = {
     "geminiCli": {"kind": "client", "state": "documented", "verification": "docs", "versionSource": "manifest"},
     "cline": {"kind": "client", "state": "documented", "verification": "docs", "versionSource": "none"},
     "lobehub": {"kind": "directory", "state": "active", "verification": "community", "versionSource": "none"},
+    "muse": {"kind": "portal", "state": "candidate", "verification": "portal", "versionSource": "pinned", "version": "1.10.0"},
 }
 
 
@@ -88,6 +89,7 @@ class DirectorySyncTests(unittest.TestCase):
             "geminiCli": dict(VENDORS["geminiCli"]),
             "cline": dict(VENDORS["cline"]),
             "lobehub": dict(VENDORS["lobehub"]),
+            "muse": dict(VENDORS["muse"]),
             "claude": {
                 "kind": "portal", "state": "active", "verification": "automated", "versionSource": "pinned",
                 "pluginName": "contracko", "version": "2.0.0", "appealHold": False,
@@ -175,6 +177,8 @@ class DirectorySyncTests(unittest.TestCase):
         self.assertEqual(checks["chatgpt"]["expected"], "3.0.0")
         self.assertEqual(report["vendors"]["cline"]["status"], "documented")
         self.assertEqual(report["vendors"]["lobehub"]["status"], "manual")
+        self.assertEqual(report["vendors"]["muse"]["status"], "manual")
+        self.assertEqual(report["vendors"]["muse"]["state"], "candidate")
 
     def test_stale_content_and_missing_assets_have_specific_actions(self):
         for sha, files in ((TAG_SHA, FILES), (CLAUDE_SHA, CLAUDE_FILES), (CURSOR_SHA, FILES)):
@@ -305,7 +309,7 @@ class ShippedVendorMatrixTests(unittest.TestCase):
         self.assertEqual(
             set(listings),
             {
-                "mcpRegistry", "npm", "githubRelease", "cursor", "claude", "chatgpt",
+                "mcpRegistry", "npm", "githubRelease", "cursor", "claude", "chatgpt", "muse",
                 "geminiCli", "cline", "lobehub", "clawhub", "skillsSh",
             },
         )

@@ -52,6 +52,13 @@
     },
     "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab"
   },
+  "muse": {
+    "kind": "portal",
+    "state": "candidate",
+    "verification": "portal",
+    "versionSource": "pinned",
+    "version": "1.3.0"
+  },
   "geminiCli": {
     "kind": "client",
     "state": "documented",
