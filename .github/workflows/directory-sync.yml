@@ -1,0 +1,72 @@
+name: directory-sync
+
+on:
+  schedule:
+    - cron: '43 6 * * 1'
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/directory-sync.yml'
+      - 'packaging/directory-listings.json'
+      - 'scripts/check_directory_sync.py'
+      - 'tests/fixtures/mcp-contract.json'
+      - 'tests/test_directory_sync.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CONTRACKO_APP_REPOSITORY: ${{ vars.CONTRACKO_APP_REPOSITORY }}
+  CONTRACKO_SURFACE_PATH: ${{ vars.CONTRACKO_SURFACE_PATH }}
+  CONTRACKO_APP_PIN_PATH: ${{ vars.CONTRACKO_APP_PIN_PATH }}
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Compare every published listing with this repository
+        id: drift
+        env:
+          CONTRACKO_APP_TOKEN: ${{ secrets.CONTRACKO_APP_TOKEN }}
+        run: |
+          status=0
+          python3 scripts/check_directory_sync.py --live > directory-sync.json || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          {
+            echo '```json'
+            cat directory-sync.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the drift report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: directory-sync
+          path: directory-sync.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail on confirmed drift
+        env:
+          STATUS: ${{ steps.drift.outputs.status }}
+          ENFORCE: ${{ github.event_name != 'pull_request' }}
+        run: |
+          case "$STATUS" in
+            0) echo "Every observed listing matches this repository." ;;
+            1)
+              if [ "$ENFORCE" = "true" ]; then
+                echo "::error::A published listing drifted from this repository."
+                exit 1
+              fi
+              echo "::warning::Drift found; scheduled and post-release runs fail on it."
+              ;;
+            *) echo "::warning::A listing could not be observed; the report names the unverified source." ;;
+          esac

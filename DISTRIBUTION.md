@@ -20,7 +20,38 @@ Dependency and protocol versions are separate. Add user-visible changes to [CHAN
 4. Tag the reviewed skills commit, publish the GitHub release with all plugin bundles and approve the staged npm publication.
 5. Run `python3 scripts/check_directory_sync.py --live`, follow the directory actions, and run it again after publication. Verify connector listings without public version evidence in their publisher portals, including ChatGPT. Use the existing listing identities and their independently managed versions from [directory-listings.json](packaging/directory-listings.json).
 
-The weekly validation workflow runs the same read-only check. Its JSON reports the main commit, latest stable Git tag, compared versions or file changes, and actions for stale or unverified listings. Exit status `1` indicates drift and `2` indicates an unavailable or unrecognized observation. ChatGPT requires a manual portal check. A held listing reports its underlying status and is excluded from the automated pass/fail result.
+[Directory sync](.github/workflows/directory-sync.yml) runs the same read-only check every week, after each `v*` tag and on demand. It uploads the JSON report, fails on confirmed drift and warns when a source cannot be observed. [Directory sync enforcement](#directory-sync-enforcement) describes the contract.
+
+## Directory sync enforcement
+
+[directory-listings.json](packaging/directory-listings.json) is the vendor matrix. Every destination Contracko publishes to has one entry that states what it is, how its version is set and how it is verified:
+
+| Field | Meaning |
+| --- | --- |
+| `kind` | `registry`, `package`, `release`, `marketplace`, `portal`, `directory` or `client`. |
+| `state` | `active` (live listing), `absent` (probed, nothing published), `candidate` (submission pending), `unverified` (could not be observed) or `documented` (install instructions only). |
+| `verification` | `automated` (the check reads a public source), `surface` (tool counts compared with the published MCP surface), `portal` (publisher portal, reviewed by hand), `community` (third-party directory we do not control) or `docs` (documented install path). |
+| `versionSource` | `manifest` (the shared version), `pinned` (its own reviewed `version`) or `none` (no version surface). |
+
+`scripts/check_directory_sync.py` compares those entries with read-only public sources. It never writes to a directory, submits a listing or authenticates to a portal.
+
+| Comparison | Source | Drift means |
+| --- | --- | --- |
+| Release tree | `main` against the latest stable tag over the packaged paths | The tag does not carry the current skills, manifests or bundles. |
+| MCP Registry | The published entry against `server.json` | The registry serves an older name, version, remote or npm package. |
+| npm | `@contracko/mcp/latest` against the shared version | The reviewed package was not published, or the dist-tag is behind. |
+| GitHub release | Tag and uploaded assets against the packaged set | A bundle is missing. |
+| Cursor | The listing page's pinned skill commit and descriptor | The marketplace points at an older skill tree. |
+| Claude | `claude-directory-release` against the packaged tree and its pinned version | The branch tree differs from the candidate the builder produces. |
+| ChatGPT | The recorded artifact digest against the asset on the release | The reviewed upload payload is not the published asset. |
+| MCP surface | The app's published surface against `tests/fixtures/mcp-contract.json` and every recorded tool count | The contract baseline or a pack's tool counts lag the live surface. |
+| App skill pin | The pinned revision's skill digests and its ancestry | The app ships skill content that `main` does not contain. |
+
+Statuses are `synced`, `drift`, `unknown`, `held`, `manual` and `documented`. Exit status `1` means drift, `2` means a configured source could not be observed, and `0` means every observed source agrees. `manual`, `documented` and `held` never change the exit status. A held listing reports its underlying status and stays paused; set `claude.appealHold` to `false` only after the appeal clears.
+
+The surface and app-pin comparisons read a repository this project keeps private. Set the `CONTRACKO_APP_REPOSITORY`, `CONTRACKO_SURFACE_PATH` and `CONTRACKO_APP_PIN_PATH` repository variables and the read-only `CONTRACKO_APP_TOKEN` secret to enable them. Without that configuration both comparisons report `manual` and name what to set, so an unconfigured run never reports agreement it did not check.
+
+Directories we do not control (`community`) and publisher portals (`portal`) are inventoried rather than probed, because their pages are client-rendered or rate limited. Confirm them in their portals when the report names them. Every entry keeps its own reviewed version, so a directory can lag the shared release without changing a manifest. `tests/test_directory_sync.py` pins the matrix, the Claude hold and the recorded pack counts.
 
 ## Build and release
 
