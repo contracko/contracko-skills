@@ -44,11 +44,11 @@
     "verification": "portal",
     "versionSource": "pinned",
     "pluginName": "contracko",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "listingId": "plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab",
     "artifact": {
       "name": "contracko-agent-plugin-chatgpt.zip",
-      "sha256": "410c895aafb71db6c6ed816a4c4d465af74e1523fc6328bbfba0ed2a36743b78"
+      "sha256": "357251262cfa88c307951d0a44b3f6097fbd781194cc5f74a174f4c1d533ea61"
     },
     "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab"
   },

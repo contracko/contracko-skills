@@ -6,7 +6,7 @@ Read analysis and metadata together via `clm_get_contract` with `include: ["anal
 
 - `entityStatus: "pending-review"` marks an unconfirmed extraction. Where a number decides something, state whether it is unreviewed; never present an unreviewed extracted value as confirmed fact.
 - List completed re-reads read-only with `clm_list_contract_reconciliations`.
-- Reading a completed re-read with `clm_get_contract_reprocess_run` may refresh saved comparison values and the approval fingerprint; explain that write and get approval before calling it. It applies or dismisses nothing: a person approves each finding in Contracko (or via interactive approval on `clm_apply_contract_reconciliation`).
+- Use the read-only `clm_get_job` with `kind: "reprocess"` to view the result of a re-read. A person approves each finding in Contracko or via interactive approval on `clm_apply_contract_reconciliation`.
 
 ## Risk and liability
 
@@ -20,7 +20,7 @@ Read analysis and metadata together via `clm_get_contract` with `include: ["anal
 - **Find a clause:** `clm_search_contract_documents` first (`contractId` when known; `documentId` requires `contractId`). Use `exact` when external query transfer is not authorised or when stable pagination is needed. Cap `limit` on library-wide searches to protect context.
 - **Read sequentially:** `clm_read_contract_document` on one identified contract, following `nextCursor` rather than assuming you saw the whole text.
 - **Report `completeness`:** `partial` means unindexed files, mixed searchable scope, or semantic/hybrid ranking, not an exhaustive search. Name what was searched and what was not.
-- **Download file:** `clm_get_contract_document_download_url`, fetch, and summarize; avoid pasting the 15-minute URL into chat.
+- **Download file:** call `clm_get_contract_document_download_url` for the original or preview PDF. Let clients that support native downloads deliver the file. Otherwise, fetch the returned 15-minute app link if needed and keep the signed URL out of chat.
 
 ## Activity history
 

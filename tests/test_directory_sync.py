@@ -368,7 +368,7 @@ class ShippedVendorMatrixTests(unittest.TestCase):
         self.assertIs(listings["claude"]["appealHold"], True)
         self.assertEqual(
             listings["chatgpt"]["artifact"]["sha256"],
-            "410c895aafb71db6c6ed816a4c4d465af74e1523fc6328bbfba0ed2a36743b78",
+            "357251262cfa88c307951d0a44b3f6097fbd781194cc5f74a174f4c1d533ea61",
         )
         self.assertEqual(
             {field for listing in listings.values() for field in listing} & {"toolCount", "tools"},

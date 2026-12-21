@@ -1,10 +1,9 @@
 {
   "source": "Contracko released MCP catalog",
-  "revision": "8907de8cff28609254ebb70b0434abb16901346c",
+  "revision": "22bd6848b0e939f68ba1ccd59b8cf3ea4197898f",
   "tools": [
     {
       "name": "auth_validate",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -25,7 +24,6 @@
     },
     {
       "name": "clm_add_contract_comment",
-      "introducedInCapabilityPolicyVersion": 3,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -63,7 +61,6 @@
     },
     {
       "name": "clm_add_contract_documents",
-      "introducedInCapabilityPolicyVersion": 3,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -205,7 +202,6 @@
     },
     {
       "name": "clm_apply_contract_reconciliation",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -223,7 +219,7 @@
         "additionalProperties": false,
         "properties": {
           "expectedContractFingerprint": {
-            "description": "Fingerprint from clm_get_contract_reprocess_run",
+            "description": "Fingerprint from clm_get_job",
             "minLength": 1,
             "type": "string"
           },
@@ -260,7 +256,6 @@
     {
       "name": "clm_bulk_update_contracts",
       "callOnly": true,
-      "introducedInCapabilityPolicyVersion": 4,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -578,7 +573,6 @@
     },
     {
       "name": "clm_create_contract_events",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -750,7 +744,6 @@
     },
     {
       "name": "clm_create_contract_type",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -768,19 +761,11 @@
           "__schema0": {
             "anyOf": [
               {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "boolean"
-                  },
-                  {
-                    "type": "null"
-                  }
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
                 ]
               },
               {
@@ -888,7 +873,6 @@
     },
     {
       "name": "clm_create_folder",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -927,7 +911,6 @@
     },
     {
       "name": "clm_create_notifications",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1159,7 +1142,6 @@
     },
     {
       "name": "clm_create_party",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1278,13 +1260,9 @@
           "legalName": {
             "anyOf": [
               {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
+                "type": [
+                  "string",
+                  "null"
                 ]
               },
               {
@@ -1379,7 +1357,6 @@
     },
     {
       "name": "clm_create_upload_session",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1406,7 +1383,6 @@
     },
     {
       "name": "clm_create_upload_url",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1470,7 +1446,6 @@
     },
     {
       "name": "clm_delete_contract_events",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1538,7 +1513,6 @@
     },
     {
       "name": "clm_delete_notifications",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1607,7 +1581,6 @@
     },
     {
       "name": "clm_expand_type_generation",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -1649,7 +1622,6 @@
     },
     {
       "name": "clm_get_contract",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1697,7 +1669,6 @@
     },
     {
       "name": "clm_get_contract_document_download_url",
-      "introducedInCapabilityPolicyVersion": 4,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1740,44 +1711,7 @@
       }
     },
     {
-      "name": "clm_get_contract_reprocess_run",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Get contract reprocess run"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "update",
-        "retry": "none"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "id": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "runId": {
-            "description": "Reprocess job identifier",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "runId"
-        ],
-        "type": "object"
-      }
-    },
-    {
       "name": "clm_get_contract_type",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1806,50 +1740,13 @@
       }
     },
     {
-      "name": "clm_get_contract_type_reread",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Get re-read batch"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "update",
-        "retry": "settled"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "batchId": {
-            "description": "Batch ID",
-            "format": "uuid",
-            "type": "string"
-          },
-          "id": {
-            "description": "ID",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "batchId"
-        ],
-        "type": "object"
-      }
-    },
-    {
-      "name": "clm_get_import_status",
-      "introducedInCapabilityPolicyVersion": 2,
+      "name": "clm_get_job",
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
-        "title": "Get import status"
+        "title": "Get contract job status"
       },
       "effect": {
         "boundary": "workspace",
@@ -1858,63 +1755,117 @@
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "importId": {
-            "description": "Legacy alias of jobId",
-            "format": "uuid",
-            "type": "string"
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "importId": {
+                "description": "Legacy alias for the import jobId",
+                "format": "uuid",
+                "type": "string"
+              },
+              "jobId": {
+                "description": "processing.jobId from the import",
+                "format": "uuid",
+                "type": "string"
+              },
+              "kind": {
+                "const": "import",
+                "description": "Contract import",
+                "type": "string"
+              },
+              "uploadSessionId": {
+                "description": "From clm_create_upload_session, in place of jobId",
+                "format": "uuid",
+                "type": "string"
+              },
+              "wait": {
+                "description": "True waits up to 25 seconds. Default is an immediate snapshot.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
           },
-          "jobId": {
-            "description": "processing.jobId from the import",
-            "format": "uuid",
-            "type": "string"
+          {
+            "additionalProperties": false,
+            "properties": {
+              "jobId": {
+                "description": "UUID of the job returned when processing started",
+                "format": "uuid",
+                "type": "string"
+              },
+              "kind": {
+                "const": "type_generation",
+                "description": "Contract type generation",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "jobId"
+            ],
+            "type": "object"
           },
-          "uploadSessionId": {
-            "description": "From clm_create_upload_session; instead of jobId",
-            "format": "uuid",
-            "type": "string"
+          {
+            "additionalProperties": false,
+            "properties": {
+              "contractId": {
+                "description": "Contract that owns the run",
+                "format": "uuid",
+                "type": "string"
+              },
+              "jobId": {
+                "description": "UUID of the job returned when processing started",
+                "format": "uuid",
+                "type": "string"
+              },
+              "kind": {
+                "const": "reprocess",
+                "description": "Contract document re-read",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "jobId",
+              "contractId"
+            ],
+            "type": "object"
           },
-          "wait": {
-            "description": "False by default; true waits <=25s",
-            "type": "boolean"
+          {
+            "additionalProperties": false,
+            "properties": {
+              "contractTypeId": {
+                "description": "Contract type that owns the batch",
+                "format": "uuid",
+                "type": "string"
+              },
+              "jobId": {
+                "description": "UUID of the job returned when processing started",
+                "format": "uuid",
+                "type": "string"
+              },
+              "kind": {
+                "const": "type_reread",
+                "description": "Contract type re-read",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "jobId",
+              "contractTypeId"
+            ],
+            "type": "object"
           }
-        },
-        "type": "object"
-      }
-    },
-    {
-      "name": "clm_get_type_generation",
-      "introducedInCapabilityPolicyVersion": 5,
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get type generation status"
-      },
-      "effect": {
-        "boundary": "workspace",
-        "kind": "read",
-        "retry": "read"
-      },
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "runId": {
-            "description": "Run ID returned on start",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "runId"
-        ],
-        "type": "object"
+        ]
       }
     },
     {
       "name": "clm_import_contracts",
-      "introducedInCapabilityPolicyVersion": 2,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2078,7 +2029,6 @@
     },
     {
       "name": "clm_import_files",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2150,7 +2100,6 @@
     },
     {
       "name": "clm_list_activity",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2202,11 +2151,6 @@
             "description": "nextCursor from previous page",
             "maxLength": 512,
             "minLength": 1,
-            "type": "string"
-          },
-          "dashboardId": {
-            "description": "Report dashboard ID (scope)",
-            "format": "uuid",
             "type": "string"
           },
           "eventTypes": {
@@ -2292,7 +2236,6 @@
     },
     {
       "name": "clm_list_contract_comments",
-      "introducedInCapabilityPolicyVersion": 3,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2322,7 +2265,6 @@
     },
     {
       "name": "clm_list_contract_reconciliations",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2352,7 +2294,6 @@
     },
     {
       "name": "clm_list_contract_shares",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2382,7 +2323,6 @@
     },
     {
       "name": "clm_list_contract_types",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2403,7 +2343,6 @@
     },
     {
       "name": "clm_list_contracts",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2505,7 +2444,6 @@
     },
     {
       "name": "clm_list_folders",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2552,7 +2490,6 @@
     },
     {
       "name": "clm_list_parties",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2595,7 +2532,6 @@
     },
     {
       "name": "clm_move_contract",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -2639,7 +2575,6 @@
     },
     {
       "name": "clm_prepare_widget_upload",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -2685,7 +2620,6 @@
     },
     {
       "name": "clm_read_contract_document",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2732,7 +2666,6 @@
     },
     {
       "name": "clm_reprocess_contract_document",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -2833,7 +2766,6 @@
     },
     {
       "name": "clm_reread_contract_type",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -2882,7 +2814,6 @@
     },
     {
       "name": "clm_revoke_contract_share",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -2924,7 +2855,6 @@
     },
     {
       "name": "clm_search_contract_documents",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2996,7 +2926,6 @@
     },
     {
       "name": "clm_search_tools",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -3041,7 +2970,6 @@
     },
     {
       "name": "clm_show_upload_widget",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -3062,7 +2990,6 @@
     },
     {
       "name": "clm_start_type_generation",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -3158,7 +3085,6 @@
     },
     {
       "name": "clm_update_contract",
-      "introducedInCapabilityPolicyVersion": 4,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -3482,7 +3408,6 @@
     },
     {
       "name": "clm_update_contract_events",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -3669,7 +3594,6 @@
     },
     {
       "name": "clm_update_contract_type",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -3687,19 +3611,11 @@
           "__schema0": {
             "anyOf": [
               {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "boolean"
-                  },
-                  {
-                    "type": "null"
-                  }
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
                 ]
               },
               {
@@ -3820,7 +3736,6 @@
     },
     {
       "name": "clm_update_folder",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -3864,7 +3779,6 @@
     },
     {
       "name": "clm_update_notifications",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -3998,7 +3912,6 @@
     },
     {
       "name": "clm_update_party",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -4219,8 +4132,93 @@
       }
     },
     {
+      "name": "clm_upload_contract_files",
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Upload contract files"
+      },
+      "effect": {
+        "boundary": "workspace",
+        "irreversible": true,
+        "kind": "create",
+        "retry": "none"
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "description": "Contract files attached in the conversation",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "digest": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "algorithm": {
+                      "const": "sha-256",
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "algorithm",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "size": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "mimeType",
+                "size",
+                "digest"
+              ],
+              "type": "object",
+              "x-mcp-file": {
+                "accept": [
+                  "application/pdf",
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                  "text/plain",
+                  "text/rtf",
+                  "application/rtf"
+                ],
+                "maxSize": 52428800
+              }
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "name": "parser_create_job",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -4477,7 +4475,6 @@
     },
     {
       "name": "parser_create_upload_url",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -4527,7 +4524,6 @@
     },
     {
       "name": "parser_get_credits",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4548,7 +4544,6 @@
     },
     {
       "name": "parser_get_job",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4578,7 +4573,6 @@
     },
     {
       "name": "parser_list_jobs",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4613,7 +4607,6 @@
     },
     {
       "name": "parser_preflight",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -4867,7 +4860,6 @@
     },
     {
       "name": "report_add_block",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -4901,7 +4893,6 @@
     },
     {
       "name": "report_create_dashboard",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
@@ -4954,7 +4945,6 @@
     },
     {
       "name": "report_delete_dashboard",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -4997,7 +4987,6 @@
     },
     {
       "name": "report_get_dashboard",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5051,7 +5040,6 @@
     },
     {
       "name": "report_get_schema",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5072,7 +5060,6 @@
     },
     {
       "name": "report_list_dashboards",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5099,7 +5086,6 @@
     },
     {
       "name": "report_preview_block",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5131,7 +5117,6 @@
     },
     {
       "name": "report_propose_dashboard_deletion",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5161,7 +5146,6 @@
     },
     {
       "name": "report_remove_block",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -5198,7 +5182,6 @@
     },
     {
       "name": "report_set_sharing",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -5274,7 +5257,6 @@
     },
     {
       "name": "report_update_block",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -5314,7 +5296,6 @@
     },
     {
       "name": "report_update_dashboard",
-      "introducedInCapabilityPolicyVersion": 5,
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
@@ -5349,7 +5330,6 @@
     },
     {
       "name": "submit_feedback",
-      "introducedInCapabilityPolicyVersion": 1,
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
