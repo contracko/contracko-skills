@@ -212,8 +212,8 @@ class ReleaseArtifactTests(unittest.TestCase):
                 "Changing notifications on a custom event advances that event's version",
             ),
             "reviewing-ai-analysis.md": (
-                "explain that write and get approval before calling it",
-                "a person approves each finding in Contracko",
+                'Use the read-only `clm_get_job` with `kind: "reprocess"`',
+                "A person approves each finding in Contracko",
                 "Use `exact` when external query transfer is not authorised",
             ),
             "organising-the-workspace.md": (
@@ -250,7 +250,7 @@ class ReleaseArtifactTests(unittest.TestCase):
         names = {tool["name"] for tool in catalog["tools"]}
         call_only = {tool["name"] for tool in catalog["tools"] if tool.get("callOnly")}
         self.assertEqual(call_only, {"clm_bulk_update_contracts"})
-        self.assertEqual(len(names - call_only), 66)
+        self.assertEqual(len(names - call_only), 64)
         tool_name_pattern = re.compile(r"`((?:clm|report|parser|auth)_[a-z0-9_]+|submit_feedback)`")
         for root in (ROOT / "skills/contracko", ROOT / "packaging/chatgpt/skills/contracko"):
             for path in sorted(root.rglob("*.md")):
