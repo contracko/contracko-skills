@@ -12,8 +12,15 @@ Set `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`, turn off Code Mode, and keep featur
 Pick exactly one path for a job; never combine two:
 
 - **Task:** When the client supports Tasks and an import, re-read, type generation, or type re-read returns a Task, let the client deliver the Task result. Do not also poll.
-- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.
-- **Poll:** Only when neither Tasks nor Events is available, poll the matching status tool: `clm_get_import_status` for imports and upload sessions (snapshot by default; `wait: true` blocks at most 25 seconds, only after confirming receipt), `clm_get_type_generation` for type generation, or `clm_get_contract_reprocess_run` / `clm_get_contract_type_reread` for re-reads (noting their write annotations and approval rules). While still reading, report elapsed time (and `N of M` for batches) and honour `pollAfterMs` before checking again.
+- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only. After one arrives, read job details with `clm_get_job` or contract details with `clm_get_contract`.
+- **Poll:** When neither Tasks nor a relevant event is available, use the read-only `clm_get_job` with the matching kind and IDs below. While processing continues, report elapsed time and batch progress (`N of M`), and honour `pollAfterMs` before checking again.
+
+| `kind` | Arguments |
+| --- | --- |
+| `import` | Pass `processing.jobId` as `jobId`, or pass `uploadSessionId` for a browser upload. Use an immediate snapshot by default. After confirming receipt, you can pass `wait: true` to wait up to 25 seconds. |
+| `type_generation` | Pass the returned `id` as `jobId`. |
+| `reprocess` | Pass `run.runId` as `jobId` and include `contractId`. |
+| `type_reread` | Pass `batch.batchId` as `jobId` and include `contractTypeId`. |
 
 ## Notice-deadline triggers
 

@@ -15,13 +15,14 @@ Decide how bytes reach Contracko before calling any upload tool:
 | Client or environment | Path | Notes |
 |---|---|---|
 | Claude chat (web, desktop, Cowork, mobile) | Use `clm_create_upload_url` for a sandbox PUT when egress to the upload host is allowed. Otherwise use a signed-in upload link from `clm_create_upload_session`. | Ask permission before reading or uploading sandbox files. On blocked or unknown egress, name the setting once (Individual: **Settings → Capabilities → Create and edit files → Use the internet while making files**; Team/Enterprise: add upload host or `*.contracko.com` to code execution allowed domains). Stop on egress 403. |
-| ChatGPT only, with attachments | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
+| Native file upload with attachments | `clm_upload_contract_files` | Use when the client supports native uploads and supplies a SHA-256 digest for each file. Let the client handle file transfer. If unavailable, use another supported path. |
+| ChatGPT attachments with short-lived URLs | `clm_import_files` | If the connector cannot pass attachments, use `clm_create_upload_session`. |
 | Shell with network (Claude Code, Codex CLI, Cursor CLI) | Prepared PUT via `clm_create_upload_url`, then `clm_import_contracts` | Restrict egress to the upload host (Codex CLI: `sandbox_workspace_write.network_access = true`). Cursor web attachments cap at 4 MB; use upload link above that. |
 | Reachable signed HTTPS URL | `clm_import_contracts` (`kind: "remote"`) | Never publish a contract to a public URL; use a signed link from the user's store. |
 | No network, tiny file | `clm_import_contracts` (`kind: "inline"`) | Base64 adds ~1.4x context tokens (practical limit tens of KB). |
 | Bytes cannot be sent | `clm_create_upload_session` | Give the user `uploadPageUrl` to upload signed in within an hour. |
 
-Across MCP clients, prefer the prepared upload URL with sandbox PUT or the signed-in upload link wherever supported. Use `clm_show_upload_widget` only when neither path can be used and the client supports `io.modelcontextprotocol/ui`.
+When the client can upload attachments natively, use that path for up to 10 PDF, DOCX, TXT, or RTF files of up to 50 MiB each. Otherwise prefer the prepared upload URL with sandbox PUT or the signed-in upload link wherever supported. Use `clm_show_upload_widget` only when neither of those paths can be used and the client supports `io.modelcontextprotocol/ui`.
 
 Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 
@@ -49,7 +50,7 @@ If a document is already linked to a visible contract, tell the user which contr
 ## After intake is accepted
 
 1. **Confirm receipt first.** Before any status check or wait, tell the user Contracko received their contract(s), how many, and is reading them now (even for upload links); longer contracts take a little while, do not promise a duration. If the call returned a Task, report receipt without stating the accepted count and let the client deliver the Task result.
-2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_import_status` with `processing.jobId` or `uploadSessionId`). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.
+2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_job` with `kind: "import"` and the job or upload session ID). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.
 3. **List existing notifications:** once filed, call `clm_get_contract` with `include: ["events"]` and name notifications already added (including workspace defaults). Never propose notifications while still reading.
 
 Acceptance is not completed extraction. Related classification does not attach a document to another contract or search for a parent.

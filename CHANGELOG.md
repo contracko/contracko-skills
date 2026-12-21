@@ -4,6 +4,12 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+## 1.4.0, 2026-12-21
+
+- Use the read-only `clm_get_job` to check imports, type generation, document re-reads, and type re-reads.
+- Import conversation attachments directly from clients that support native file uploads.
+- Download original documents or preview PDFs in compatible clients, with a short-lived link for other clients.
+
 ## 1.3.1, 2026-12-20
 
 - Re-released as `1.3.1` to publish a fresh `@contracko/mcp` package after the previous staged `1.3.0` release could not be restaged; no tool or skill behavior changes.

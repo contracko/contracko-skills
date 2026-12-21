@@ -20,7 +20,6 @@ def refresh(source, revision):
         "tools": [
             {"name": tool["name"],
              **({"callOnly": True} if tool.get("callOnly") else {}),
-             "introducedInCapabilityPolicyVersion": tool["introducedInCapabilityPolicyVersion"],
              "annotations": tool["annotations"],
              "effect": tool["effect"],
              "inputSchema": tool["inputSchema"]}

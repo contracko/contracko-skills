@@ -6,7 +6,7 @@ Import a few real contracts first so Contracko's extraction shows what native fi
 
 - Prefer native dates, parties, and values over duplicate custom fields; use `select` or `multi_select` for known option sets.
 - `clm_update_contract_type` replaces the full `fields` set when supplied: include every field to keep. List before creating to avoid duplicate-name 409 conflicts.
-- **Type generation and batch re-reads:** use `clm_start_type_generation` to derive a type from a prepared example (`clm_create_upload_url`, `purpose: "type_generation"`) or saved document, poll with `clm_get_type_generation`, and expand matched types with `clm_expand_type_generation`. After type edits, use `clm_reread_contract_type` (or `clm_reprocess_contract_document` with `readMode: "custom_fields_only"`) to extract new fields on existing contracts; each contract counts as one AI extraction and changes save only after human approval.
+- **Type generation and batch re-reads:** use `clm_start_type_generation` to derive a type from a prepared example (`clm_create_upload_url`, `purpose: "type_generation"`) or saved document, then expand matched types with `clm_expand_type_generation`. After type edits, use `clm_reread_contract_type` (or `clm_reprocess_contract_document` with `readMode: "custom_fields_only"`) to extract new fields on existing contracts. Each contract counts as one AI extraction, and changes save only after human approval. See [events](events.md) for waiting on generation and re-read jobs.
 
 ## Parties
 
