@@ -565,12 +565,12 @@ class ReleaseArtifactTests(unittest.TestCase):
         allowlist = {
             "skills/contracko/references/events.md": {
                 "A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.",
-                "- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only; after one arrives, read details with `clm_get_import_status` or `clm_get_contract`.",
+                "- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only. After one arrives, read job details with `clm_get_job` or contract details with `clm_get_contract`.",
                 "## Subscriptions",
                 "Webhook subscriptions last up to seven days (refresh before lapse); polling and streaming stay active for the session. Delivery includes only contracts the connection can read.",
             },
             "skills/contracko/references/importing-contracts.md": {
-                "2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_import_status` with `processing.jobId` or `uploadSessionId`). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.",
+                "2. **Wait via one path only:** follow [events](events.md) (Task, subscribe, or poll `clm_get_job` with `kind: \"import\"` and the job or upload session ID). Hold the success message until documents are actually filed, then read each `intakeOutcome` and summarize extracted fields in the same conversation.",
             },
             "skills/contracko/references/notifications.md": {
                 "- A client that supports [Events](events.md) can subscribe to `contract.event.upcoming` and `contract.notification.sent` instead of polling dates.",
