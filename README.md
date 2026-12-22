@@ -1,5 +1,7 @@
 # Contracko skills
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-contracko-contracko-skills-d65fb502/badge.svg)](https://www.tensorblock.co/mcp/servers/github-contracko-contracko-skills-d65fb502)
+
 **AI contract management MCP server by Contracko.** Manage your business contracts with Claude, ChatGPT, Codex, Gemini, Copilot, Cursor, Grok, and other AI tools.
 
 [Contracko](https://contracko.com) is AI contract management software, a contract lifecycle management (CLM) workspace for PDFs and Word files with dates, values, parties, and AI analysis on top. This plugin connects Claude and other assistants to that workspace so they can:
