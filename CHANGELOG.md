@@ -4,6 +4,8 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
+- Install the Contracko skill and MCP connection together in Google Antigravity.
+
 ## 1.4.0, 2026-12-21
 
 - Use the read-only `clm_get_job` to check imports, type generation, document re-reads, and type re-reads.

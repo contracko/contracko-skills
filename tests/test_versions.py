@@ -14,6 +14,7 @@ PUBLIC_VERSION_FIELDS = (
     (".claude-plugin/marketplace.json", ("plugins", 0, "version")),
     (".agents/plugins/marketplace.json", ("plugins", 0, "version")),
     (".codex-plugin/plugin.json", ("version",)),
+    (".antigravity-plugin/plugin.json", ("version",)),
     (".cursor-plugin/plugin.json", ("version",)),
     (".github/plugin/marketplace.json", ("plugins", 0, "version")),
     ("gemini-extension.json", ("version",)),
@@ -33,7 +34,7 @@ class PublicVersionTests(unittest.TestCase):
         return subprocess.run(command, capture_output=True, text=True)
 
     def fixture(self, root):
-        for directory in ("packaging", "packages", ".claude-plugin", ".codex-plugin", ".cursor-plugin", ".agents", ".github/plugin"):
+        for directory in ("packaging", "packages", ".claude-plugin", ".codex-plugin", ".cursor-plugin", ".antigravity-plugin", ".agents", ".github/plugin"):
             shutil.copytree(ROOT / directory, root / directory)
         for path in ROOT.glob("*.json"):
             shutil.copyfile(path, root / path.name)

@@ -71,6 +71,14 @@ If the parent check fails or the remote rejects the push, prepare and review a n
 
 [Release CI](.github/workflows/release.yml) checks the version against the `vX.Y.Z` tag, builds from the tagged commit and attaches `dist/*.zip` to the GitHub release. It stages `@contracko/mcp` on npm using trusted publishing; a maintainer completes publication with `npm stage approve` and two-factor authentication.
 
+## Google Antigravity
+
+Antigravity installs directly from the repository. Keep the version in `.antigravity-plugin/plugin.json` in sync with `packaging/manifest.json`. The plugin loads `skills/` and `mcp_config.json` from the repository root. Validate the checkout with `agy plugin validate --json` before release.
+
+```bash
+agy plugin install https://github.com/contracko/contracko-skills
+```
+
 ## Public installation links
 
 - [Claude connector](https://claude.ai/directory/connectors/contracko)
