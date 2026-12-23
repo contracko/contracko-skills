@@ -23,6 +23,8 @@ Use `submit_feedback` only when the user explicitly asks to report a problem to 
 
 - Setup and consent: [README](https://github.com/contracko/contracko-skills#install). Consent belongs to the user. Never automate sign-in or ask for credentials in chat; in a non-interactive session, report browser sign-in as blocked. Connecting imports nothing.
 - Call `auth_validate` first. `status: "ok"` proves the credential, not Contract Management access: inspect returned scopes and access refusals.
+- `contracts.real === 0`: invite first real import (PDF/DOCX or upload link, per `gettingStarted.paths`); Contracko extracts parties, dates, renewal/notice deadlines, terms.
+- No `contract:write`, and empty workspace or upload/manage request: say it's read-only; reconnect with write access (API key: admin adds it).
 - Call `clm_search_tools` when unsure which tool fits, before a multi-step job, or for a first contract. It searches only this connection's listed tools, so an empty result does not prove a capability is missing.
 
 ```json mcp:clm_search_tools
