@@ -17,6 +17,7 @@ REQUIRED = (
     "packages/agent-plugin/plugin.json",
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
+    ".antigravity-plugin/plugin.json",
     ".cursor-plugin/plugin.json",
     "gemini-extension.json",
     "server.json",
@@ -25,7 +26,7 @@ REQUIRED = (
 )
 PUBLIC_DIRECTORIES = (
     "packaging", "packages/agent-plugin", ".claude-plugin", ".codex-plugin",
-    ".cursor-plugin", ".agents/plugins", ".github/plugin",
+    ".antigravity-plugin", ".cursor-plugin", ".agents/plugins", ".github/plugin",
 )
 
 

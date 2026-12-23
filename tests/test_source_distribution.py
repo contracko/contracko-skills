@@ -58,6 +58,7 @@ class SourceDistributionTests(unittest.TestCase):
 
     def test_repo_plugins_load_the_canonical_skill_and_mcp(self):
         descriptors = {
+            ".antigravity-plugin/plugin.json": {"displayName": "Contracko", "logo": "assets/logo.svg"},
             ".claude-plugin/plugin.json": {"skills": [SKILL], "icon": "./assets/icon.png"},
             ".cursor-plugin/plugin.json": {"skills": [SKILL], "mcpServers": "./mcp.json"},
             ".codex-plugin/plugin.json": {"skills": "./skills/"},
@@ -75,6 +76,24 @@ class SourceDistributionTests(unittest.TestCase):
             self.assertEqual([(plugin["name"], plugin["source"]) for plugin in plugins], [("contracko", "./")])
         for path in (".mcp.json", "mcp.json"):
             self.assertEqual(load(path)["mcpServers"]["contracko"], {"type": "http", "url": MCP})
+
+    def test_antigravity_plugin(self):
+        manifest = load(".antigravity-plugin/plugin.json")
+        self.assertTrue((ROOT / manifest["logo"]).is_file())
+        self.assertTrue(120 <= len(manifest["description"]) <= 160)
+        self.assertTrue(1 <= len(manifest["suggestedPrompts"]) <= 3)
+        self.assertEqual(manifest["keywords"], load(".cursor-plugin/plugin.json")["keywords"])
+        self.assertEqual(load("mcp_config.json"), {"mcpServers": {"contracko": {"serverUrl": MCP}}})
+
+    def test_antigravity_skill_frontmatter(self):
+        for path in (ROOT / "skills").glob("*/SKILL.md"):
+            with self.subTest(path=path):
+                start, header, _ = path.read_text(encoding="utf-8").split("---\n", 2)
+                self.assertEqual(start, "")
+                fields = dict(re.findall(r"^(name|description):[ \t]*(.*)$", header, re.MULTILINE))
+                self.assertEqual(fields["name"].strip("'\""), path.parent.name)
+                description = fields["description"].strip().strip("'\"").strip()
+                self.assertTrue(1 <= len(description) <= 1024)
 
     def test_chatgpt_template_resolves_packaged_assets_and_mcp(self):
         listing = load("packaging/directory-listings.json")["chatgpt"]

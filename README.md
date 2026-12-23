@@ -218,6 +218,17 @@ Follow the [sign-in and consent steps](#install).
 </details>
 
 <details>
+<summary><strong>Google Antigravity</strong></summary>
+
+```bash
+agy plugin install https://github.com/contracko/contracko-skills
+```
+
+Follow the [sign-in and consent steps](#install).
+
+</details>
+
+<details>
 <summary><strong>Gemini CLI</strong></summary>
 
 ```bash

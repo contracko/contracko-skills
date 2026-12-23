@@ -1,0 +1,44 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "contracko",
+  "displayName": "Contracko",
+  "version": "1.4.0",
+  "description": "Search your Contracko contracts, review key terms, extract contract data, and set reminders for renewals and notice deadlines.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Which contracts renew in the next 90 days?",
+    "Summarize the termination terms in this agreement.",
+    "Find contracts with notice deadlines this month."
+  ],
+  "author": {
+    "name": "Contracko",
+    "url": "https://contracko.com"
+  },
+  "homepage": "https://contracko.com/docs/mcp-server",
+  "repository": "https://github.com/contracko/contracko-skills",
+  "license": "MIT",
+  "keywords": [
+    "contracko",
+    "clm",
+    "contract lifecycle management",
+    "contract management software",
+    "contract management",
+    "contracts",
+    "ai contract management",
+    "contract repository",
+    "contract reminder software",
+    "contract renewal reminders",
+    "contract expiration tracking",
+    "ai contract review",
+    "ai contract analysis",
+    "contract data extraction",
+    "contract review",
+    "contract analysis",
+    "obligation tracking",
+    "renewal tracking",
+    "notice deadlines",
+    "legal",
+    "compliance",
+    "procurement"
+  ]
+}
