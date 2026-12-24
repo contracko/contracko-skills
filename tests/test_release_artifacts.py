@@ -250,7 +250,7 @@ class ReleaseArtifactTests(unittest.TestCase):
         names = {tool["name"] for tool in catalog["tools"]}
         call_only = {tool["name"] for tool in catalog["tools"] if tool.get("callOnly")}
         self.assertEqual(call_only, {"clm_bulk_update_contracts"})
-        self.assertEqual(len(names - call_only), 64)
+        self.assertEqual(len(names - call_only), 65)
         tool_name_pattern = re.compile(r"`((?:clm|report|parser|auth)_[a-z0-9_]+|submit_feedback)`")
         for root in (ROOT / "skills/contracko", ROOT / "packaging/chatgpt/skills/contracko"):
             for path in sorted(root.rglob("*.md")):

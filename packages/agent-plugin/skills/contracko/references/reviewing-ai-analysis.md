@@ -2,6 +2,10 @@
 
 Read analysis and metadata together via `clm_get_contract` with `include: ["analysis"]`.
 
+## Contract types
+
+Find pending types with `clm_list_contract_types` and `reviewStatus: "pending-review"`. Recommend the app for review. To confirm, edit or replace a type, follow [organising the workspace](organising-the-workspace.md).
+
 ## Pending-review and re-reads
 
 - `entityStatus: "pending-review"` marks an unconfirmed extraction. Where a number decides something, state whether it is unreviewed; never present an unreviewed extracted value as confirmed fact.

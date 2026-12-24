@@ -2,6 +2,8 @@
 
 ## Filter first, then page
 
+Use `reviewStatus: "pending-review"` on `clm_list_contracts` to find contracts awaiting review.
+
 - Narrow `clm_list_contracts` with the tightest supported server filters first, then follow `nextCursor` until `null` with unchanged filters (`limit` may vary; never edit cursors).
 - All supplied filters combine with AND. `query` is a literal substring match on title and counterparty name, not semantic search.
 - For unsupported local filters (value, currency, null-presence, custom fields), page the entire server-filtered set before filtering locally. Never use a date window to find missing dates because null dates are excluded.

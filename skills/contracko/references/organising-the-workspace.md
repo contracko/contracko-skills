@@ -5,8 +5,13 @@
 Import a few real contracts first so Contracko's extraction shows what native fields already cover. Inspect `clm_list_contract_types` and `clm_list_parties` before proposing new types, fields, or parties. Propose the field list and wait for confirmation before creating or changing it.
 
 - Prefer native dates, parties, and values over duplicate custom fields; use `select` or `multi_select` for known option sets.
-- `clm_update_contract_type` replaces the full `fields` set when supplied: include every field to keep. List before creating to avoid duplicate-name 409 conflicts.
-- **Type generation and batch re-reads:** use `clm_start_type_generation` to derive a type from a prepared example (`clm_create_upload_url`, `purpose: "type_generation"`) or saved document, then expand matched types with `clm_expand_type_generation`. After type edits, use `clm_reread_contract_type` (or `clm_reprocess_contract_document` with `readMode: "custom_fields_only"`) to extract new fields on existing contracts. Each contract counts as one AI extraction, and changes save only after human approval. See [events](events.md) for waiting on generation and re-read jobs.
+## Review contract types
+
+- Prefer review in the app. Use `clm_list_contract_types` with `reviewStatus: "pending-review"`. Read a type with `clm_get_contract_type` and `include: ["suggestions"]` for open expansions and run IDs.
+- Send its `updatedAt` as `expectedUpdatedAt` to `clm_update_contract_type`. Edits leave review open. Supply every field to keep if sending `fields`. Confirm with `reviewStatus: "active"` after approval.
+- To use an existing type instead, call `clm_replace_contract_type`. Explain which contracts move, which values disappear and which type is deleted. This cannot be undone. A person must approve the preview in the form. If unavailable, use the app link.
+- Generate from an example with `clm_start_type_generation`. Add selected proposals with `clm_expand_type_generation`. See [events](events.md) for job progress.
+- After editing, expanding or replacing, check `impact.reprocessingRecommended`. If true, offer `clm_reread_contract_type` with the suggested keys. For replacement, pass only the moved `contractIds`. Each contract uses one AI extraction. Wait for a yes. Saving findings needs separate approval.
 
 ## Parties
 
