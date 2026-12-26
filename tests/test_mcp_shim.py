@@ -67,24 +67,31 @@ class McpShimTests(unittest.TestCase):
             self.assertEqual(re.findall(r"@contracko/mcp@(\d+\.\d+\.\d+)(?![\w.+-])", text), [published] * count)
         self.assertIn(MCP_URL, docs)
 
-    def test_lockfile_pins_patched_proxy_addr_and_qs(self) -> None:
+    def test_lockfile_pins_patched_runtime_dependencies(self) -> None:
         package = json.loads((PACKAGE_DIR / "package.json").read_text())
         self.assertEqual(package["overrides"]["proxy-addr"], "2.0.8")
-        self.assertEqual(package["overrides"]["qs"], "6.16.0")
+        self.assertEqual(package["overrides"]["body-parser"], "1.20.9")
+        self.assertEqual(package["overrides"]["qs"], "6.16.3")
+        self.assertEqual(package["overrides"]["undici"], "7.30.5")
 
         lock = json.loads((PACKAGE_DIR / "package-lock.json").read_text())
         packages = lock["packages"]
-        proxy = packages["node_modules/proxy-addr"]["version"]
-        self.assertGreaterEqual(tuple(int(part) for part in proxy.split(".")), (2, 0, 8))
-
-        qs_versions = [
-            entry["version"]
-            for name, entry in packages.items()
-            if name == "node_modules/qs" or name.endswith("/node_modules/qs")
-        ]
-        self.assertTrue(qs_versions)
-        for version in qs_versions:
-            self.assertGreaterEqual(tuple(int(part) for part in version.split(".")), (6, 16, 0))
+        for name, floor in (
+            ("proxy-addr", (2, 0, 8)),
+            ("body-parser", (1, 20, 9)),
+            ("qs", (6, 16, 1)),
+            ("undici", (7, 30, 1)),
+        ):
+            versions = [
+                entry["version"]
+                for key, entry in packages.items()
+                if key == f"node_modules/{name}" or key.endswith(f"/node_modules/{name}")
+            ]
+            self.assertTrue(versions, name)
+            for version in versions:
+                self.assertGreaterEqual(
+                    tuple(int(part) for part in version.split(".")), floor, f"{name} {version}"
+                )
 
 
 if __name__ == "__main__":
