@@ -5,6 +5,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 ## Unreleased
 
 - Install the Contracko skill and MCP connection together in Google Antigravity.
+- Approve sensitive changes in a form, or in chat when your client has no forms. Choose which findings and contract updates to apply.
 
 ## 1.4.0, 2026-12-21
 

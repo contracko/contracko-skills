@@ -31,7 +31,7 @@ Use `submit_feedback` only when the user explicitly asks to report a problem to 
 { "query": "Add my first contract", "toolset": "imports" }
 ```
 - Never invent tools, arguments, or IDs. For unsupported work, say so and name the app step.
-- `clm_*` manages the contract register without Parser credits. `parser_*` is separate bulk processing that spends Parser credits: use it only when asked, never as a fallback for missing CLM access, and confirm the preflight estimate before starting a job.
+- `clm_*` manages the contract register without Parser credits. `parser_*` is separate bulk processing that spends Parser credits: use it only when asked, never as a fallback for missing CLM access, and state the preflight estimate before starting a job.
 
 ## Read results
 
@@ -43,9 +43,9 @@ Use `submit_feedback` only when the user explicitly asks to report a problem to 
 
 ## Write
 
-- Before a bulk change, a change that sends email, or anything irreversible: state the workspace from `auth_validate`, the count, and what changes, then wait. Always obtain human approval for irreversible actions.
+- Before a bulk change, a change that sends email, or anything irreversible: state the workspace from `auth_validate`, the count, and what changes, then get human approval. Tools with an `approved` input ask for it themselves; follow [approvals](references/approvals.md).
 - A read scope does not guarantee read-only effects; follow each tool's annotations.
-- Contracts cannot be deleted through MCP; a wrong import must be cleaned up in the app (changing `reviewStatus` to `"archived"` via `clm_update_contract` hides a contract without deleting it).
+- Contracts cannot be deleted through MCP; clean up wrong imports in the app (`clm_update_contract` with `reviewStatus: "archived"` hides a contract without deleting it).
 
 ## Billing
 

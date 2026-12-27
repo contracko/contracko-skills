@@ -39,7 +39,7 @@ Bucket paged results in this order (drop empty buckets), ranking inside each buc
 - Call `report_get_schema` for block templates and field capabilities, then validate with `report_preview_block` before `report_create_dashboard`, `report_add_block`, or `report_update_block`.
 - To copy a saved dashboard, call `report_create_dashboard` with a `title` and `copyFromDashboardId`. Omit `blocks` when copying.
 - Read dashboard blocks, live data, sharing grants, and eligible recipients together via `report_get_dashboard` (`include: ["data", "sharing", "principals"]`).
-- Deletion is two-step (`report_propose_dashboard_deletion` then `report_delete_dashboard` with approval). Sharing replacement (`report_set_sharing`) and block removal (`report_remove_block`) are irreversible and require explicit approval.
+- Deletion is two-step (`report_propose_dashboard_deletion`, then `report_delete_dashboard` with its `expectedRevision`). Deletion and block removal (`report_remove_block`) are irreversible and ask for approval themselves. Sharing replacement (`report_set_sharing`) is irreversible and does not: get explicit approval in chat first.
 
 ## Compare proposals and versions
 

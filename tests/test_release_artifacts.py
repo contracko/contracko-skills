@@ -166,7 +166,7 @@ class ReleaseArtifactTests(unittest.TestCase):
         references = {
             "importing-contracts.md", "notifications.md",
             "reviewing-ai-analysis.md", "portfolio-review.md",
-            "organising-the-workspace.md", "new-agreement.md", "events.md",
+            "organising-the-workspace.md", "new-agreement.md", "events.md", "approvals.md",
         }
         self.assertEqual({path.name for path in (skill_root / "references").iterdir()}, references)
         for name in references:
@@ -210,6 +210,11 @@ class ReleaseArtifactTests(unittest.TestCase):
             "notifications.md": (
                 "say who will be emailed and when", "`expectedUpdatedAt`",
                 "Changing notifications on a custom event advances that event's version",
+            ),
+            "approvals.md": (
+                "Only after an explicit yes",
+                "Never use `approved: true` to get around it",
+                "only checked items apply",
             ),
             "reviewing-ai-analysis.md": (
                 'Use the read-only `clm_get_job` with `kind: "reprocess"`',

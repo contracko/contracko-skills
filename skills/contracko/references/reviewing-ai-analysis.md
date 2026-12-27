@@ -10,7 +10,7 @@ Find pending types with `clm_list_contract_types` and `reviewStatus: "pending-re
 
 - `entityStatus: "pending-review"` marks an unconfirmed extraction. Where a number decides something, state whether it is unreviewed; never present an unreviewed extracted value as confirmed fact.
 - List completed re-reads read-only with `clm_list_contract_reconciliations`.
-- Use the read-only `clm_get_job` with `kind: "reprocess"` to view the result of a re-read. A person approves each finding in Contracko or via interactive approval on `clm_apply_contract_reconciliation`.
+- Use the read-only `clm_get_job` with `kind: "reprocess"` to view the result of a re-read. A person approves each finding in Contracko or through `clm_apply_contract_reconciliation`. Pass the review's fingerprint as `expectedContractFingerprint`. Omit `selectedProposalIds` to offer all pending findings in a form. See [approvals](approvals.md).
 
 ## Risk and liability
 
