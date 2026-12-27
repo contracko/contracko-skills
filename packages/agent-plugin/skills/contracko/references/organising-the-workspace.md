@@ -8,10 +8,10 @@ Import a few real contracts first so Contracko's extraction shows what native fi
 ## Review contract types
 
 - Prefer review in the app. Use `clm_list_contract_types` with `reviewStatus: "pending-review"`. Read a type with `clm_get_contract_type` and `include: ["suggestions"]` for open expansions and run IDs.
-- Send its `updatedAt` as `expectedUpdatedAt` to `clm_update_contract_type`. Edits leave review open. Supply every field to keep if sending `fields`. Confirm with `reviewStatus: "active"` after approval.
-- To use an existing type instead, call `clm_replace_contract_type`. Explain which contracts move, which values disappear and which type is deleted. This cannot be undone. A person must approve the preview in the form. If unavailable, use the app link.
+- Send its `updatedAt` as `expectedUpdatedAt` to `clm_update_contract_type`. Edits leave review open. Supply every field to keep if sending `fields`. Confirm with `reviewStatus: "active"`.
+- To use an existing type instead, call `clm_replace_contract_type`. Explain which contracts move, which values disappear and which type is deleted. This cannot be undone. The tool shows a preview and asks for [approval](approvals.md).
 - Generate from an example with `clm_start_type_generation`. Add selected proposals with `clm_expand_type_generation`. See [events](events.md) for job progress.
-- After editing, expanding or replacing, check `impact.reprocessingRecommended`. If true, offer `clm_reread_contract_type` with the suggested keys. For replacement, pass only the moved `contractIds`. Each contract uses one AI extraction. Wait for a yes. Saving findings needs separate approval.
+- After editing, expanding or replacing, check `impact.reprocessingRecommended`. If true, explain why and that each contract uses one AI extraction, then call `clm_reread_contract_type` with the suggested keys; its approval step is the offer. For replacement, pass only the moved `contractIds`. Saving findings needs separate approval.
 
 ## Parties
 
