@@ -19,7 +19,7 @@ Approval covers one call. A form expires within ten minutes.
 
 Review findings and updates to several contracts show a checkbox for each item. Nothing is preselected, and only checked items apply. The contract form shows IDs, not titles, so list each title with its ID and changes in chat first.
 
-A form shows up to 25 items. For the rest, read the current state first, then make a new call without the items already applied:
+A form shows up to 25 items. For the rest, read the current state first, then send only the items not yet shown. Never resubmit items the user left unchecked.
 
-- Findings: read `clm_get_job` with `kind: "reprocess"` for the new fingerprint and remaining findings.
-- Contracts: read each remaining contract's `updatedAt` and send it as `expectedUpdatedAt`.
+- Findings: read `clm_get_job` with `kind: "reprocess"` for the new fingerprint, then pass only the IDs of findings not yet shown.
+- Contracts: read each remaining contract's `updatedAt` and send it as `expectedUpdatedAt`. If only one contract remains, get explicit approval in chat before calling `clm_update_contract`, because it saves directly. Never split a bulk update into single updates to avoid the approval step.

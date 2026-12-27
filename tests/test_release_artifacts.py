@@ -215,6 +215,8 @@ class ReleaseArtifactTests(unittest.TestCase):
                 "Only after an explicit yes",
                 "Never use `approved: true` to get around it",
                 "only checked items apply",
+                "Never resubmit items the user left unchecked",
+                "If only one contract remains, get explicit approval in chat",
             ),
             "reviewing-ai-analysis.md": (
                 'Use the read-only `clm_get_job` with `kind: "reprocess"`',
