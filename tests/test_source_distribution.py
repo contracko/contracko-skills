@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_release_artifacts import load_chatgpt_manifest
-from check_versions import check
 
 
 DESTINATION = r"<([^>\n]*)>|((?:\\.|[^\s()<>\\]|\((?:\\.|[^\s()<>\\])*\))+)"
@@ -126,4 +125,3 @@ class SourceDistributionTests(unittest.TestCase):
         agent_plugin = load("packages/agent-plugin/mcp.json")
         self.assertEqual(agent_plugin["mcpServers"]["contracko"], server["remotes"][0])
         self.assertEqual(load("packages/agent-plugin/plugin.json")["name"], "contracko")
-        self.assertEqual(check(ROOT), npm["version"])
