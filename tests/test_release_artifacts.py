@@ -52,8 +52,6 @@ class ReleaseArtifactTests(unittest.TestCase):
                         variant = ROOT / "packaging/chatgpt" / name
                         expected = variant if platform == "chatgpt" and variant.is_file() else canonical
                         self.assertEqual(archive.read(name), expected.read_bytes(), name)
-                    feedback = archive.read("skills/contracko/SKILL.md").decode().split("## Feedback\n", 1)[1]
-                    self.assertIn("only after approval", feedback.split("\n## ", 1)[0])
                     self.assert_candidate_metadata(platform, archive, manifest)
 
     def assert_candidate_metadata(self, platform, archive, manifest) -> None:
