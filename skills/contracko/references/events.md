@@ -1,39 +1,31 @@
 # Events
 
-A client that supports MCP Events can subscribe to Contracko events and be notified when something happens, instead of checking again and again. ChatGPT supports Events and delivers them by webhook, for example into Work chats. A client without Events support keeps using the normal status tools, and nothing changes for it.
+A client that supports MCP Events can subscribe to Contracko events instead of polling status tools. Events change how you wait, not what you tell the user.
 
-## Subscribe or poll
+## Claude Code
 
-- **Subscribe** for work that takes a while or lands later: an import or AI extraction finishing, an upcoming contract date, a reminder being sent.
-- **Poll** only when the client cannot subscribe: check once with the status tools, following [after intake is accepted](importing-contracts.md#after-intake-is-accepted).
-- **Never do both** for the same work.
-- An event carries identifiers and status only. After one arrives, read the details with the normal tools, such as `clm_get_contract` or `clm_get_import_status`.
+Use Claude Code CLI v2.1.345 or later. Register Contracko as an HTTP MCP server with `claude mcp add --transport http` or `.mcp.json`. The `claude.ai` connector does not support Events in the CLI.
+Set `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`, turn off Code Mode, and keep feature-flag fetching enabled.
 
-## Current events
+## One waiting mechanism per job
 
-| Event | Fires when |
-|---|---|
-| `contract.import.progress` | an import moves forward |
-| `contract.import.completed` | an import finishes |
-| `contract.import.failed` | an import fails |
-| `contract.extraction.completed` | AI extraction on a contract finishes |
-| `contract.extraction.failed` | AI extraction on a contract fails |
-| `contract.event.upcoming` | a contract date is coming up |
-| `contract.notification.sent` | a reminder notification was sent |
-| `contract.notice_deadline.approaching` | a contract's notice deadline is a chosen number of days away |
+Pick exactly one path for a job; never combine two:
 
-More long-running tasks will gain events. Do not promise which or when.
+- **Task:** When the client supports Tasks and an import, re-read, type generation, or type re-read returns a Task, let the client deliver the Task result. Do not also poll.
+- **Subscribe:** When the client supports Events, subscribe to the relevant completion or alert events (`contract.import.completed`, `contract.import.failed`, `contract.extraction.completed`, `contract.extraction.failed`, `contract.event.upcoming`, `contract.notification.sent`, `contract.notice_deadline.approaching`). Events carry IDs and status only. After one arrives, read job details with `clm_get_job` or contract details with `clm_get_contract`.
+- **Poll:** When neither Tasks nor a relevant event is available, use the read-only `clm_get_job` with the matching kind and IDs below. While processing continues, report elapsed time and batch progress (`N of M`), and honour `pollAfterMs` before checking again.
 
-## Notice deadlines
+| `kind` | Arguments |
+| --- | --- |
+| `import` | Pass `processing.jobId` as `jobId`, or pass `uploadSessionId` for a browser upload. Use an immediate snapshot by default. After confirming receipt, you can pass `wait: true` to wait up to 25 seconds. |
+| `type_generation` | Pass the returned `id` as `jobId`. |
+| `reprocess` | Pass `run.runId` as `jobId` and include `contractId`. |
+| `type_reread` | Pass `batch.batchId` as `jobId` and include `contractTypeId`. |
 
-Use `contract.notice_deadline.approaching` to start work before a notice deadline, for example to prepare a renewal review. Set `daysAhead` to a whole number from 0 to 365; 0 fires on the deadline date. Add `folderId` to watch one folder, or leave it out to watch every contract the connection can read. The event fires once per contract and deadline and does not depend on the workspace's email reminders. After it arrives, read the contract with `clm_get_contract` before acting.
+## Notice-deadline triggers
 
-## Tasks
-
-When the client supports Tasks, imports, document re-extraction, contract type generation, contract type re-reads and other long-running jobs can return a Task. Let the client deliver the Task result. Do not also check the status tool for the same work.
+Use `contract.notice_deadline.approaching` to start work ahead of a notice deadline (`daysAhead` 0 to 365; optional `folderId` to scope to one folder). It fires once per contract and deadline independently of workspace email notifications. Read the contract with `clm_get_contract` before acting.
 
 ## Subscriptions
 
-A subscription lasts up to seven days. Refresh it before it lapses if the work needs to run longer. Delivery only includes what the connection can read: events for contracts outside its access are not sent.
-
-For the first message to the user after intake, and for reminders, follow [importing contracts](importing-contracts.md#after-intake-is-accepted) and [notifications](notifications.md). Events change how you wait, not what you tell the user.
+Webhook subscriptions last up to seven days (refresh before lapse); polling and streaming stay active for the session. Delivery includes only contracts the connection can read.
