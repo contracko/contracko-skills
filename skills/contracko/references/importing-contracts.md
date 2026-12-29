@@ -41,9 +41,11 @@ Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 
 ## Import a child contract
 
-Confirm the parent and the access effect before calling `clm_import_contracts`. Set `contract.parentContractId` to a parent the connected member can edit. With a folder, the child follows the folder's access. Without a folder, the child follows the parent's access. With neither, the default is workspace visibility. The new child keeps its own dates and parties.
+For an import that must link a parent, use the [Contract Management API](https://contracko.com/developers/api/contract-management) when the user has authorised API access. The MCP import tools have no parent field. If only MCP is available, direct the user to the app for the parent link.
 
-Import accepts a parent whether Parent Contracts is on or off. With it off, list and detail omit `family` and the parent filter is forbidden.
+Before API ingest, confirm the parent and the access effect. In `POST /contracts/ingest`, set `contract.parentContractId` to a parent the API key's member can edit. With a folder, the child follows the folder's access. Without a folder, the child follows the parent's access. With neither, the default is workspace visibility. The new child keeps its own dates and parties.
+
+The API accepts a parent whether Parent Contracts is on or off. With it off, list and detail omit `family` and the parent filter is forbidden.
 
 ## Add documents to an existing contract
 
