@@ -12,11 +12,11 @@ Use `reviewStatus: "pending-review"` on `clm_list_contracts` to find contracts a
 
 ## Read a contract family
 
-With Parent Contracts enabled for the organisation, read `family.parent` in list rows and details. A child is a full contract with its own ID and fields. A null parent or an empty child list means there are no such relatives you can see.
+With Parent Contracts enabled for the organisation, read `family.parent` in list rows and details. A child is a full contract with its own ID and fields. A null parent or an empty child list means there are no such relatives you can see. Describe only the relatives visible to the connected member.
 
 Detail includes the first 50 visible direct children in `family.children`. If `family.hasMoreChildren` is true, call `clm_list_contracts` with that contract's ID as `parentContractId` and follow `nextCursor`, keeping the same filter. An unknown or unavailable parent returns a not-found error. With Parent Contracts off, responses omit `family` and the parent filter is forbidden.
 
-A linked child can keep its own dates and parties or follow its parent's. Use the child's returned effective dates and party names when it follows. Treat the family link alone as insufficient evidence that it follows those terms.
+A linked child can keep its own dates and parties or follow its parent's. Use the child's returned effective dates and party names when it follows. The family link alone does not show whether the child follows those terms. If followed terms are unavailable, `startDate` and `status` are null and date and status filters exclude the contract. Say “the dates are not available now,” and report that the filtered list may omit contracts whose terms are unavailable.
 
 ## Deadlines: notice and end dates
 
