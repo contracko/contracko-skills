@@ -364,11 +364,11 @@ class ShippedVendorMatrixTests(unittest.TestCase):
                 "geminiCli", "cline", "lobehub", "clawhub", "skillsSh",
             },
         )
-        self.assertEqual(listings["claude"]["version"], "1.2.10")
-        self.assertIs(listings["claude"]["appealHold"], True)
+        self.assertEqual(listings["claude"]["version"], "1.5.0")
+        self.assertIs(listings["claude"]["appealHold"], False)
         self.assertEqual(
             listings["chatgpt"]["artifact"]["sha256"],
-            "357251262cfa88c307951d0a44b3f6097fbd781194cc5f74a174f4c1d533ea61",
+            "52594cd8c7ebe6bd556ae6ab152aef0258f739f528312080e1114e35cb6871ad",
         )
         self.assertEqual(
             {field for listing in listings.values() for field in listing} & {"toolCount", "tools"},

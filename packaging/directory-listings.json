@@ -34,8 +34,8 @@
     "verification": "automated",
     "versionSource": "pinned",
     "pluginName": "contracko",
-    "version": "1.2.10",
-    "appealHold": true,
+    "version": "1.5.0",
+    "appealHold": false,
     "url": "https://claude.ai/directory/connectors/contracko"
   },
   "chatgpt": {
@@ -44,11 +44,11 @@
     "verification": "portal",
     "versionSource": "pinned",
     "pluginName": "contracko",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "listingId": "plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab",
     "artifact": {
       "name": "contracko-agent-plugin-chatgpt.zip",
-      "sha256": "357251262cfa88c307951d0a44b3f6097fbd781194cc5f74a174f4c1d533ea61"
+      "sha256": "52594cd8c7ebe6bd556ae6ab152aef0258f739f528312080e1114e35cb6871ad"
     },
     "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8e9b10f548191ab1ed190c3b0ccab"
   },
