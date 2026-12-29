@@ -10,6 +10,14 @@ Use `reviewStatus: "pending-review"` on `clm_list_contracts` to find contracts a
 - Use list row fields (including `noticeDate` and `updatedAt` as `expectedUpdatedAt`) without fetching `clm_get_contract` unless you need description, notes, notice/renewal periods, or files.
 - If the filtered set is too large to page completely, say so before answering and propose a narrower filter.
 
+## Read a contract family
+
+With Parent Contracts enabled for the organisation, read `family.parent` in list rows and details. A child is a full contract with its own ID and fields. A null parent or an empty child list means there are no such relatives you can see.
+
+Detail includes the first 50 visible direct children in `family.children`. If `family.hasMoreChildren` is true, call `clm_list_contracts` with that contract's ID as `parentContractId` and follow `nextCursor`, keeping the same filter. An unknown or unavailable parent returns a not-found error. With Parent Contracts off, responses omit `family` and the parent filter is forbidden.
+
+A linked child can keep its own dates and parties or follow its parent's. Use the child's returned effective dates and party names when it follows. Treat the family link alone as insufficient evidence that it follows those terms.
+
 ## Deadlines: notice and end dates
 
 - **Get today's date from the environment before comparing dates.** Never rely on a remembered date.

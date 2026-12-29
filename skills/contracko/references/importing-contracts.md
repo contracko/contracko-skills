@@ -39,6 +39,12 @@ Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 5. Never upload contract bytes to third-party hosts or file-sharing services.
 6. A successful PUT does not mean the contract is filed: submit `uploadReference` to `clm_import_contracts`.
 
+## Import a child contract
+
+Confirm the parent and the access effect before calling `clm_import_contracts`. Set `contract.parentContractId` to a parent the connected member can edit. With a folder, the child follows the folder's access. Without a folder, the child follows the parent's access. With neither, the default is workspace visibility. The new child keeps its own dates and parties.
+
+Import accepts a parent whether Parent Contracts is on or off. With it off, list and detail omit `family` and the parent filter is forbidden.
+
 ## Add documents to an existing contract
 
 Read the contract with `clm_get_contract` and confirm the target before calling `clm_add_contract_documents` (`intent: "related"`, `"draft"`, or at most one `"replace"`). Sources are inline bytes or a reachable signed URL, not prepared upload references. If neither works, report transfer blocked rather than importing a new contract.
