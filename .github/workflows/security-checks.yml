@@ -1,0 +1,67 @@
+name: Security checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: security-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    name: Workflow security (zizmor)
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified zizmor 1.31.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/ci-tools/zizmor
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+            --output .cache/ci-tools/zizmor.tar.gz \
+            https://github.com/zizmorcore/zizmor/releases/download/v1.31.1/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          printf '%s\n' 'd185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99  .cache/ci-tools/zizmor.tar.gz' | sha256sum --check --strict
+          tar -xzf .cache/ci-tools/zizmor.tar.gz --directory .cache/ci-tools/zizmor
+          .cache/ci-tools/zizmor/zizmor --version
+      - name: Audit workflows
+        shell: bash
+        run: .cache/ci-tools/zizmor/zizmor --offline --strict-collection --collect=all --min-severity medium --config zizmor.yml .github
+
+  gitleaks:
+    name: Secret scan (gitleaks)
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install checksum-verified gitleaks 8.30.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/ci-tools/gitleaks
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+            --output .cache/ci-tools/gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          printf '%s\n' '79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  .cache/ci-tools/gitleaks.tar.gz' | sha256sum --check --strict
+          tar -xzf .cache/ci-tools/gitleaks.tar.gz -O gitleaks > .cache/ci-tools/gitleaks/gitleaks
+          chmod +x .cache/ci-tools/gitleaks/gitleaks
+          .cache/ci-tools/gitleaks/gitleaks version
+      - name: Scan repository history for secrets
+        shell: bash
+        run: .cache/ci-tools/gitleaks/gitleaks git --redact --no-banner --log-opts=--all .
