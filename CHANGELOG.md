@@ -7,6 +7,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 - Read visible contract families, page through children, and check who can access a contract imported with a parent.
 
 ## 1.5.0, 2026-12-29
+
 - Install the Contracko skill and MCP connection together in Google Antigravity.
 - Approve sensitive changes in a form, or in chat when your client has no forms. Choose which findings and contract updates to apply.
 - Approve in chat the items a form did not show. Checked items apply, and unchecked items are not submitted again.
