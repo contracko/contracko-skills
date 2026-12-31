@@ -2,11 +2,15 @@
 
 User-facing changes to the Contracko skills and plugin packages. From 1.1.0, every public package and client manifest shares the [single version](DISTRIBUTION.md#versioning) in `packaging/manifest.json`.
 
-## Unreleased
+## 1.5.0, 2026-12-29
 
 - Read visible contract families, page through children, and check who can access a contract imported with a parent.
 - Install the Contracko skill and MCP connection together in Google Antigravity.
 - Approve sensitive changes in a form, or in chat when your client has no forms. Choose which findings and contract updates to apply.
+- Approve in chat the items a form did not show. Checked items apply, and unchecked items are not submitted again.
+- Follow the Connect result: an empty workspace is invited to import its first contract, and a connection without write access is reported as read-only.
+- Review contract types from the skill: list pending types, confirm or edit one against the version it was read, or replace a type from an approval preview that names the contracts and values it loses. Re-read the affected contracts when the change recommends it.
+- Pinned patched `undici`, `body-parser` and `qs` versions in the `@contracko/mcp` launcher dependencies.
 
 ## 1.4.0, 2026-12-21
 
