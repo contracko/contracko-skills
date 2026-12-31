@@ -17,7 +17,7 @@ Approval covers one call. A form expires within ten minutes.
 
 ## Selection forms
 
-Review findings and updates to several contracts show a checkbox for each item. Nothing is preselected, and only checked items apply. The contract form shows IDs, not titles, so list each title with its ID and changes in chat first.
+Review findings and updates to several contracts show a checkbox for each item. Nothing is preselected, and only checked items apply. The contract form names each contract and the fields that change, not the new values, so list each contract's changes in chat first.
 
 A form shows up to 25 items. For the rest, read the current state first, then send only the items not yet shown. Never resubmit items the user left unchecked.
 
