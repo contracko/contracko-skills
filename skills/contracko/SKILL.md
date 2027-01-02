@@ -76,7 +76,7 @@ Follow the returned hint first.
 
 | Job | Read |
 |---|---|
-| import, upload, attach documents, first contract | [importing contracts](references/importing-contracts.md) |
+| import, upload, attach documents, first contract, link/switch/unlink parent | [importing contracts](references/importing-contracts.md) |
 | waiting on imports, extraction, or re-reads | [events](references/events.md) |
 | contract events, email notifications, annual review | [notifications](references/notifications.md) |
 | AI analysis, document evidence, activity history, re-read review | [reviewing AI analysis](references/reviewing-ai-analysis.md) |

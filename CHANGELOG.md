@@ -2,6 +2,10 @@
 
 User-facing changes to the Contracko skills and plugin packages. From 1.1.0, every public package and client manifest shares the [single version](DISTRIBUTION.md#versioning) in `packaging/manifest.json`.
 
+## Unreleased
+
+- Read visible contract families, page through children, and link or unlink parent contracts. Choose when to follow a parent’s dates and parties or attach a supporting file as a related document.
+
 ## 1.5.0, 2026-12-29
 
 - Install the Contracko skill and MCP connection together in Google Antigravity.
