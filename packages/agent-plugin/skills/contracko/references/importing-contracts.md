@@ -39,13 +39,23 @@ Outside Claude chat, follow `ifUploadUrlUnreachable` if PUT is blocked.
 5. Never upload contract bytes to third-party hosts or file-sharing services.
 6. A successful PUT does not mean the contract is filed: submit `uploadReference` to `clm_import_contracts`.
 
-## Import a child contract
+## Choose a child contract or a related document
 
-For an import that must link a parent, use the [Contract Management API](https://contracko.com/developers/api/contract-management) when the user has authorised API access. The MCP import tools have no parent field. If only MCP is available, direct the user to the app for the parent link.
+- **Child contract** — a separate agreement that needs its own record, terms, value, events, reminders, or lifecycle. Examples include a statement of work, order form, or data processing agreement under a master agreement.
+- **Related document** — a supporting file for the same agreement without its own tracked lifecycle. Examples include a schedule, appendix, exhibit, certificate, or minor amendment. Use `clm_add_contract_documents` with `intent: "related"` or use Related documents on the contract's Documents tab. API clients can use `POST /contracts/{id}/documents` with the same intent.
 
-Before API ingest, confirm the parent and the access effect. In `POST /contracts/ingest`, set `contract.parentContractId` to a parent the API key's member can edit. With a folder, the child follows the folder's access. Without a folder, the child follows the parent's access. With neither, the default is workspace visibility. The new child keeps its own dates and parties.
+## Link a child and choose whether it follows
 
-The API accepts a parent whether Parent Contracts is on or off. With it off, list and detail omit `family` and the parent filter is forbidden.
+1. Resolve the parent to a visible contract and confirm the choice with the user. Use its UUID as `parentContractId` in `clm_import_contracts` for a new child or in `clm_update_contract` for an existing child. The corresponding API operations are `POST /contracts/imports` and `PATCH /contracts/{id}`.
+2. Creating in a folder gives the child the folder's access. Without a folder, a linked child inherits access from its parent. When Parent Contracts is on, changing or clearing an existing link requires manage access on the child. Linking requires view access to the target parent when Parent Contracts is on and edit access when it is off. If an update asks for `acceptWiderAccess`, explain that access may widen and retry with both `parentContractId` and `acceptWiderAccess: true` only after the user explicitly agrees.
+3. Set `useParentDatesAndParties: true` only when the user wants to follow the parent's dates and parties, Parent Contracts is on, and an effective parent is visible. A new child keeps its saved dates and parties for use after following stops. Linking alone leaves following off on a new contract. On update, omission keeps the current setting. Send changes to followed dates or parties separately after stopping.
+4. To stop following, send `useParentDatesAndParties: false` with edit access on the child. Send `parentContractId: null` to unlink or a new UUID to switch parents. For a child that is already following, include `useParentDatesAndParties: false` in the same unlink or switch. A link change without the explicit stop returns a conflict.
+
+For a new child that should follow, add `{"parentContractId":"11111111-1111-4111-8111-111111111111","useParentDatesAndParties":true}` at the top level of the import request alongside `files`. Use the resolved parent UUID and the existing import idempotency key. Access acknowledgement is an update field.
+
+To stop following and unlink in one `clm_update_contract` call, use `{"updates":[{"id":"22222222-2222-4222-8222-222222222222","expectedUpdatedAt":"2027-01-02T10:15:00Z","parentContractId":null,"useParentDatesAndParties":false}]}`. Replace the example ID and timestamp with the child's ID and latest exact `updatedAt`. Check the item's outcome. A changed link includes `parentContractId` in `changedFields` and may report `accessMayWiden`. Read `saved.parentContractId` when you supplied an authorized link, and `saved.useParentDatesAndParties` when you supplied the follower setting.
+
+With Parent Contracts off, family reads omit `family`, the parent filter is forbidden, and starting to follow is rejected. For the separate `POST /contracts/ingest` API flow, the established `contract.parentContractId` placement accepts a parent the API key's member can edit with the feature on or off. Ingest keeps the child's own dates and parties.
 
 ## Add documents to an existing contract
 

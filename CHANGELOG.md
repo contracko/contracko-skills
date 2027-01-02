@@ -4,7 +4,7 @@ User-facing changes to the Contracko skills and plugin packages. From 1.1.0, eve
 
 ## Unreleased
 
-- Read visible contract families, page through children, and check who can access a contract imported with a parent.
+- Read visible contract families, page through children, and link or unlink parent contracts. Choose when to follow a parent’s dates and parties or attach a supporting file as a related document.
 
 ## 1.5.0, 2026-12-29
 
