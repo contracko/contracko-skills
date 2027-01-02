@@ -1,0 +1,5403 @@
+{
+  "schema": "salvage-provenance/v1",
+  "host": "ser9",
+  "repository": "contracko/contracko-skills",
+  "worktree": "/home/budi/.paseo/worktrees/1dbkpqwe/ci-add-zizmor-gitleaks",
+  "branch": "ci-add-zizmor-gitleaks",
+  "baseSha": "5b2853a063dd7a17e03b15cbba12e2684317bf51",
+  "headSha": "584e71730abb510e5ee36b902ee487345b554468",
+  "lastActivityAt": "2026-12-31T05:46:42.000Z",
+  "sessions": [],
+  "linearTickets": [],
+  "pullRequests": [
+    {
+      "number": 108,
+      "url": "https://github.com/contracko/contracko-skills/pull/108",
+      "state": "OPEN"
+    }
+  ],
+  "reason": "no-live-turn-24h",
+  "evidence": [],
+  "droppedEvidence": [
+    {
+      "path": ".cache/738-final-run-failed.log",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/738-ser9-object-directories.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/747-merged-evidence/738-failed-run.log",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/747-merged-evidence/747-failed-run.log",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/audit-state.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0002-org-repos-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0032-contracko--ui-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0035-contracko--ui-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0036-contracko--ui-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0037-contracko--ui-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0038-contracko--ui-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0039-contracko--ui-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0040-contracko--ui-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0041-contracko--pdf-viewer-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0042-contracko--pdf-viewer-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0043-contracko--pdf-viewer-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0044-contracko--pdf-viewer-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0045-contracko--pdf-viewer-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0046-contracko--pdf-viewer-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0047-contracko--pdf-viewer-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0048-contracko--pdf-viewer-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0049-contracko--pdf-viewer-staging-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0050-contracko--pdf-viewer-staging-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0051-contracko--contracko-marketing-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0052-contracko--contracko-marketing-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0053-contracko--contracko-marketing-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0054-contracko--contracko-marketing-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0055-contracko--contracko-marketing-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0056-contracko--contracko-marketing-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0057-contracko--contracko-marketing-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0058-contracko--contracko-marketing-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0059-contracko--agent-scripts-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0060-contracko--agent-scripts-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0061-contracko--agent-scripts-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0062-contracko--agent-scripts-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0063-contracko--agent-scripts-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0064-contracko--agent-scripts-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0065-contracko--agent-scripts-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0066-contracko--agent-scripts-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0067-contracko--contracko-docling-service-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0068-contracko--contracko-docling-service-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0069-contracko--contracko-docling-service-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0070-contracko--contracko-docling-service-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0071-contracko--contracko-docling-service-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0072-contracko--contracko-docling-service-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0073-contracko--contracko-docling-service-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0074-contracko--contracko-docling-service-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0075-contracko--wyswyg-editor-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0076-contracko--wyswyg-editor-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0077-contracko--wyswyg-editor-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0078-contracko--wyswyg-editor-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0079-contracko--wyswyg-editor-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0080-contracko--wyswyg-editor-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0081-contracko--wyswyg-editor-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0082-contracko--wyswyg-editor-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0083-contracko--wyswyg-editor-staging-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0084-contracko--wyswyg-editor-staging-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0085-contracko--boekhoudervinden-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0086-contracko--boekhoudervinden-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0087-contracko--boekhoudervinden-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0088-contracko--boekhoudervinden-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0089-contracko--boekhoudervinden-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0090-contracko--boekhoudervinden-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0091-contracko--boekhoudervinden-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0092-contracko--boekhoudervinden-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0093-contracko--boekhoudervinden-staging-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0094-contracko--boekhoudervinden-staging-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0095-contracko--boekhoudervinden-marketing-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0096-contracko--boekhoudervinden-marketing-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0097-contracko--boekhoudervinden-marketing-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0098-contracko--boekhoudervinden-marketing-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0099-contracko--boekhoudervinden-marketing-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0100-contracko--boekhoudervinden-marketing-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0101-contracko--boekhoudervinden-marketing-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0102-contracko--boekhoudervinden-marketing-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0103-contracko--clawdbot-railway-template-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0104-contracko--clawdbot-railway-template-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0105-contracko--clawdbot-railway-template-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0106-contracko--clawdbot-railway-template-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0107-contracko--clawdbot-railway-template-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0108-contracko--clawdbot-railway-template-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0109-contracko--clawdbot-railway-template-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0110-contracko--clawdbot-railway-template-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0111-contracko--agent-skills-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0112-contracko--agent-skills-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0113-contracko--agent-skills-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0114-contracko--agent-skills-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0115-contracko--agent-skills-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0116-contracko--agent-skills-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0117-contracko--agent-skills-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0118-contracko--agent-skills-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0119-contracko--openclaw-railway-template-private-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0120-contracko--openclaw-railway-template-private-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0121-contracko--openclaw-railway-template-private-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0122-contracko--openclaw-railway-template-private-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0123-contracko--openclaw-railway-template-private-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0124-contracko--openclaw-railway-template-private-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0125-contracko--openclaw-railway-template-private-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0126-contracko--openclaw-railway-template-private-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0127-contracko--openclaw-hq-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0128-contracko--openclaw-hq-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0129-contracko--openclaw-hq-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0130-contracko--openclaw-hq-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0131-contracko--openclaw-hq-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0132-contracko--openclaw-hq-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0133-contracko--openclaw-hq-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0134-contracko--openclaw-hq-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0135-contracko--contracko-infra-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0136-contracko--contracko-infra-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0137-contracko--contracko-infra-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0138-contracko--contracko-infra-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0139-contracko--contracko-infra-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0140-contracko--contracko-infra-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0141-contracko--contracko-infra-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0142-contracko--contracko-infra-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0143-contracko--contracko-quill-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0144-contracko--contracko-quill-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0145-contracko--contracko-quill-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0146-contracko--contracko-quill-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0147-contracko--contracko-quill-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0148-contracko--contracko-quill-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0149-contracko--contracko-quill-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0150-contracko--contracko-quill-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0151-contracko--twenty-railway-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0152-contracko--twenty-railway-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0153-contracko--twenty-railway-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0154-contracko--twenty-railway-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0155-contracko--twenty-railway-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0156-contracko--twenty-railway-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0157-contracko--twenty-railway-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0158-contracko--twenty-railway-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0159-contracko--contracko-skills-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0160-contracko--contracko-skills-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0161-contracko--contracko-skills-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0162-contracko--contracko-skills-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0163-contracko--contracko-skills-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0164-contracko--contracko-skills-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0165-contracko--contracko-skills-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0166-contracko--contracko-skills-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0167-contracko--contracko-security-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0168-contracko--contracko-security-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0169-contracko--contracko-security-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0170-contracko--contracko-security-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0171-contracko--contracko-security-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0172-contracko--contracko-security-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0173-contracko--contracko-security-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0174-contracko--contracko-security-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0175-budivoogt--openclaw-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0177-budivoogt--openclaw-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0178-budivoogt--openclaw-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0179-budivoogt--openclaw-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0180-budivoogt--openclaw-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0181-budivoogt--openclaw-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0182-budivoogt--openclaw-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0183-budivoogt--pi-config-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0184-budivoogt--pi-config-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0185-budivoogt--pi-config-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0186-budivoogt--pi-config-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0187-budivoogt--pi-config-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0188-budivoogt--pi-config-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0189-budivoogt--pi-config-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0190-budivoogt--pi-config-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0191-budivoogt--pi-web-access-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0192-budivoogt--pi-web-access-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0193-budivoogt--pi-web-access-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0194-budivoogt--pi-web-access-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0195-budivoogt--pi-web-access-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0196-budivoogt--pi-web-access-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0197-budivoogt--pi-web-access-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0198-budivoogt--pi-web-access-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0199-budivoogt--pi-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0200-budivoogt--pi-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0201-budivoogt--pi-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0202-budivoogt--pi-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0203-budivoogt--pi-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0204-budivoogt--pi-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0205-budivoogt--pi-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0206-budivoogt--pi-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0207-budivoogt--my-pi-setup-metadata.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0208-budivoogt--my-pi-setup-rulesets-p1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0209-budivoogt--my-pi-setup-dependabot.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0210-budivoogt--my-pi-setup-actions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0211-budivoogt--my-pi-setup-main-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0212-budivoogt--my-pi-setup-main-classic.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0213-budivoogt--my-pi-setup-main-effective.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/0214-budivoogt--my-pi-setup-staging-exists.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/admin-read-results.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/audit-state.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/final-artifact-digests.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/final-go-manifest.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/final-go.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/inventory.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/org-pr-baseline-after.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/org-pr-baseline-before.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/personal-baseline.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/progress.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9-admin/requests.jsonl",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/ser9_admin_reads.py",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/settings-toggles-manifest.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/summary.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/summary.py",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/supplement.py",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/verification.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-20261026/verify.py",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/protection-audit-brief.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/public-tool-two-call-admission-20261027.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/task-state.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-delta-attestation.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-delta-review.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-delta-review.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-delta-review.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-final-attestation.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-final-review.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-final-review.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-final-review.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/tiered-policy-pr-body.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "worktree": "/home/budi/dev/agent-scripts/worktrees/push-layered-enforcement-20261026",
+      "path": ".codex/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "worktree": "/home/budi/dev/agent-scripts/worktrees/push-layered-enforcement-20261026",
+      "path": "scripts/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-infra/worktrees/ctd-5410-cloud-burst-compat-161",
+      "path": ".ruff_cache/",
+      "reason": "regenerable-ignored-output",
+      "count": 6
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-infra/worktrees/ctd-5410-cloud-burst-compat-161",
+      "path": "scripts/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "path": ".cache/local-secrets-qh3vId/bin/node",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/local-secrets-qh3vId/bin/pnpm",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/snapshots/airtable/api.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/airtable/platform.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/airtable/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/contractpodai/integrations.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/contractpodai/leah.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/agent.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/connector.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/connector.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/connector.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/integrations.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/integrations.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/review.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/review.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/review.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/security.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/security.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/security.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/support.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/support.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/support.legora.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/support.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/word.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/word.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/legora/word.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/automation.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/automation.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/automation.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/connector.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/connector.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/connector.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/help.linksquares.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/intelligence.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/intelligence.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/intelligence.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/launch.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/launch.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/launch.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/linksquares.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/playbooks.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/playbooks.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/playbooks.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/security.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/security.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/linksquares/security.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/agent-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/agent-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/agent-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/analytics.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/analytics.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/analytics.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/api-reference.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/api-reference.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/api-reference.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/assistant-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/assistant-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/assistant-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/calendar.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/calendar.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/calendar.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/claude.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/customers.summize.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/esignature-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/esignature-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/esignature-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/integrations-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/integrations-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/integrations-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/knowledge.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/knowledge.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/knowledge.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp-live.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp-live.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp-live.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/permissions.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/permissions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/permissions.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/repository.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/repository.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/repository.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/review.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/review.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/review.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/roles-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/roles-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/roles-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/security.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/security.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/security.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sia.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sia.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sia.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sso-docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sso-docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/sso-docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/summize/www.summize.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/summize.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls2.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls3.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls4.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls5.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls6.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/urls7.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/verification-fixes.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p1-d",
+      "path": ".husky/",
+      "reason": "regenerable-ignored-output",
+      "count": 17
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p1-d",
+      "path": "src/",
+      "reason": "regenerable-ignored-output",
+      "count": 11238
+    },
+    {
+      "path": ".cache/before-ttfb-3.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-ttfb-4.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-ttfb-5.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-ttfb-6.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-ttfb-7.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-ttfb-8.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/before-uncached-1.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/local-secrets-2xztuR/bin/node",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/local-secrets-2xztuR/bin/pnpm",
+      "reason": "evidence-symlink"
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-site/worktrees/perf-blog-cached-html",
+      "path": ".husky/",
+      "reason": "regenerable-ignored-output",
+      "count": 17
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-site/worktrees/perf-blog-cached-html",
+      "path": ".velite/",
+      "reason": "regenerable-ignored-output",
+      "count": 7
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-site/worktrees/perf-blog-cached-html",
+      "path": "project.inlang/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-site/worktrees/perf-blog-cached-html",
+      "path": "src/",
+      "reason": "regenerable-ignored-output",
+      "count": 11022
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "regenerable-ignored-output"
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/3q19mbxx/ctd-6355-posthog-ai-pilot-worker",
+      "path": "tests/",
+      "reason": "regenerable-ignored-output",
+      "count": 4
+    },
+    {
+      "path": ".cache/local-secrets-IwDqhY/bin/node",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/local-secrets-IwDqhY/bin/pnpm",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/snapshots/boldsign/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/contractify/permissions.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/contractify/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/contractify/reporting.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/ai.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/ai.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/ai.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/features.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/features.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/features.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/reminders.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/reminders.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/reminders.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/search.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/search.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/inhubber/search.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/sign.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/sign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/sign.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/signing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/namirial/www.namirial.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/api.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/api.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/api.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/apidocs.scrive.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/apidocs.scrive.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/capabilities.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/capabilities.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/capabilities.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/custom.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/custom.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/custom.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/install.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/install.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/install.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/mcpdocs.scrive.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/mcpdocs.scrive.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/onlinepricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/onlinepricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/onlinepricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/permissions.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/permissions.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/permissions.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/tools.error.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/www.scrive.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/scrive/www.scrive.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/apiref.error.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/apireference.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/apireference.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/apireference.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/docs.signeasy.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/docs.signeasy.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icm.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icm.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icm.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icmpricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icmpricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/icmpricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcpdocs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcpdocs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/mcpdocs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/signeasy.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/signeasy.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/support.error.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/support.signeasy.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signeasy/support.signeasy.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/developers.signwell.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/developers.signwell.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/docs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/docs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/docs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/raw.githubusercontent.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/readme.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/readme.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/readme.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/setup.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/setup.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/setup.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/www.signwell.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/signwell/www.signwell.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/api.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/api.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/api.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentapi.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentapi.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentapi.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentpricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentpricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/currentpricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/developers.yousign.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/developers.yousign.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/developers.youtrust.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/developers.youtrust.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/features.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/features.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/features.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/help.youtrust.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/help.youtrust.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcp.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpbeta.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpbeta.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpbeta.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpdocs.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpdocs.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/mcpdocs.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/yousign.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/yousign.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/youtrust.com-robots.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/yousign/youtrust.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/translations.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validate-static.ts",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/verification-closeout.md",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p2-g",
+      "path": ".husky/",
+      "reason": "regenerable-ignored-output",
+      "count": 17
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p2-g",
+      "path": "src/",
+      "reason": "regenerable-ignored-output",
+      "count": 11235
+    },
+    {
+      "path": ".cache/local-secrets-SqKmHa/bin/node",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/local-secrets-SqKmHa/bin/pnpm",
+      "reason": "evidence-symlink"
+    },
+    {
+      "path": ".cache/snapshots/contracthero/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/api.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/faq.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/faq.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/intelligence.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/intelligence.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/intelligence.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/mcp.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/mcp.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/vault.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/vault.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/harvey-ai/vault.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/integrations.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/integrations.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/integrations.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/review.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/review.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/review.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/tracking.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/tracking.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/tracking.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/hyperstart/www.hyperstart.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/clm-specific.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/clm-specific.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/clm-specific.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing-in.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing-in.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing-in.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/melento/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/clm.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/clm.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/clm.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/features.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/features.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/features.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/pricing.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/pricing.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/pricing.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/tour.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/tour.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/tour.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/pactum-contractbeheer/www.contractbeheer.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/clm.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/clm.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/clm.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/help.plexus.co-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/pricing-attempt.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/pricing-attempt.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/pricing-attempt.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/product.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/product.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/product.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/sign-help.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/sign-help.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/sign-help.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/tour.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/tour.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/tour.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/plexus/www.plexus.co-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/clm.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/clm.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/clm.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/home.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/home.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/home.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/pricing-attempt.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/pricing-attempt.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/pricing-attempt.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/razorsign.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sensai.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sensai.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sensai.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sign.html",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/sign.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/snapshots/razorsign/www.razorsign.com-robots.txt",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/bolosign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/contractbox.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/contracthero.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/harvey-ai.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/hyperstart.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/melento.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/pactum-contractbeheer.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/plexus.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/validated-json/razorsign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/bolosign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/contractbox.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/contracthero.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/harvey-ai.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/hyperstart.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/melento.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/pactum-contractbeheer.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/plexus.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/vendor-json/razorsign.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/verify-records.mjs",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p2-h",
+      "path": ".husky/",
+      "reason": "regenerable-ignored-output",
+      "count": 17
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/1x6nqrsg/ctd-6665-research-p2-h",
+      "path": "src/",
+      "reason": "regenerable-ignored-output",
+      "count": 11235
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "regenerable-ignored-output"
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/3q19mbxx/ctd-9082-free-tools-keep-the-uploaded-contract-when-a-signed",
+      "path": ".svelte-kit/",
+      "reason": "regenerable-ignored-output",
+      "count": 3803
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/3q19mbxx/ctd-9082-free-tools-keep-the-uploaded-contract-when-a-signed",
+      "path": "node_modules/",
+      "reason": "regenerable-ignored-output",
+      "count": 1575
+    },
+    {
+      "worktree": "/home/budi/.paseo/worktrees/3q19mbxx/ctd-9082-free-tools-keep-the-uploaded-contract-when-a-signed",
+      "path": "tests/",
+      "reason": "regenerable-ignored-output",
+      "count": 1
+    },
+    {
+      "path": ".cache/baseline-contract-management-api-v1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/baseline-integration-api-v1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/baseline-mcp-integration-api-v1.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": ".cache/baseline-mcp-tool-catalog.json",
+      "reason": "evidence-size-cap"
+    },
+    {
+      "path": "docker-compose.override.yml",
+      "reason": "regenerable-ignored-output"
+    },
+    {
+      "worktree": "/home/budi/.gemini/antigravity-cli/worktrees/3f5ad9bc-f403-481a-bd1f-1aa5fe55c957/subagent-GSC-Discovery-PR-Engineer-self-2bbb05f2",
+      "path": "scripts/",
+      "reason": "regenerable-ignored-output",
+      "count": 4
+    },
+    {
+      "path": ".cache/blog-cta-import/dates-before.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/dry.py",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/fixture.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/accounting-firm-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-chatgpt-dots.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-claude-duet.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-grok-bot.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-hermes.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-openclaw.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-agent-town.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-management-system.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-review-tools.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-review-with-chatgpt.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-review-with-claude.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-review-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-contract-review.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ai-maintenance-reminder-software-for-hvac.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/audit-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/b2b-saas-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/best-contract-management-tools-for-estheticians.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/bookkeeping-contract-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/bookkeeping-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/bookkeeping-service-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/brand-ambassador-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/business-associate-agreement-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/commercial-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/commercial-property-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/commercial-real-estate-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/construction-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-administration.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-amendment-process.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-change-management-process.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-data-extraction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-and-procurement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-best-practices.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-books.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-cloud-solutions.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-for-startups.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-for-tech-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-kpis.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-lifecycle.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-services.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-benefits.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-construction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-for-government.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-for-real-estate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-legal-departments.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-software-with-e-signature.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-statistics.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-suite.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-management-system.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-obligations-tracker.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-renewal-reminder-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-renewal-reminders-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-renewal-statistics.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-repository-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-repository.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-review-checklist.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contract-tracking-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/contractbeheer-huisartspraktijk.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/customer-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/digital-signature-vs-electronic-signature.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/dpa-review-cadence.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/dutch-healthcare-providers-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/e-signature-for-real-estate-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/e-signature-use-cases.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/eidas-vs-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/electronic-signature-compliance.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/electronic-signature-for-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/engagement-letter-software-for-accountants.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/event-contract-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/expiration-reminder-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/expiration-reminders.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/extract-contract-data-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/farm-lease-agreement-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/food-service-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/franchise-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/free-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/freight-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/gdpr-compliance-for-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/government-contract-compliance.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/gym-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/healthcare-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/hospital-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/hospitality-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/hotel-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-create-a-dpa.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-contract-renewals.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-contracts-at-a-record-label.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-contracts-for-construction-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-contracts-for-marketing-agencies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-contracts-for-property-management-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-lease-agreements.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-software-license-agreements.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-manage-vendor-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-redline-a-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/how-to-track-insurance-policy-renewals.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/hr-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/is-an-electronic-signature-legally-binding.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/lease-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/lease-tracking-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/legal-ai.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/legal-operations-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/manage-a-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/manage-dpas-subprocessor-agreements-at-scale.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/manufacturing-maintenance-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/maritime-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/media-rights-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/msp-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/music-catalog-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/music-rights-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/non-profit-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ocr-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/outsourcing-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/physician-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/procurement-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/purchase-agreement-real-estate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/real-estate-contract-review.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/record-label-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/renewal-tracking-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/reseller-agreement-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/risks-in-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/saas-contract-management-costs.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/saas-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/sign-contracts-online.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/sla-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/small-business-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/software-reseller-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/sow-vs-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/staffing-agency-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/subprocessor-management-under-gdpr.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/supplier-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/tender-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/top-10-best-contract-management-software-providers.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/transportation-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/types-of-electronic-signatures.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/types-of-government-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/ueta-vs-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/university-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/vendor-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/verwerkersovereenkomst-beheren.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/warehouse-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-3pl-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-banquet-event-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-bill-of-lading.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-bill-of-sale.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-business-insurance-policy.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-change-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-charter-party.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-clinical-trial-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-concession-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-construction-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-consulting-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-contract-management-mcp-server.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-convertible-note.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-data-processing-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-data-sharing-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-distribution-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-framework-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-franchise-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-franchise-disclosure-document.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-ground-lease.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-healthcare-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-joint-venture-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-letter-of-intent.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-loan-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-master-service-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-memorandum-of-understanding.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-non-compete-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-partnership-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-performance-bond.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-power-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-procurement-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-property-management-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-purchase-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-quality-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-real-estate-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-retainer-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-saas-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-safe-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-separation-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-service-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-severance-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-shareholders-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-software-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-statement-of-work.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-subcontractor-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-sublease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-supply-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-term-sheet.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-termination-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-time-and-materials-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-vendor-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-white-label-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-a-work-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-asset-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-employment-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-epc-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-escrow-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-estoppel-certificate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-independent-contractor-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-it-managed-services-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-llc-operating-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-nda.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-oem-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-an-sla.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-eidas.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-lease-abstraction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-the-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-is-ueta.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/manifests/what-to-look-for-in-an-nda.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/pilot.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/pr.md",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/pr2.md",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/accounting-firm-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/accounting-firm-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-chatgpt-dots.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-chatgpt-dots.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-claude-duet.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-claude-duet.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-grok-bot.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-grok-bot.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-hermes.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-hermes.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-openclaw.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-openclaw.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-town.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-agent-town.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-system.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-management-system.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-tools.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-tools.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-chatgpt.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-chatgpt.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-claude.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-claude.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-mcp.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-contract-review.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-maintenance-reminder-software-for-hvac.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ai-maintenance-reminder-software-for-hvac.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/audit-engagement-letter.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/audit-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/b2b-saas-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/b2b-saas-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/best-contract-management-tools-for-estheticians.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/best-contract-management-tools-for-estheticians.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-contract-template.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-contract-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-engagement-letter.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-service-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/bookkeeping-service-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/brand-ambassador-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/brand-ambassador-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/business-associate-agreement-guide.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/business-associate-agreement-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-lease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-property-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-property-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-real-estate-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/commercial-real-estate-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/construction-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/construction-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-administration.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-administration.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-amendment-process.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-amendment-process.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-change-management-process.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-change-management-process.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-data-extraction.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-data-extraction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-and-procurement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-and-procurement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-best-practices.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-best-practices.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-books.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-books.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-cloud-solutions.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-cloud-solutions.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-for-startups.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-for-startups.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-for-tech-companies.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-for-tech-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-kpis.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-kpis.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-lifecycle.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-lifecycle.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-services.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-services.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-benefits.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-benefits.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-construction.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-construction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-for-government.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-for-government.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-for-real-estate.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-for-real-estate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-legal-departments.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-legal-departments.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-with-e-signature.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-software-with-e-signature.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-statistics.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-statistics.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-suite.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-suite.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-system.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-management-system.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-obligations-tracker.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-obligations-tracker.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-reminder-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-reminder-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-reminders-with-mcp.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-reminders-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-statistics.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-renewal-statistics.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-repository-guide.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-repository-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-repository.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-repository.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-review-checklist.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-review-checklist.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-tracking-guide.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contract-tracking-guide.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contractbeheer-huisartspraktijk.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/contractbeheer-huisartspraktijk.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/customer-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/customer-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/digital-signature-vs-electronic-signature.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/digital-signature-vs-electronic-signature.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/dpa-review-cadence.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/dpa-review-cadence.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/dutch-healthcare-providers-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/dutch-healthcare-providers-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/e-signature-for-real-estate-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/e-signature-for-real-estate-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/e-signature-use-cases.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/e-signature-use-cases.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/eidas-vs-esign-act.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/eidas-vs-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/electronic-signature-compliance.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/electronic-signature-compliance.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/electronic-signature-for-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/electronic-signature-for-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/engagement-letter-software-for-accountants.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/engagement-letter-software-for-accountants.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/event-contract-template.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/event-contract-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/expiration-reminder-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/expiration-reminder-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/expiration-reminders.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/expiration-reminders.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/extract-contract-data-with-mcp.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/extract-contract-data-with-mcp.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/farm-lease-agreement-template.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/farm-lease-agreement-template.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/food-service-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/food-service-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/franchise-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/franchise-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/free-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/free-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/freight-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/freight-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/gdpr-compliance-for-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/gdpr-compliance-for-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/government-contract-compliance.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/government-contract-compliance.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/gym-lease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/gym-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/healthcare-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/healthcare-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hospital-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hospital-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hospitality-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hospitality-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hotel-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hotel-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-create-a-dpa.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-create-a-dpa.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contract-renewals.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contract-renewals.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-at-a-record-label.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-at-a-record-label.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-construction-companies.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-construction-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-marketing-agencies.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-marketing-agencies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-property-management-companies.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-contracts-for-property-management-companies.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-lease-agreements.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-lease-agreements.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-software-license-agreements.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-software-license-agreements.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-vendor-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-manage-vendor-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-redline-a-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-redline-a-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-track-insurance-policy-renewals.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/how-to-track-insurance-policy-renewals.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hr-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/hr-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/is-an-electronic-signature-legally-binding.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/is-an-electronic-signature-legally-binding.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/lease-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/lease-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/lease-tracking-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/lease-tracking-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/legal-ai.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/legal-ai.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/legal-operations-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/legal-operations-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manage-a-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manage-a-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manage-dpas-subprocessor-agreements-at-scale.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manage-dpas-subprocessor-agreements-at-scale.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manufacturing-maintenance-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/manufacturing-maintenance-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/maritime-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/maritime-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/media-rights-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/media-rights-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/msp-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/msp-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/music-catalog-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/music-catalog-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/music-rights-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/music-rights-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/non-profit-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/non-profit-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ocr-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ocr-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/outsourcing-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/outsourcing-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/physician-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/physician-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/procurement-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/procurement-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/purchase-agreement-real-estate.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/purchase-agreement-real-estate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/real-estate-contract-review.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/real-estate-contract-review.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/record-label-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/record-label-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/renewal-tracking-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/renewal-tracking-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/reseller-agreement-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/reseller-agreement-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/risks-in-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/risks-in-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/saas-contract-management-costs.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/saas-contract-management-costs.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/saas-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/saas-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sign-contracts-online.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sign-contracts-online.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sla-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sla-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/small-business-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/small-business-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/software-reseller-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/software-reseller-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sow-vs-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/sow-vs-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/staffing-agency-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/staffing-agency-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/subprocessor-management-under-gdpr.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/subprocessor-management-under-gdpr.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/supplier-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/supplier-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/tender-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/tender-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/top-10-best-contract-management-software-providers.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/top-10-best-contract-management-software-providers.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/transportation-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/transportation-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/types-of-electronic-signatures.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/types-of-electronic-signatures.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/types-of-government-contracts.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/types-of-government-contracts.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ueta-vs-esign-act.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/ueta-vs-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/university-contract-management-software.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/university-contract-management-software.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/vendor-contract-management.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/vendor-contract-management.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/verwerkersovereenkomst-beheren.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/verwerkersovereenkomst-beheren.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/warehouse-lease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/warehouse-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-3pl-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-3pl-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-banquet-event-order.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-banquet-event-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-bill-of-lading.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-bill-of-lading.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-bill-of-sale.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-bill-of-sale.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-business-insurance-policy.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-business-insurance-policy.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-change-order.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-change-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-charter-party.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-charter-party.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-clinical-trial-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-clinical-trial-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-concession-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-concession-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-construction-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-construction-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-consulting-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-consulting-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-contract-management-mcp-server.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-contract-management-mcp-server.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-convertible-note.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-convertible-note.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-data-processing-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-data-processing-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-data-sharing-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-data-sharing-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-distribution-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-distribution-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-framework-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-framework-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-franchise-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-franchise-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-franchise-disclosure-document.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-franchise-disclosure-document.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-ground-lease.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-ground-lease.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-healthcare-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-healthcare-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-joint-venture-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-joint-venture-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-lease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-letter-of-intent.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-letter-of-intent.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-license-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-loan-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-loan-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-master-service-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-master-service-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-memorandum-of-understanding.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-memorandum-of-understanding.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-non-compete-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-non-compete-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-partnership-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-partnership-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-performance-bond.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-performance-bond.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-power-purchase-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-power-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-procurement-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-procurement-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-property-management-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-property-management-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-purchase-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-purchase-order.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-purchase-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-quality-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-quality-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-real-estate-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-real-estate-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-retainer-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-retainer-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-saas-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-saas-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-safe-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-safe-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-separation-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-separation-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-service-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-service-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-severance-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-severance-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-shareholders-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-shareholders-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-software-license-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-software-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-statement-of-work.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-statement-of-work.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-subcontractor-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-subcontractor-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-sublease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-sublease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-supply-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-supply-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-term-sheet.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-term-sheet.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-termination-letter.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-termination-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-time-and-materials-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-time-and-materials-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-vendor-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-vendor-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-white-label-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-white-label-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-work-order.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-a-work-order.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-asset-purchase-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-asset-purchase-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-employment-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-employment-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-engagement-letter.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-engagement-letter.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-epc-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-epc-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-escrow-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-escrow-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-estoppel-certificate.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-estoppel-certificate.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-independent-contractor-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-independent-contractor-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-it-managed-services-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-it-managed-services-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-llc-operating-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-llc-operating-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-nda.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-nda.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-oem-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-oem-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-sla.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-an-sla.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-eidas.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-eidas.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-lease-abstraction.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-lease-abstraction.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-the-esign-act.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-the-esign-act.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-ueta.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-is-ueta.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-to-look-for-in-an-nda.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/receipts/what-to-look-for-in-an-nda.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/blog-cta-import/rest.txt",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/songwriting-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/sync-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/vehicle-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-a-buy-sell-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-a-cost-plus-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-a-guaranteed-maximum-price-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-a-lump-sum-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-a-triple-net-lease.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/manifests/what-is-an-end-user-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/songwriting-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/songwriting-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/sync-license-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/sync-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/vehicle-lease-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/vehicle-lease-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-buy-sell-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-buy-sell-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-cost-plus-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-cost-plus-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-guaranteed-maximum-price-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-guaranteed-maximum-price-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-lump-sum-contract.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-lump-sum-contract.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-triple-net-lease.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-a-triple-net-lease.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-an-end-user-license-agreement.err",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/draft-cta/receipts/what-is-an-end-user-license-agreement.json",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "path": ".cache/review-v10.patch",
+      "reason": "superseded-ignored-output"
+    },
+    {
+      "worktree": "/home/budi/dev/contracko-marketing/cms-article-cta-fields",
+      "path": "scripts/",
+      "reason": "superseded-ignored-output",
+      "count": 122
+    },
+    {
+      "worktree": "/home/budi/.gemini/antigravity-cli/worktrees/2efbf09f-4f10-4b89-a87c-2c61c90a7c21/pr1-domain-enrichment-service",
+      "path": ".svelte-kit/",
+      "reason": "regenerable-ignored-output",
+      "count": 4777
+    },
+    {
+      "worktree": "/home/budi/.gemini/antigravity-cli/worktrees/2efbf09f-4f10-4b89-a87c-2c61c90a7c21/pr1-domain-enrichment-service",
+      "path": "node_modules/",
+      "reason": "regenerable-ignored-output",
+      "count": 1820
+    }
+  ]
+}
